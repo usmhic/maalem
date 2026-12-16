@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Redirection vers le paiement sécurisé · Maalem</title>
+  <style>body { font-family: system-ui, sans-serif; text-align: center; padding: 48px 16px; color: #1c1b19; }</style>
+</head>
+<body>
+  <p>Redirection vers la page de paiement sécurisé… / جارٍ التحويل إلى صفحة الدفع الآمن…</p>
+  <form id="pay" method="post" action="{{ action }}">
+    {% for name, value in fields.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <noscript><button type="submit">Continuer / متابعة</button></noscript>
+  </form>
+  <script nonce="{{ request.csp_nonce|default:'' }}">document.getElementById("pay").submit();</script>
+</body>
+</html>

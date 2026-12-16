@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Paiement test · Maalem</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f6f4ef; color: #1c1b19; margin: 0; padding: 24px; }
+    main { max-width: 420px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+    .badge { display: inline-block; background: #fff3cd; color: #7a5b00; border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+    h1 { font-size: 20px; margin: 12px 0 4px; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 20px 0; }
+    dt { color: #5f5b53; } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    .total { font-weight: 700; border-top: 1px solid #e7e3da; padding-top: 8px; }
+    button { width: 100%; padding: 14px; border-radius: 12px; border: 0; font-size: 16px; cursor: pointer; margin-top: 8px; }
+    .pay { background: #0f6b5c; color: #fff; } .fail { background: #f1ede4; color: #1c1b19; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="badge">Environnement de test · aucun débit réel</span>
+  <h1>{{ booking.title }}</h1>
+  <p>Réservation {{ booking.reference }}</p>
+  <dl>
+    <dt>Prix du professionnel</dt><dd>{{ base }}</dd>
+    <dt>Frais de service</dt><dd>{{ fee }}</dd>
+    <dt class="total">Total</dt><dd class="total">{{ total }}</dd>
+  </dl>
+  <form method="post" action="{% url 'payments:sandbox-submit' token %}">
+    {% csrf_token %}
+    <button class="pay" name="outcome" value="success" type="submit">Simuler un paiement réussi</button>
+    <button class="fail" name="outcome" value="failure" type="submit">Simuler un refus</button>
+  </form>
+</main>
+</body>
+</html>

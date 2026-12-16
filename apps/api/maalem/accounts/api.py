@@ -1,0 +1,256 @@
+from datetime import datetime
+from typing import Literal
+
+from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.core.validators import validate_email
+from django.db import transaction
+from django.http import HttpRequest
+from django.utils import timezone
+from ninja import Field, Router, Schema, Status
+from ninja.throttling import AnonRateThrottle
+from pydantic import field_validator
+
+from maalem.core.auth import current_user, jwt_auth
+from maalem.core.errors import ApiError
+from maalem.core.phone import normalize_moroccan_phone
+from maalem.core.schemas import OkOut
+from maalem.geo.models import City
+
+from . import tokens
+from .models import User
+
+router = Router(tags=["auth"])
+me_router = Router(tags=["account"], auth=jwt_auth)
+
+
+def _email(value: str) -> str:
+    value = value.strip().lower()
+    try:
+        validate_email(value)
+    except DjangoValidationError as exc:
+        raise ValueError("Enter a valid email address.") from exc
+    return value
+
+
+def _phone(value: str) -> str:
+    return normalize_moroccan_phone(value) if value.strip() else ""
+
+
+class MeOut(Schema):
+    id: int
+    email: str
+    full_name: str
+    phone: str
+    preferred_language: str
+    roles: list[str]
+    city: str | None
+    provider_slug: str | None
+    provider_status: str | None
+    date_joined: datetime
+
+    @staticmethod
+    def resolve_city(obj: User) -> str | None:
+        return obj.city.slug if obj.city else None
+
+    @staticmethod
+    def resolve_provider_slug(obj: User) -> str | None:
+        profile = obj.provider_or_none
+        return profile.slug if profile else None
+
+    @staticmethod
+    def resolve_provider_status(obj: User) -> str | None:
+        profile = obj.provider_or_none
+        return profile.status if profile else None
+
+
+class TokenOut(Schema):
+    access_token: str
+    refresh_token: str
+    token_type: str
+    expires_in: int
+    user: MeOut
+
+
+class RegisterIn(Schema):
+    full_name: str = Field(min_length=2, max_length=150)
+    email: str = Field(max_length=254)
+    password: str = Field(min_length=8, max_length=128)
+    phone: str = ""
+    preferred_language: Literal["fr", "ar"] = "fr"
+
+    @field_validator("email")
+    @classmethod
+    def _check_email(cls, value: str) -> str:
+        return _email(value)
+
+    @field_validator("phone")
+    @classmethod
+    def _check_phone(cls, value: str) -> str:
+        return _phone(value)
+
+
+class LoginIn(Schema):
+    email: str
+    password: str
+
+
+class RefreshIn(Schema):
+    refresh_token: str
+
+
+class MeUpdateIn(Schema):
+    full_name: str | None = Field(None, min_length=2, max_length=150)
+    phone: str | None = None
+    preferred_language: Literal["fr", "ar"] | None = None
+    city: str | None = None
+
+    @field_validator("phone")
+    @classmethod
+    def _check_phone(cls, value: str | None) -> str | None:
+        return None if value is None else _phone(value)
+
+
+class PasswordChangeIn(Schema):
+    current_password: str
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+def _check_password(password: str, user: User | None = None) -> None:
+    try:
+        validate_password(password, user)
+    except DjangoValidationError as exc:
+        raise ApiError(
+            "weak_password", " ".join(exc.messages), errors=[{"field": "password", "messages": exc.messages}]
+        ) from exc
+
+
+def _token_response(user: User, pair: tokens.TokenPair) -> dict[str, object]:
+    return {
+        "access_token": pair.access_token,
+        "refresh_token": pair.refresh_token,
+        "token_type": pair.token_type,
+        "expires_in": pair.expires_in,
+        "user": user,
+    }
+
+
+def _user_agent(request: HttpRequest) -> str:
+    return request.headers.get("User-Agent", "")
+
+
+@router.post(
+    "/register",
+    response={201: TokenOut},
+    throttle=[AnonRateThrottle("20/h")],
+    summary="Create a customer account",
+)
+def register(request: HttpRequest, payload: RegisterIn):
+    if User.objects.filter(email=payload.email).exists():
+        raise ApiError("email_taken", "An account already exists with this email.", status=409)
+    candidate = User(email=payload.email, full_name=payload.full_name)
+    _check_password(payload.password, candidate)
+    with transaction.atomic():
+        user = User.objects.create_user(
+            email=payload.email,
+            password=payload.password,
+            full_name=payload.full_name,
+            phone=payload.phone,
+            preferred_language=payload.preferred_language,
+            city=City.objects.filter(is_active=True).order_by("sort_order").first(),
+        )
+        pair = tokens.issue_tokens(user, _user_agent(request))
+    return Status(201, _token_response(user, pair))
+
+
+@router.post("/login", response=TokenOut, throttle=[AnonRateThrottle("10/m")], summary="Log in")
+def login(request: HttpRequest, payload: LoginIn):
+    user = authenticate(request, username=payload.email.strip().lower(), password=payload.password)
+    if user is None:
+        raise ApiError("invalid_credentials", "Incorrect email or password.", status=401)
+    User.objects.filter(pk=user.pk).update(last_login=timezone.now())
+    return _token_response(user, tokens.issue_tokens(user, _user_agent(request)))
+
+
+@router.post("/refresh", response=TokenOut, throttle=[AnonRateThrottle("30/m")], summary="Rotate tokens")
+def refresh(request: HttpRequest, payload: RefreshIn):
+    try:
+        pair = tokens.rotate_refresh_token(payload.refresh_token, _user_agent(request))
+    except tokens.InvalidRefreshToken as exc:
+        raise ApiError("invalid_refresh_token", "Please log in again.", status=401) from exc
+    user = User.objects.select_related("provider_profile", "city").get(
+        refresh_tokens__token_hash=tokens._hash(pair.refresh_token)
+    )
+    return _token_response(user, pair)
+
+
+@router.post("/logout", response=OkOut, summary="Revoke a refresh token")
+def logout(request: HttpRequest, payload: RefreshIn):
+    tokens.revoke_refresh_token(payload.refresh_token)
+    return {"ok": True}
+
+
+@me_router.post("/logout-all", response=OkOut, summary="Log out from every device")
+def logout_all(request: HttpRequest):
+    tokens.revoke_all_sessions(current_user(request))
+    return {"ok": True}
+
+
+@me_router.get("", response=MeOut, summary="Current user")
+def me(request: HttpRequest):
+    return current_user(request)
+
+
+@me_router.patch("", response=MeOut, summary="Update the current user")
+def update_me(request: HttpRequest, payload: MeUpdateIn):
+    user = current_user(request)
+    data = payload.dict(exclude_unset=True)
+    if "city" in data:
+        city = City.objects.filter(slug=data.pop("city"), is_active=True).first()
+        if city is None:
+            raise ApiError("unknown_city", "This city is not available.")
+        user.city = city
+    for field, value in data.items():
+        if value is not None:
+            setattr(user, field, value)
+    user.save()
+    return user
+
+
+@me_router.post("/password", response=OkOut, summary="Change password (logs out other devices)")
+def change_password(request: HttpRequest, payload: PasswordChangeIn):
+    user = current_user(request)
+    if not user.check_password(payload.current_password):
+        raise ApiError("invalid_credentials", "Your current password is incorrect.", status=400)
+    _check_password(payload.new_password, user)
+    user.set_password(payload.new_password)
+    user.save(update_fields=["password"])
+    tokens.revoke_all_sessions(user)
+    return {"ok": True}
+
+
+@me_router.delete("", response=OkOut, summary="Delete the account (anonymises personal data)")
+def delete_me(request: HttpRequest):
+    from maalem.bookings.models import SLOT_HOLDING_STATUSES, Booking
+
+    user = current_user(request)
+    has_open = (
+        Booking.objects.filter(status__in=SLOT_HOLDING_STATUSES).filter(customer=user).exists()
+        or Booking.objects.filter(status__in=SLOT_HOLDING_STATUSES, provider__user=user).exists()
+    )
+    if has_open:
+        raise ApiError("open_bookings", "Finish or cancel your open bookings first.", status=409)
+    with transaction.atomic():
+        tokens.revoke_all_sessions(user)
+        user.is_active = False
+        user.email = f"deleted-{user.pk}@deleted.maalem.invalid"
+        user.full_name = "Utilisateur supprimé"
+        user.phone = ""
+        user.set_unusable_password()
+        user.save()
+        profile = user.provider_or_none
+        if profile is not None:
+            profile.status = "suspended"
+            profile.save(update_fields=["status", "updated_at"])
+    return {"ok": True}

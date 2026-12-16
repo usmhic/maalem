@@ -1,0 +1,89 @@
+[project]
+name = "maalem-api"
+version = "0.1.0"
+description = "Backend API for Maalem, the local services marketplace for Tangier."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.14"
+dependencies = [
+    "argon2-cffi>=25.1.0",
+    "django>=6.1.4,<6.2",
+    "django-cors-headers>=4.9.0",
+    "django-environ>=0.14.0",
+    "django-ninja>=1.8.0",
+    "django-storages[s3]>=1.14.6",
+    "django-tasks-db>=0.13.0",
+    "gunicorn>=27.0.1",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pyjwt>=2.15.1",
+    "redis>=8.2.1",
+    "tzdata>=2026.6",
+    "whitenoise>=6.12.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.3",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+addopts = "--strict-markers -p no:cacheprovider"
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+filterwarnings = [
+    "error::RuntimeWarning",
+    "error::DeprecationWarning",
+    "error::PendingDeprecationWarning",
+    "ignore:No directory at:UserWarning",
+]
+
+[tool.coverage.run]
+source = ["maalem", "config"]
+omit = ["*/migrations/*", "*/management/commands/seed_demo.py"]
+
+[tool.coverage.report]
+show_missing = false
+skip_covered = true
+fail_under = 85
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "DJ", "C4", "SIM", "RUF", "PTH", "N"]
+# N818: exception names read better without the Error suffix (NotFound, Forbidden).
+# DJ008: internal models without a meaningful string form.
+ignore = ["RUF012", "S101", "S311", "N815", "N818", "DJ008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "PLR2004"]
+"config/settings.py" = ["S105"]
+"maalem/accounts/tokens.py" = ["S105"]
+"maalem/core/money.py" = ["RUF001"]  # narrow no-break space is intended (French typography)
+
+[tool.ruff.lint.isort]
+known-first-party = ["maalem", "config"]
+
+[tool.mypy]
+python_version = "3.14"
+plugins = ["mypy_django_plugin.main"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = false
+exclude = ["migrations/", "tests/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
