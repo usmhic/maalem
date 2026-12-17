@@ -25,7 +25,7 @@ class Command(BaseCommand):
         text = json.dumps(schema, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
         if output:
             Path(output).parent.mkdir(parents=True, exist_ok=True)
-            Path(output).write_text(text, encoding="utf-8")
+            Path(output).write_text(text, encoding="utf-8", newline="\n")
             self.stdout.write(f"Wrote {output}")
         else:
             self.stdout.write(text, ending="")
