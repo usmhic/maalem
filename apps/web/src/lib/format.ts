@@ -1,0 +1,80 @@
+import type { Lang } from './i18n';
+
+const TIME_ZONE = 'Africa/Casablanca';
+const locale = (lang: Lang) => (lang === 'ar' ? 'ar-MA' : 'fr-MA');
+
+/** Amounts are integer centimes of MAD. */
+export function mad(centimes: number | null | undefined, lang: Lang): string {
+	if (centimes === null || centimes === undefined) return '—';
+	return new Intl.NumberFormat(locale(lang), {
+		style: 'currency',
+		currency: 'MAD',
+		minimumFractionDigits: centimes % 100 === 0 ? 0 : 2,
+		maximumFractionDigits: 2
+	}).format(centimes / 100);
+}
+
+export function dateTime(value: string | Date | null | undefined, lang: Lang): string {
+	if (!value) return '—';
+	return new Intl.DateTimeFormat(locale(lang), {
+		timeZone: TIME_ZONE,
+		weekday: 'short',
+		day: 'numeric',
+		month: 'short',
+		hour: '2-digit',
+		minute: '2-digit'
+	}).format(new Date(value));
+}
+
+export function date(value: string | Date | null | undefined, lang: Lang): string {
+	if (!value) return '—';
+	return new Intl.DateTimeFormat(locale(lang), { timeZone: TIME_ZONE, dateStyle: 'medium' }).format(
+		new Date(value)
+	);
+}
+
+export function time(value: string | Date, lang: Lang): string {
+	return new Intl.DateTimeFormat(locale(lang), {
+		timeZone: TIME_ZONE,
+		hour: '2-digit',
+		minute: '2-digit'
+	}).format(new Date(value));
+}
+
+export function dayLabel(isoDate: string, lang: Lang): string {
+	return new Intl.DateTimeFormat(locale(lang), {
+		timeZone: 'UTC',
+		weekday: 'short',
+		day: 'numeric',
+		month: 'short'
+	}).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+/** "2026-12-20T10:00" typed in a datetime-local input (Tangier time) -> ISO string with offset. */
+export function localInputToIso(value: string): string {
+	if (!value) return value;
+	const probe = new Date(`${value}:00Z`);
+	const parts = new Intl.DateTimeFormat('en-US', {
+		timeZone: TIME_ZONE,
+		timeZoneName: 'longOffset'
+	}).formatToParts(probe);
+	const offset = parts.find((p) => p.type === 'timeZoneName')?.value.replace('GMT', '') || '+00:00';
+	return `${value}:00${offset === '' ? '+00:00' : offset}`;
+}
+
+export const ICONS: Record<string, string> = {
+	plumbing: '🚰',
+	electrical: '💡',
+	ac: '❄️',
+	appliance: '🧺',
+	painting: '🎨',
+	carpentry: '🪚',
+	masonry: '🧱',
+	aluminium: '🪟',
+	locksmith: '🔑',
+	waterproofing: '💧',
+	cleaning: '🧽',
+	gardening: '🌿',
+	handyman: '🛠️',
+	moving: '📦'
+};

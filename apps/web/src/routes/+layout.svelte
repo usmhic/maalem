@@ -1,0 +1,173 @@
+<script lang="ts">
+	import '../app.css';
+	import favicon from '#lib/assets/favicon.svg';
+	import { page } from '$app/state';
+	import { translator } from '#lib/i18n/index.ts';
+	import type { LayoutProps } from './$types';
+
+	let { data, children }: LayoutProps = $props();
+	const t = $derived(translator(data.lang));
+	let menuOpen = $state(false);
+	const isPro = $derived(data.user?.roles.includes('provider') ?? false);
+	const isStaff = $derived(data.user?.roles.includes('staff') ?? false);
+
+	$effect(() => {
+		void page.url.pathname;
+		menuOpen = false;
+	});
+</script>
+
+<svelte:head>
+	<link rel="icon" href={favicon} />
+	<title>{t('meta.title')}</title>
+	<meta name="description" content={t('meta.description')} />
+</svelte:head>
+
+<a class="skip" href="#main">{t('nav.menu')}</a>
+<header class="topbar">
+	<div class="inner">
+		<a class="brand" href="/" aria-label="Maalem">
+			<span class="logo" aria-hidden="true">م</span>
+			<span>Maalem</span>
+		</a>
+		<button
+			class="menu-toggle btn btn-secondary"
+			aria-expanded={menuOpen}
+			aria-controls="main-nav"
+			onclick={() => (menuOpen = !menuOpen)}
+		>
+			☰ <span class="visually-hidden">{t('nav.menu')}</span>
+		</button>
+		<nav id="main-nav" class:open={menuOpen} aria-label={t('nav.menu')}>
+			<a href="/pros">{t('nav.search')}</a>
+			{#if data.user}
+				<a href="/bookings">{t('nav.bookings')}</a>
+				<a href="/messages">{t('nav.messages')}</a>
+				<a href="/notifications" class="notif">
+					{t('nav.notifications')}
+					{#if data.unread}<span class="badge badge-danger">{data.unread}</span>{/if}
+				</a>
+				<a href={isPro ? '/pro' : '/pro/onboarding'}>{t('nav.pro')}</a>
+				{#if isStaff}<a href="/staff">{t('nav.staff')}</a>{/if}
+				<a href="/account">{t('nav.account')}</a>
+				<form method="post" action="/logout">
+					<button class="btn-link">{t('nav.logout')}</button>
+				</form>
+			{:else}
+				<a href="/login">{t('nav.login')}</a>
+				<a class="btn" href="/register">{t('nav.register')}</a>
+			{/if}
+			<form method="post" action="/lang">
+				<input type="hidden" name="lang" value={data.lang === 'ar' ? 'fr' : 'ar'} />
+				<input type="hidden" name="next" value={page.url.pathname + page.url.search} />
+				<button class="btn btn-secondary lang">{t('nav.switchLanguage')}</button>
+			</form>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+	{@render children()}
+</main>
+
+<footer class="footer">
+	<div class="page">
+		<p><strong>Maalem</strong> · {t('footer.tagline')}</p>
+		<p class="muted small">{t('footer.cities')} · {t('footer.openSource')} (AGPL-3.0)</p>
+	</div>
+</footer>
+
+<style>
+	.skip {
+		position: absolute;
+		inset-inline-start: -999px;
+	}
+	.skip:focus {
+		inset-inline-start: 1rem;
+		inset-block-start: 1rem;
+		z-index: 10;
+		background: #fff;
+		padding: 0.5rem;
+	}
+	.topbar {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 5;
+		background: rgb(255 255 255 / 92%);
+		backdrop-filter: blur(8px);
+		border-block-end: 1px solid var(--sand-200);
+	}
+	.inner {
+		inline-size: var(--page);
+		margin-inline: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-block-size: 64px;
+		flex-wrap: wrap;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 800;
+		font-size: 1.2rem;
+		color: var(--ink-900);
+		text-decoration: none;
+	}
+	.logo {
+		inline-size: 36px;
+		block-size: 36px;
+		border-radius: 10px;
+		background: var(--teal-700);
+		color: #fff;
+		display: grid;
+		place-items: center;
+		font-size: 1.3rem;
+	}
+	nav {
+		display: none;
+		inline-size: 100%;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding-block-end: 1rem;
+	}
+	nav.open {
+		display: flex;
+	}
+	nav a:not(.btn) {
+		color: var(--ink-700);
+		text-decoration: none;
+		font-weight: 600;
+		padding: 0.5rem 0;
+	}
+	.notif {
+		display: inline-flex;
+		gap: 0.4rem;
+		align-items: center;
+	}
+	.lang {
+		min-block-size: 36px;
+		padding-block: 0.3rem;
+	}
+	@media (min-width: 960px) {
+		.menu-toggle {
+			display: none;
+		}
+		nav,
+		nav.open {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			inline-size: auto;
+			gap: 1rem;
+			padding: 0;
+		}
+	}
+	.footer {
+		border-block-start: 1px solid var(--sand-200);
+		background: #fff;
+		margin-block-start: 2rem;
+	}
+</style>

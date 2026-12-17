@@ -1,0 +1,43 @@
+<script lang="ts">
+	import { mad, ICONS } from '#lib/format.ts';
+	import type { Translator } from '#lib/i18n/index.ts';
+	import type { ProviderCard } from '#lib/types.ts';
+	import Stars from './Stars.svelte';
+
+	let { provider, t }: { provider: ProviderCard; t: Translator } = $props();
+</script>
+
+<a class="card card-link stack-sm" href="/pros/{provider.slug}">
+	<div class="row">
+		{#if provider.avatar_url}
+			<img class="avatar" src={provider.avatar_url} alt="" loading="lazy" />
+		{:else}
+			<span class="avatar" aria-hidden="true">{provider.display_name.slice(0, 1)}</span>
+		{/if}
+		<div>
+			<strong>{provider.display_name}</strong>
+			{#if provider.is_verified}<span class="badge badge-success">
+					✓ {t('common.verified')}
+				</span>{/if}
+			<div><Stars value={provider.rating_avg} count={provider.rating_count} /></div>
+		</div>
+	</div>
+	{#if provider.headline}<p class="small">{provider.headline}</p>{/if}
+	<div class="chips">
+		{#each provider.categories as category (category.slug)}
+			<span class="badge">{ICONS[category.icon] ?? '🔧'} {category.name}</span>
+		{/each}
+	</div>
+	<div class="spread small">
+		<span class="muted">{t('common.jobs', { n: provider.completed_jobs })}</span>
+		{#if provider.starting_price}
+			<span>{t('common.from')} <strong>{mad(provider.starting_price, t.lang)}</strong></span>
+		{/if}
+	</div>
+	{#if provider.accepts_consultations}
+		<span class="small muted">
+			{t('kind.consultation')} :
+			{provider.consultation_price ? mad(provider.consultation_price, t.lang) : t('common.free')}
+		</span>
+	{/if}
+</a>
