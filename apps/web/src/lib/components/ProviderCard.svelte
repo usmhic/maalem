@@ -19,7 +19,13 @@
 			{#if provider.is_verified}<span class="badge badge-success">
 					✓ {t('common.verified')}
 				</span>{/if}
-			<div><Stars value={provider.rating_avg} count={provider.rating_count} /></div>
+			<div>
+				<Stars
+					value={provider.rating_avg}
+					count={provider.rating_count}
+					newLabel={t('common.newPro')}
+				/>
+			</div>
 		</div>
 	</div>
 	{#if provider.headline}<p class="small">{provider.headline}</p>{/if}

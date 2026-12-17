@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": 2,
+      "booking_reference": "MLM-DA4T2G",
+      "booking_title": "Réparation de fuite",
+      "provider_name": "Youssef Plomberie",
+      "provider_slug": "youssef-plomberie",
+      "customer_name": "Amina Customer",
+      "rating": 5,
+      "comment": "Ponctuel, propre et très professionnel. Je recommande.",
+      "provider_reply": "Merci Amina, au plaisir de vous aider à nouveau.",
+      "replied_at": "2026-12-17T20:46:51.962Z",
+      "is_published": true,
+      "created_at": "2026-12-17T20:46:51.955Z"
+    }
+  ],
+  "count": 1
+}

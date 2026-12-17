@@ -25,7 +25,7 @@
 
 <div class="page split">
 	<div class="stack">
-		<div class="spread">
+		<div class="spread heading">
 			<div>
 				<h1>{b.title}</h1>
 				<p class="muted num">{t(`kind.${b.kind}`)} · {b.reference}</p>
@@ -368,6 +368,12 @@
 </div>
 
 <style>
+	.heading {
+		align-items: flex-start;
+	}
+	.heading :global(.badge) {
+		margin-block-start: 0.6rem;
+	}
 	.quote {
 		padding-block: 0.75rem;
 		border-block-end: 1px solid var(--sand-200);

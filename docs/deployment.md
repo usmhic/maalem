@@ -1,0 +1,153 @@
+# Deployment
+
+Maalem ships as two Docker images, one for the API and one for the web app. The root
+`docker-compose.yml` runs them with PostgreSQL, Redis and Caddy, and is a sound base for a
+single server. For other platforms (Kubernetes, a PaaS), run the same processes listed below.
+
+## Images
+
+| Image | Built from | Processes |
+| --- | --- | --- |
+| `ghcr.io/usmhic/maalem-api` | `apps/api/Dockerfile` | `gunicorn` (default command), `python manage.py db_worker`, `python manage.py run_maintenance --every 300`, `python manage.py migrate` |
+| `ghcr.io/usmhic/maalem-web` | `apps/web/Dockerfile` | `node build` (default command) |
+
+The `Docker images` workflow publishes both when a `v*` tag is pushed, tagged with the
+version (`0.1.0`, `0.1`) and the commit. Both images run as a non-root user, have a
+`HEALTHCHECK`, and take all their settings from the environment
+([configuration.md](configuration.md)).
+
+## A server with Docker Compose
+
+Needs: a Linux server with Docker and Compose v2, a domain name whose DNS points to it,
+and ports 80 and 443 open.
+
+1. Get the code and create the settings:
+
+   ```sh
+   git clone https://github.com/usmhic/maalem.git && cd maalem
+   git checkout v0.1.0                     # a released version
+   cp .env.example .env
+   ```
+
+2. Edit `.env`:
+
+   ```sh
+   DJANGO_SECRET_KEY=<openssl rand -hex 32>
+   JWT_SECRET=<openssl rand -hex 32>
+   POSTGRES_PASSWORD=<openssl rand -hex 32>
+   DOMAIN=maalem.example.ma
+   PUBLIC_URL=https://maalem.example.ma
+   HTTP_PORT=80
+   HTTPS_PORT=443
+   DJANGO_ADMIN_URL=<a-hard-to-guess-path>/
+   EMAIL_URL=smtp+tls://user:password@smtp.example.ma:587
+   DEFAULT_FROM_EMAIL=Maalem <no-reply@maalem.example.ma>
+   ```
+
+   For real payments, add `MAALEM_ENV=production`, `PAYMENT_GATEWAYS=cmi`, and the CMI
+   values (see [Payments](#payments-with-cmi)). Without them the stack runs as `staging`
+   with the sandbox gateway, which is right for a test server and wrong for real customers.
+
+3. Start it:
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+   The `migrate` service applies migrations (and creates the launch data: Tangier, its
+   districts, the service categories and a default fee policy) before the API starts.
+   Caddy requests a TLS certificate for `DOMAIN` on its first start.
+
+4. Create a staff account for the admin and the back office:
+
+   ```sh
+   docker compose run --rm api python manage.py createsuperuser
+   ```
+
+Only load the demo data (`seed_demo`) on a test server: it creates accounts with a
+published password.
+
+### What runs
+
+| Service | Role |
+| --- | --- |
+| `proxy` | Caddy: TLS, compression, security headers, routes requests (see `deploy/Caddyfile`), serves uploaded files from the `media` volume |
+| `web` | SvelteKit server |
+| `api` | Django API, admin and payment pages |
+| `worker` | Background tasks: emails and notifications |
+| `scheduler` | Every 5 minutes: expires unanswered or unpaid requests, releases earnings |
+| `migrate` | One-shot: database migrations, before `api`, `worker` and `scheduler` start |
+| `db` | PostgreSQL 17, data in the `postgres` volume |
+| `redis` | Cache and throttling |
+
+### Health checks
+
+- `GET /health/` returns `200 {"status": "ok", "database": "ok"}`, or `503` when the
+  database is unreachable. Use it for uptime monitoring.
+- `docker compose ps` shows the health of `db`, `redis`, `api` and `web`.
+- Logs: `docker compose logs -f api worker`.
+
+### Upgrades
+
+```sh
+git fetch --tags && git checkout v0.2.0
+docker compose up -d --build
+```
+
+`migrate` runs again before the new API starts. Read [CHANGELOG.md](../CHANGELOG.md)
+before upgrading; changes that need action are listed under "Breaking".
+
+### Backups
+
+The data to keep is the `postgres` volume and, without S3, the `media` volume.
+
+```sh
+docker compose exec -T db pg_dump -U maalem -Fc maalem > maalem-$(date +%F).dump
+docker run --rm -v maalem_media:/media:ro -v "$PWD:/backup" alpine tar czf /backup/media-$(date +%F).tgz -C /media .
+```
+
+Restore a database dump into an empty database:
+
+```sh
+docker compose exec -T db pg_restore -U maalem -d maalem --clean --if-exists < maalem-2026-12-17.dump
+```
+
+Keep copies off the server, and test a restore from time to time.
+
+## Uploaded files on S3
+
+Set `S3_BUCKET` and the other `S3_*` variables to store pictures in any S3-compatible
+bucket. The bucket's files must be publicly readable, directly or through
+`S3_PUBLIC_DOMAIN`. The `media` volume is then unused.
+
+## Payments with CMI
+
+1. Get a merchant account from CMI and its credentials: client ID and store key.
+2. Set `PAYMENT_GATEWAYS=cmi`, `CMI_CLIENT_ID`, `CMI_STORE_KEY`, and `CMI_GATEWAY_URL` to the
+   production URL CMI gives you (the default is CMI's test gateway).
+3. Make sure `PUBLIC_URL` (or `PUBLIC_API_URL`) is the public HTTPS address: each payment
+   sends CMI the callback URL `https://<your domain>/pay/callback/cmi/`, and a booking is
+   only confirmed when this signed callback arrives.
+
+Test against CMI's test gateway on a staging server before switching to production.
+
+## Mobile apps
+
+Build the Android and iOS apps with the production API:
+
+```sh
+cd apps/mobile
+flutter build appbundle --release --dart-define=API_URL=https://maalem.example.ma --dart-define=WEB_URL=https://maalem.example.ma
+flutter build ipa --release --dart-define=API_URL=https://maalem.example.ma --dart-define=WEB_URL=https://maalem.example.ma
+```
+
+Signing and store publication are described in [apps/mobile/README.md](../apps/mobile/README.md).
+
+## Checklist before going live
+
+- Real secrets in `.env`, which stays on the server and out of Git.
+- `MAALEM_ENV=production`, `PAYMENT_GATEWAYS=cmi`, CMI callback URL registered.
+- A hard-to-guess `DJANGO_ADMIN_URL`, and a staff account with a strong password.
+- A working `EMAIL_URL` (sign-up, booking and payment emails).
+- Backups scheduled, and a restore tested.
+- Uptime monitoring on `/health/`.

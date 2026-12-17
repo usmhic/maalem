@@ -32,7 +32,7 @@
 					<h1>{p.display_name}</h1>
 					{#if p.headline}<p class="muted">{p.headline}</p>{/if}
 					<div class="row">
-						<Stars value={p.rating_avg} count={p.rating_count} />
+						<Stars value={p.rating_avg} count={p.rating_count} newLabel={t('common.newPro')} />
 						{#if p.is_verified}<span class="badge badge-success">
 								✓ {t('common.verified')}
 							</span>{/if}

@@ -16,6 +16,8 @@ FROM python:3.14-slim
 RUN groupadd --system app && useradd --system --gid app --home /app app
 WORKDIR /app
 COPY --from=build --chown=app:app /app /app
+# Uploaded files when no S3 bucket is configured; mount a volume here.
+RUN mkdir -p /app/media && chown app:app /app/media
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 USER app
 EXPOSE 8000

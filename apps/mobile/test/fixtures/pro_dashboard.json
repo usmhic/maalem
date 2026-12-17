@@ -1,0 +1,24 @@
+{
+  "status": "approved",
+  "pending_requests": 1,
+  "awaiting_payment": 0,
+  "upcoming": 0,
+  "completed": 1,
+  "open_disputes": 0,
+  "rating_avg": 5.0,
+  "rating_count": 1,
+  "earnings": {
+    "held": 0,
+    "available": 22500,
+    "payout_pending": 0,
+    "paid_out": 0
+  },
+  "profile_checklist": {
+    "bio": true,
+    "avatar": false,
+    "services": true,
+    "availability": true,
+    "portfolio": false,
+    "payout_account": false
+  }
+}

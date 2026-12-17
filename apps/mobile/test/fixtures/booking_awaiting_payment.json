@@ -1,0 +1,71 @@
+{
+  "reference": "MLM-8GHDYF",
+  "kind": "service",
+  "status": "awaiting_payment",
+  "title": "Dépannage électrique",
+  "category": {
+    "slug": "electricite",
+    "name": "Électricité",
+    "description": "Pannes, tableaux, prises, éclairage",
+    "icon": "electrical"
+  },
+  "scheduled_start": "2026-12-18T09:00:00Z",
+  "scheduled_end": "2026-12-18T10:00:00Z",
+  "district": {
+    "slug": "aouama",
+    "name": "Aouama"
+  },
+  "counterpart": {
+    "name": "Karim Électricité",
+    "phone": null,
+    "slug": "karim-electricite",
+    "avatar_url": null
+  },
+  "total_amount": 15750,
+  "expires_at": "2026-12-18T09:00:00Z",
+  "created_at": "2026-12-17T20:46:52.009Z",
+  "viewer_role": "customer",
+  "pricing_unit": "hourly",
+  "quantity": 1,
+  "consultation_mode": "",
+  "address_line": "12 rue de la Liberté, 2e étage",
+  "address_details": "",
+  "description": "Deux prises ne marchent plus dans la chambre.",
+  "provider_note": "Prévoir l'accès au tableau électrique.",
+  "fees": {
+    "base_amount": 15000,
+    "customer_fee": 750,
+    "total_amount": 15750,
+    "currency": "MAD",
+    "free_cancellation_hours": 24
+  },
+  "provider_earning": null,
+  "payment_status": null,
+  "cancellation_reason": "",
+  "completed_at": null,
+  "release_at": null,
+  "consultation_reference": null,
+  "follow_up_references": [],
+  "quotes": [],
+  "events": [
+    {
+      "from_status": "",
+      "to_status": "pending",
+      "note": "",
+      "created_at": "2026-12-17T20:46:52.009Z"
+    },
+    {
+      "from_status": "pending",
+      "to_status": "awaiting_payment",
+      "note": "",
+      "created_at": "2026-12-17T20:46:52.013Z"
+    }
+  ],
+  "review_id": null,
+  "dispute_id": null,
+  "conversation_id": 5,
+  "actions": [
+    "cancel",
+    "pay"
+  ]
+}

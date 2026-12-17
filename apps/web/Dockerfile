@@ -17,7 +17,8 @@ RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
 FROM node:24-slim
 WORKDIR /app
-ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0
+# BODY_SIZE_LIMIT lets profile and portfolio pictures (up to 5 MB) through the server.
+ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0 BODY_SIZE_LIMIT=6M
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/build ./build
 COPY --chown=node:node package.json ./

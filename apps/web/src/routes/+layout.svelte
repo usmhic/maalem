@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import { translator } from '#lib/i18n/index.ts';
 	import type { LayoutProps } from './$types';
@@ -18,7 +17,6 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
 	<title>{t('meta.title')}</title>
 	<meta name="description" content={t('meta.description')} />
 </svelte:head>
@@ -27,7 +25,7 @@
 <header class="topbar">
 	<div class="inner">
 		<a class="brand" href="/" aria-label="Maalem">
-			<span class="logo" aria-hidden="true">م</span>
+			<img class="logo" src="/favicon.svg" alt="" width="36" height="36" />
 			<span>Maalem</span>
 		</a>
 		<button
@@ -120,11 +118,6 @@
 		inline-size: 36px;
 		block-size: 36px;
 		border-radius: 10px;
-		background: var(--teal-700);
-		color: #fff;
-		display: grid;
-		place-items: center;
-		font-size: 1.3rem;
 	}
 	nav {
 		display: none;

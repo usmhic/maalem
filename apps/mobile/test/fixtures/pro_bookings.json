@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "reference": "MLM-8E68HH",
+      "kind": "service",
+      "status": "pending",
+      "title": "Réparation de fuite",
+      "category": {
+        "slug": "plomberie",
+        "name": "Plomberie",
+        "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+        "icon": "plumbing"
+      },
+      "scheduled_start": "2026-12-18T09:30:00Z",
+      "scheduled_end": "2026-12-18T10:30:00Z",
+      "district": {
+        "slug": "california",
+        "name": "California"
+      },
+      "counterpart": {
+        "name": "Omar Client",
+        "phone": null,
+        "slug": null,
+        "avatar_url": null
+      },
+      "total_amount": 25000,
+      "expires_at": "2026-12-18T09:30:00Z",
+      "created_at": "2026-12-17T20:46:52.025Z"
+    }
+  ],
+  "count": 1
+}

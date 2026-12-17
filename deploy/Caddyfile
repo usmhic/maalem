@@ -1,0 +1,34 @@
+# Reverse proxy for the Docker Compose stack: one origin for the web app, the
+# API, the payment pages, the admin and uploaded files.
+#
+# SITE_ADDRESS is ":80" by default (plain HTTP on the published port). Set it to
+# a domain name, such as "maalem.example.ma", and Caddy gets a TLS certificate
+# for it automatically (ports 80 and 443 must reach this machine).
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# Uploaded pictures, written by the API to the shared media volume.
+	handle_path /media/* {
+		root * /srv/media
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	# The API, the payment pages, the admin and its static files.
+	@api path /api/* /pay/* /health/ /static/* {$ADMIN_PATH:/admin/}*
+	handle @api {
+		reverse_proxy api:8000
+	}
+
+	# Everything else is the web app.
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

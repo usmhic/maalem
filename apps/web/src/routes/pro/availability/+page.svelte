@@ -17,7 +17,7 @@
 	);
 </script>
 
-<div class="page stack narrow">
+<div class="page stack">
 	<h1>{t('pro.availability')}</h1>
 	<FormError {form} {t} />
 
@@ -123,9 +123,6 @@
 </div>
 
 <style>
-	.narrow {
-		max-inline-size: 48rem;
-	}
 	.hours {
 		inline-size: 100%;
 		border-collapse: collapse;
@@ -140,7 +137,7 @@
 	.periods {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0.5rem 1.25rem;
 	}
 	.period {
 		display: inline-flex;
@@ -148,7 +145,7 @@
 		gap: 0.25rem;
 	}
 	.period input {
-		inline-size: 7.5rem;
+		inline-size: 9rem;
 	}
 	.two {
 		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));

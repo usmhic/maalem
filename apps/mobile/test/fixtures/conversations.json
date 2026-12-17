@@ -1,0 +1,32 @@
+[
+  {
+    "id": 3,
+    "viewer_role": "customer",
+    "counterpart_name": "Youssef Plomberie",
+    "counterpart_avatar_url": null,
+    "provider_slug": "youssef-plomberie",
+    "last_message": "Bien sûr, je prendrai le kit de réparation. Dites-moi quand.",
+    "last_message_at": "2026-12-17T20:46:52.033Z",
+    "unread_count": 1
+  },
+  {
+    "id": 4,
+    "viewer_role": "customer",
+    "counterpart_name": "Atelier Hamid Peinture",
+    "counterpart_avatar_url": null,
+    "provider_slug": "atelier-hamid-peinture",
+    "last_message": null,
+    "last_message_at": null,
+    "unread_count": 0
+  },
+  {
+    "id": 5,
+    "viewer_role": "customer",
+    "counterpart_name": "Karim Électricité",
+    "counterpart_avatar_url": null,
+    "provider_slug": "karim-electricite",
+    "last_message": null,
+    "last_message_at": null,
+    "unread_count": 0
+  }
+]

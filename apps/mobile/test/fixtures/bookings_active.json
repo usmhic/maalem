@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "reference": "MLM-TSRJ7B",
+      "kind": "service",
+      "status": "confirmed",
+      "title": "Montage de meubles",
+      "category": {
+        "slug": "bricolage",
+        "name": "Petits travaux",
+        "description": "Montage de meubles, fixations",
+        "icon": "handyman"
+      },
+      "scheduled_start": "2026-12-18T09:00:00Z",
+      "scheduled_end": "2026-12-18T10:00:00Z",
+      "district": {
+        "slug": "beni-makada",
+        "name": "Beni Makada"
+      },
+      "counterpart": {
+        "name": "Atelier Hamid Peinture",
+        "phone": "+212600000000",
+        "slug": "atelier-hamid-peinture",
+        "avatar_url": null
+      },
+      "total_amount": 10500,
+      "expires_at": null,
+      "created_at": "2026-12-17T20:46:51.975Z"
+    },
+    {
+      "reference": "MLM-8GHDYF",
+      "kind": "service",
+      "status": "awaiting_payment",
+      "title": "Dépannage électrique",
+      "category": {
+        "slug": "electricite",
+        "name": "Électricité",
+        "description": "Pannes, tableaux, prises, éclairage",
+        "icon": "electrical"
+      },
+      "scheduled_start": "2026-12-18T09:00:00Z",
+      "scheduled_end": "2026-12-18T10:00:00Z",
+      "district": {
+        "slug": "aouama",
+        "name": "Aouama"
+      },
+      "counterpart": {
+        "name": "Karim Électricité",
+        "phone": null,
+        "slug": "karim-electricite",
+        "avatar_url": null
+      },
+      "total_amount": 15750,
+      "expires_at": "2026-12-18T09:00:00Z",
+      "created_at": "2026-12-17T20:46:52.009Z"
+    }
+  ],
+  "count": 2
+}
