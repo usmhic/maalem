@@ -31,6 +31,7 @@ const fr = {
 		from: 'À partir de',
 		free: 'Gratuit',
 		verified: 'Vérifié',
+		newPro: 'Nouveau sur Maalem',
 		reviews: '{n} avis',
 		jobs: '{n} interventions',
 		years: '{n} ans d’expérience',

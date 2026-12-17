@@ -33,6 +33,7 @@ const ar: Dictionary = {
 		from: 'ابتداءً من',
 		free: 'مجاني',
 		verified: 'موثّق',
+		newPro: 'جديد على معلم',
 		reviews: '{n} تقييم',
 		jobs: '{n} خدمة منجزة',
 		years: '{n} سنوات خبرة',
