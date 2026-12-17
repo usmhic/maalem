@@ -1,22 +1,32 @@
 """Demo data for local development and staging. Refuses to run in production.
 
-Creates a staff account, two customers and approved professionals with services,
-weekly hours and a few reviews. Every demo account uses the password given with
-``--password`` (default: ``maalem-demo``).
+Creates a staff account, two customers and approved professionals with services
+and weekly hours. Unless ``--no-activity`` is given, it also creates bookings in
+several states (a request waiting for an answer, one waiting for payment, a
+confirmed job and a finished, paid and reviewed one), with messages, so every
+screen of the apps has something to show. Every demo account uses the password
+given with ``--password`` (default: ``maalem-demo``). Running it again changes nothing.
 """
 
-from datetime import time
+from datetime import datetime, time, timedelta
 from typing import Any
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from maalem.accounts.models import User
+from maalem.bookings import services as bookings
+from maalem.bookings.models import Booking, BookingKind
 from maalem.catalog.models import ServiceCategory
 from maalem.geo.models import City
+from maalem.messaging.services import get_or_create_conversation, send_message
+from maalem.payments import services as payments
+from maalem.providers.availability import available_slots
 from maalem.providers.models import AvailabilityRule, ProviderProfile, ProviderService, ProviderStatus
 from maalem.providers.services import unique_slug
+from maalem.reviews.services import create_review, reply_to_review
 
 PROS: list[dict[str, Any]] = [
     {
@@ -88,9 +98,15 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--password", default="maalem-demo")
+        parser.add_argument(
+            "--no-activity",
+            dest="activity",
+            action="store_false",
+            help="Only create accounts and professionals, without bookings or messages.",
+        )
 
     @transaction.atomic
-    def handle(self, *args, password: str, **options):
+    def handle(self, *args, password: str, activity: bool = True, **options):
         if settings.MAALEM_ENV == "production":
             raise CommandError("Demo data must never be loaded in production.")
         city = City.objects.get(slug="tanger")
@@ -145,4 +161,87 @@ class Command(BaseCommand):
                     AvailabilityRule.objects.create(
                         provider=profile, weekday=weekday, start_time=time(15), end_time=time(19)
                     )
+        if activity:
+            seed_activity()
         self.stdout.write(self.style.SUCCESS(f"Demo data ready. Password for every demo account: {password}"))
+
+
+def _first_slot(provider: ProviderProfile, duration_minutes: int, skip: int = 0) -> datetime:
+    """A free start time in the coming weeks, so the booking passes the usual checks."""
+    days = available_slots(provider, timezone.localdate(), 21, duration_minutes)
+    slots = [slot for _, day_slots in days for slot in day_slots]
+    if len(slots) <= skip:
+        raise CommandError(f"{provider.display_name} has no free slot for the demo bookings.")
+    return slots[skip]
+
+
+def _book(customer: User, slug: str, *, skip: int = 0, description: str) -> Booking:
+    provider = ProviderProfile.objects.get(slug=slug)
+    # A priced service short enough to fit in a half day of opening hours.
+    service = (
+        provider.services.exclude(pricing_unit="on_quote")
+        .filter(estimated_duration_minutes__lte=180)
+        .order_by("sort_order")
+        .first()
+    )
+    assert service is not None
+    duration = 60 if service.pricing_unit == "hourly" else service.estimated_duration_minutes
+    served = provider.districts.first() or provider.city.districts.first()
+    assert served is not None
+    return bookings.create_booking(
+        customer,
+        bookings.BookingRequest(
+            provider=provider,
+            kind=BookingKind.SERVICE,
+            scheduled_start=_first_slot(provider, duration, skip),
+            district=served,
+            address_line="12 rue de la Liberté, 2e étage",
+            description=description,
+            service=service,
+        ),
+    )
+
+
+def _pay(booking: Booking) -> Booking:
+    payment = payments.start_payment(booking, booking.customer, "sandbox")
+    payments.mark_payment_succeeded(payment.reference, f"demo-{payment.reference}", {"demo": True})
+    booking.refresh_from_db()
+    return booking
+
+
+def seed_activity() -> None:
+    """Bookings in several states between the demo customers and professionals."""
+    amina = User.objects.get(email="amina@demo.maalem.ma")
+    omar = User.objects.get(email="omar@demo.maalem.ma")
+    if Booking.objects.filter(customer__in=[amina, omar]).exists():
+        return
+    youssef = User.objects.get(email="youssef.plombier@demo.maalem.ma")
+    karim = User.objects.get(email="karim.elec@demo.maalem.ma")
+    hamid = User.objects.get(email="hamid.peinture@demo.maalem.ma")
+
+    # A job that is finished, paid, confirmed and reviewed: it moves to the past first.
+    done = _book(amina, "youssef-plomberie", description="Le chauffe-eau fuit sous l'évier de la cuisine.")
+    bookings.accept_booking(done, youssef, note="Je passe avec les joints de rechange.")
+    _pay(done)
+    shift = done.scheduled_start - (timezone.now() - timedelta(days=4))
+    Booking.objects.filter(pk=done.pk).update(
+        scheduled_start=done.scheduled_start - shift, scheduled_end=done.scheduled_end - shift
+    )
+    done.refresh_from_db()
+    done = bookings.start_booking(done, youssef)
+    done = bookings.complete_booking(done, youssef, note="Joints changés, plus de fuite.")
+    done = bookings.confirm_completion(done, amina)
+    review = create_review(done, amina, 5, "Ponctuel, propre et très professionnel. Je recommande.")
+    reply_to_review(review, youssef, "Merci Amina, au plaisir de vous aider à nouveau.")
+
+    # A confirmed job coming up, a request waiting for payment, and one waiting for an answer.
+    upcoming = _book(amina, "atelier-hamid-peinture", description="Monter une armoire et deux étagères.")
+    bookings.accept_booking(upcoming, hamid)
+    _pay(upcoming)
+    to_pay = _book(amina, "karim-electricite", description="Deux prises ne marchent plus dans la chambre.")
+    bookings.accept_booking(to_pay, karim, note="Prévoir l'accès au tableau électrique.")
+    _book(omar, "youssef-plomberie", skip=1, description="Changer le robinet de la salle de bain.")
+
+    conversation = get_or_create_conversation(amina, done.provider)
+    send_message(conversation, amina, "Bonjour Youssef, pouvez-vous aussi regarder la chasse d'eau ?")
+    send_message(conversation, youssef, "Bien sûr, je prendrai le kit de réparation. Dites-moi quand.")
