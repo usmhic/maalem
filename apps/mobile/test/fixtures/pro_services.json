@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "category": {
+      "slug": "plomberie",
+      "name": "Plomberie",
+      "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+      "icon": "plumbing"
+    },
+    "title": "Réparation de fuite",
+    "description": "",
+    "pricing_unit": "fixed",
+    "price_amount": 25000,
+    "estimated_duration_minutes": 60,
+    "is_active": true
+  },
+  {
+    "id": 2,
+    "category": {
+      "slug": "plomberie",
+      "name": "Plomberie",
+      "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+      "icon": "plumbing"
+    },
+    "title": "Installation chauffe-eau",
+    "description": "",
+    "pricing_unit": "fixed",
+    "price_amount": 45000,
+    "estimated_duration_minutes": 120,
+    "is_active": true
+  },
+  {
+    "id": 3,
+    "category": {
+      "slug": "plomberie",
+      "name": "Plomberie",
+      "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+      "icon": "plumbing"
+    },
+    "title": "Débouchage canalisation",
+    "description": "",
+    "pricing_unit": "fixed",
+    "price_amount": 30000,
+    "estimated_duration_minutes": 60,
+    "is_active": true
+  },
+  {
+    "id": 4,
+    "category": {
+      "slug": "plomberie",
+      "name": "Plomberie",
+      "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+      "icon": "plumbing"
+    },
+    "title": "Rénovation salle de bain",
+    "description": "",
+    "pricing_unit": "on_quote",
+    "price_amount": null,
+    "estimated_duration_minutes": 240,
+    "is_active": true
+  }
+]

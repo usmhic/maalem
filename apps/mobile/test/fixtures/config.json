@@ -1,0 +1,17 @@
+{
+  "currency": "MAD",
+  "languages": [
+    "fr",
+    "ar"
+  ],
+  "default_city": "tanger",
+  "payment_gateways": [
+    {
+      "code": "sandbox",
+      "label": "Sandbox (test payments)"
+    }
+  ],
+  "booking_min_lead_minutes": 120,
+  "booking_max_advance_days": 60,
+  "payout_minimum_amount": 10000
+}

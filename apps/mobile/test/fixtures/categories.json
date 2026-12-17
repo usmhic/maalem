@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "plomberie",
+    "name": "Plomberie",
+    "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+    "icon": "plumbing"
+  },
+  {
+    "slug": "electricite",
+    "name": "Électricité",
+    "description": "Pannes, tableaux, prises, éclairage",
+    "icon": "electrical"
+  },
+  {
+    "slug": "climatisation",
+    "name": "Climatisation",
+    "description": "Installation, entretien et recharge",
+    "icon": "ac"
+  },
+  {
+    "slug": "electromenager",
+    "name": "Électroménager",
+    "description": "Réparation de machines, frigos, fours",
+    "icon": "appliance"
+  },
+  {
+    "slug": "peinture",
+    "name": "Peinture",
+    "description": "Peinture intérieure et extérieure",
+    "icon": "painting"
+  },
+  {
+    "slug": "menuiserie",
+    "name": "Menuiserie",
+    "description": "Portes, placards, meubles sur mesure",
+    "icon": "carpentry"
+  },
+  {
+    "slug": "maconnerie",
+    "name": "Maçonnerie & carrelage",
+    "description": "Petits travaux, zellige, carrelage",
+    "icon": "masonry"
+  },
+  {
+    "slug": "aluminium",
+    "name": "Aluminium & vitrerie",
+    "description": "Fenêtres, vérandas, vitres",
+    "icon": "aluminium"
+  },
+  {
+    "slug": "serrurerie",
+    "name": "Serrurerie",
+    "description": "Ouverture de porte, serrures",
+    "icon": "locksmith"
+  },
+  {
+    "slug": "etancheite",
+    "name": "Étanchéité",
+    "description": "Terrasses, infiltrations",
+    "icon": "waterproofing"
+  },
+  {
+    "slug": "nettoyage",
+    "name": "Nettoyage",
+    "description": "Ménage, fin de chantier, tapis",
+    "icon": "cleaning"
+  },
+  {
+    "slug": "jardinage",
+    "name": "Jardinage",
+    "description": "Entretien d'espaces verts, taille",
+    "icon": "gardening"
+  },
+  {
+    "slug": "bricolage",
+    "name": "Petits travaux",
+    "description": "Montage de meubles, fixations",
+    "icon": "handyman"
+  },
+  {
+    "slug": "demenagement",
+    "name": "Déménagement",
+    "description": "Transport et manutention",
+    "icon": "moving"
+  }
+]

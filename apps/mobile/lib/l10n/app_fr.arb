@@ -1,0 +1,561 @@
+{
+  "@@locale": "fr",
+  "navSearch": "Trouver un pro",
+  "navBookings": "Réservations",
+  "navMessages": "Messages",
+  "navNotifications": "Notifications",
+  "navAccount": "Mon compte",
+  "navPro": "Espace pro",
+  "navStaff": "Back-office",
+  "navLogin": "Connexion",
+  "navRegister": "Inscription",
+  "navLogout": "Déconnexion",
+  "navSwitchLanguage": "العربية",
+  "navMenu": "Menu",
+  "commonSave": "Enregistrer",
+  "commonCancel": "Annuler",
+  "commonBack": "Retour",
+  "commonConfirm": "Confirmer",
+  "commonSend": "Envoyer",
+  "commonDelete": "Supprimer",
+  "commonAdd": "Ajouter",
+  "commonEdit": "Modifier",
+  "commonSeeAll": "Tout voir",
+  "commonFrom": "À partir de",
+  "commonFree": "Gratuit",
+  "commonVerified": "Vérifié",
+  "commonReviews": "{n} avis",
+  "@commonReviews": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commonJobs": "{n} interventions",
+  "@commonJobs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commonYears": "{n} ans d’expérience",
+  "@commonYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commonMinutes": "{n} min",
+  "@commonMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commonOptional": "facultatif",
+  "commonSaved": "Enregistré.",
+  "commonNone": "Aucun",
+  "commonTotal": "Total",
+  "commonStatus": "Statut",
+  "commonDate": "Date",
+  "commonPrevious": "Précédent",
+  "commonNext": "Suivant",
+  "commonPage": "Page {n}",
+  "@commonPage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsFixed": "prix fixe",
+  "unitsHourly": "/ heure",
+  "unitsPerSqm": "/ m²",
+  "unitsOnQuote": "sur devis",
+  "statusPending": "En attente du pro",
+  "statusAwaitingPayment": "À payer",
+  "statusConfirmed": "Confirmée",
+  "statusInProgress": "En cours",
+  "statusCompleted": "Terminée",
+  "statusDisputed": "Litige en cours",
+  "statusCancelled": "Annulée",
+  "statusDeclined": "Refusée",
+  "statusExpired": "Expirée",
+  "statusRefunded": "Remboursée",
+  "kindService": "Intervention",
+  "kindConsultation": "Consultation",
+  "homeTitle": "Des pros de confiance, près de chez vous à Tanger",
+  "homeSubtitle": "Plombiers, électriciens, peintres, techniciens… Comparez, réservez et payez en toute sécurité.",
+  "homeSearchPlaceholder": "Ex. fuite d’eau, climatiseur, peinture…",
+  "homeSearchButton": "Rechercher",
+  "homeCategories": "Services populaires",
+  "homeTopPros": "Pros recommandés",
+  "homeHow": "Comment ça marche",
+  "homeStep1": "Décrivez votre besoin",
+  "homeStep1Text": "Choisissez un service ou demandez une consultation à petit prix pour un diagnostic.",
+  "homeStep2": "Choisissez un pro",
+  "homeStep2Text": "Comparez les avis, les prix et les disponibilités des professionnels de votre quartier.",
+  "homeStep3": "Payez en sécurité",
+  "homeStep3Text": "Le prix total est affiché avant paiement. Le pro est payé une fois le travail terminé.",
+  "homeBecomePro": "Vous êtes artisan ou technicien ?",
+  "homeBecomeProText": "Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients à Tanger.",
+  "homeBecomeProCta": "Devenir pro sur Maalem",
+  "searchTitle": "Trouver un professionnel",
+  "searchCategory": "Service",
+  "searchAllCategories": "Tous les services",
+  "searchDistrict": "Quartier",
+  "searchAllDistricts": "Toute la ville",
+  "searchKeywords": "Mots-clés",
+  "searchSort": "Trier par",
+  "searchSortRecommended": "Recommandés",
+  "searchSortRating": "Mieux notés",
+  "searchSortPrice": "Prix le plus bas",
+  "searchSortReviews": "Plus d’avis",
+  "searchSortNewest": "Nouveaux",
+  "searchMinRating": "Note minimale",
+  "searchMaxPrice": "Prix max (MAD)",
+  "searchAvailableOn": "Disponible le",
+  "searchConsultations": "Propose des consultations",
+  "searchVerified": "Identité vérifiée",
+  "searchApply": "Filtrer",
+  "searchResults": "{n} professionnel(s)",
+  "@searchResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "searchEmpty": "Aucun professionnel ne correspond à ces critères pour le moment.",
+  "providerAbout": "À propos",
+  "providerServices": "Services et tarifs",
+  "providerPortfolio": "Réalisations",
+  "providerReviews": "Avis clients",
+  "providerHours": "Horaires",
+  "providerDistricts": "Zones d’intervention",
+  "providerWholeCity": "Toute la ville",
+  "providerBook": "Réserver",
+  "providerConsult": "Demander une consultation",
+  "providerConsultationPrice": "Consultation : {price}",
+  "@providerConsultationPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "providerConsultationHint": "Le pro évalue votre problème et vous envoie un devis avant les travaux.",
+  "providerMessage": "Envoyer un message",
+  "providerMessagePlaceholder": "Bonjour, je voudrais savoir si…",
+  "providerMemberSince": "Membre depuis {date}",
+  "@providerMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "providerLanguages": "Langues",
+  "providerNoReviews": "Pas encore d’avis.",
+  "providerReplyFrom": "Réponse du pro",
+  "providerClosed": "Fermé",
+  "bookTitle": "Réserver {name}",
+  "@bookTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookConsultationTitle": "Consultation avec {name}",
+  "@bookConsultationTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookService": "Service",
+  "bookCategory": "Domaine",
+  "bookQuantityHours": "Nombre d’heures",
+  "bookQuantitySqm": "Surface (m²)",
+  "bookSlot": "Choisissez un créneau",
+  "bookNoSlots": "Aucun créneau libre ces jours-ci.",
+  "bookEarlier": "Jours précédents",
+  "bookLater": "Jours suivants",
+  "bookDistrict": "Quartier",
+  "bookAddress": "Adresse",
+  "bookAddressDetails": "Complément (étage, repère…)",
+  "bookAddressPrivacy": "Votre adresse exacte n’est communiquée au pro qu’après acceptation.",
+  "bookDescription": "Décrivez le problème",
+  "bookDescriptionHint": "Plus votre description est précise, plus le pro peut vous répondre rapidement.",
+  "bookMode": "Type de consultation",
+  "bookOnSite": "Sur place",
+  "bookRemote": "Par téléphone / vidéo",
+  "bookSummary": "Récapitulatif",
+  "bookPrice": "Prix du professionnel",
+  "bookFee": "Frais de service",
+  "bookOnQuote": "Prix sur devis",
+  "bookOnQuoteHint": "Le pro vous proposera un prix en acceptant la demande. Vous payez seulement si vous êtes d’accord.",
+  "bookFreeCancellation": "Annulation gratuite jusqu’à {h} h avant le rendez-vous.",
+  "@bookFreeCancellation": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "bookPayLater": "Vous ne payez qu’après acceptation par le pro.",
+  "bookSubmit": "Envoyer la demande",
+  "bookLoginRequired": "Connectez-vous pour réserver.",
+  "bookPickSlot": "Choisissez un créneau.",
+  "bookingsTitle": "Mes réservations",
+  "bookingsActive": "En cours",
+  "bookingsPast": "Historique",
+  "bookingsEmpty": "Aucune réservation pour le moment.",
+  "bookingsWith": "avec {name}",
+  "@bookingsWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsReference": "Référence",
+  "bookingsWhen": "Rendez-vous",
+  "bookingsWhere": "Adresse",
+  "bookingsDescription": "Votre demande",
+  "bookingsProviderNote": "Message du pro",
+  "bookingsContact": "Contact",
+  "bookingsPay": "Payer {amount}",
+  "@bookingsPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsExpiresAt": "À faire avant le {date}",
+  "@bookingsExpiresAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsCancel": "Annuler la réservation",
+  "bookingsCancelReason": "Motif (facultatif)",
+  "bookingsCancelWarning": "Selon les conditions d’annulation, des frais peuvent s’appliquer.",
+  "bookingsReview": "Laisser un avis",
+  "bookingsRating": "Note",
+  "bookingsComment": "Commentaire",
+  "bookingsSendReview": "Publier l’avis",
+  "bookingsConfirmCompletion": "Confirmer que le travail est terminé",
+  "bookingsConfirmCompletionHint": "Le paiement est alors versé au professionnel. Sans confirmation ni litige, il l’est automatiquement après le délai de réclamation.",
+  "bookingsDispute": "Signaler un problème",
+  "bookingsDisputeReason": "Motif",
+  "bookingsDisputeDescription": "Expliquez ce qui s’est passé",
+  "bookingsOpenDispute": "Ouvrir un litige",
+  "bookingsViewDispute": "Voir le litige",
+  "bookingsQuotes": "Devis",
+  "bookingsQuoteFrom": "Devis : {title}",
+  "@bookingsQuoteFrom": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsValidUntil": "Valable jusqu’au {date}",
+  "@bookingsValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsAcceptQuote": "Accepter et réserver",
+  "bookingsDeclineQuote": "Refuser",
+  "bookingsChooseDate": "Date et heure souhaitées",
+  "bookingsFollowUp": "Intervention suite à la consultation",
+  "bookingsFromConsultation": "Suite à la consultation {ref}",
+  "@bookingsFromConsultation": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingsHistory": "Historique",
+  "bookingsPaymentSuccess": "Paiement reçu. Votre réservation est confirmée.",
+  "bookingsPaymentFailed": "Le paiement n’a pas abouti. Vous pouvez réessayer.",
+  "bookingsPaymentPending": "Paiement en cours de vérification…",
+  "bookingsMessage": "Écrire au pro",
+  "bookingsRefunded": "Remboursé : {amount}",
+  "@bookingsRefunded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeReasonsNoShow": "Le pro n’est pas venu",
+  "disputeReasonsPoorQuality": "Travail mal fait",
+  "disputeReasonsIncomplete": "Travail inachevé",
+  "disputeReasonsDamage": "Dégâts causés",
+  "disputeReasonsOvercharge": "Demande de paiement supplémentaire",
+  "disputeReasonsCustomerIssue": "Problème avec le client",
+  "disputeReasonsOther": "Autre",
+  "disputesTitle": "Litige · {ref}",
+  "@disputesTitle": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "disputesOpen": "Ouvert",
+  "disputesUnderReview": "En cours d’examen",
+  "disputesResolved": "Résolu",
+  "disputesResolution": "Décision",
+  "disputesFullRefund": "Remboursement total",
+  "disputesPartialRefund": "Remboursement partiel",
+  "disputesRelease": "Paiement versé au professionnel",
+  "disputesTeam": "Équipe Maalem",
+  "disputesAddMessage": "Ajouter un message ou une précision",
+  "messagesTitle": "Messages",
+  "messagesEmpty": "Aucune conversation.",
+  "messagesPlaceholder": "Votre message…",
+  "messagesYou": "Vous",
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "Aucune notification.",
+  "notificationsMarkAll": "Tout marquer comme lu",
+  "accountTitle": "Mon compte",
+  "accountProfile": "Profil",
+  "accountFullName": "Nom complet",
+  "accountEmail": "E-mail",
+  "accountPhone": "Téléphone",
+  "accountLanguage": "Langue",
+  "accountPassword": "Mot de passe",
+  "accountCurrentPassword": "Mot de passe actuel",
+  "accountNewPassword": "Nouveau mot de passe",
+  "accountChangePassword": "Changer le mot de passe",
+  "accountPasswordChanged": "Mot de passe modifié. Reconnectez-vous sur vos autres appareils.",
+  "accountPayments": "Mes paiements",
+  "accountReviews": "Mes avis",
+  "accountLogoutAll": "Se déconnecter de tous les appareils",
+  "accountDanger": "Zone sensible",
+  "accountDeleteAccount": "Supprimer mon compte",
+  "accountDeleteHint": "Vos données personnelles seront anonymisées. Les réservations en cours doivent être terminées.",
+  "authLoginTitle": "Connexion",
+  "authRegisterTitle": "Créer un compte",
+  "authEmail": "E-mail",
+  "authPassword": "Mot de passe",
+  "authPasswordHint": "8 caractères minimum, évitez les mots de passe courants.",
+  "authFullName": "Nom et prénom",
+  "authPhone": "Téléphone (06…)",
+  "authLogin": "Se connecter",
+  "authRegister": "Créer mon compte",
+  "authNoAccount": "Pas encore de compte ?",
+  "authHaveAccount": "Déjà inscrit ?",
+  "authTerms": "En créant un compte, vous acceptez les conditions d’utilisation de Maalem.",
+  "proDashboard": "Tableau de bord",
+  "proBookings": "Demandes",
+  "proServices": "Services",
+  "proAvailability": "Disponibilités",
+  "proProfile": "Profil pro",
+  "proEarnings": "Revenus",
+  "proReviews": "Avis",
+  "proOnboardingTitle": "Devenir professionnel sur Maalem",
+  "proOnboardingIntro": "Présentez votre activité. Notre équipe vérifie chaque profil avant sa mise en ligne.",
+  "proDisplayName": "Nom affiché (vous ou votre entreprise)",
+  "proHeadline": "Accroche",
+  "proBio": "Présentation",
+  "proCategories": "Vos métiers",
+  "proDistricts": "Quartiers desservis",
+  "proDistrictsHint": "Ne cochez rien si vous intervenez dans toute la ville.",
+  "proYears": "Années d’expérience",
+  "proLanguages": "Langues parlées",
+  "proAcceptsConsultations": "Je propose des consultations (diagnostic / devis)",
+  "proConsultationPrice": "Prix de la consultation (MAD, 0 = gratuite)",
+  "proConsultationMode": "Mode de consultation",
+  "proConsultationDuration": "Durée de la consultation (minutes)",
+  "proBoth": "Sur place ou à distance",
+  "proCreate": "Créer mon profil",
+  "proStatusPending": "Votre profil est en cours de vérification par l’équipe Maalem.",
+  "proStatusApproved": "Votre profil est en ligne.",
+  "proStatusSuspended": "Votre profil est suspendu. Contactez le support.",
+  "proStatusRejected": "Votre profil n’a pas été validé. Contactez le support.",
+  "proPendingRequests": "Nouvelles demandes",
+  "proAwaitingPayment": "En attente de paiement",
+  "proUpcoming": "À venir",
+  "proCompleted": "Terminées",
+  "proOpenDisputes": "Litiges",
+  "proChecklist": "Complétez votre profil",
+  "proCheckBio": "Ajouter une présentation",
+  "proCheckAvatar": "Ajouter une photo",
+  "proCheckServices": "Ajouter au moins un service",
+  "proCheckAvailability": "Définir vos horaires",
+  "proCheckPortfolio": "Montrer vos réalisations",
+  "proCheckPayoutAccount": "Renseigner votre RIB pour être payé",
+  "proHeld": "Bloqués (travaux en cours)",
+  "proAvailable": "Disponibles",
+  "proPayoutPending": "Virement demandé",
+  "proPaidOut": "Versés",
+  "proRequestPayout": "Demander un virement",
+  "proPayoutMin": "Montant minimum : {amount}",
+  "@proPayoutMin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "proPayouts": "Virements",
+  "proEarningsList": "Détail par réservation",
+  "proCommission": "Commission",
+  "proNet": "Net pour vous",
+  "proPayoutAccount": "Compte bancaire",
+  "proAccountHolder": "Titulaire du compte",
+  "proRib": "RIB (24 chiffres)",
+  "proRibSaved": "RIB enregistré se terminant par {last4}",
+  "@proRibSaved": {
+    "placeholders": {
+      "last4": {
+        "type": "String"
+      }
+    }
+  },
+  "proAddService": "Ajouter un service",
+  "proServiceTitle": "Intitulé",
+  "proServiceDescription": "Description",
+  "proPricingUnit": "Tarification",
+  "proPrice": "Prix (MAD)",
+  "proDuration": "Durée estimée (minutes)",
+  "proActive": "Visible",
+  "proHidden": "Masqué",
+  "proWeeklyHours": "Horaires hebdomadaires",
+  "proHoursHint": "Indiquez vos plages de travail. Les clients ne peuvent réserver que sur ces créneaux.",
+  "proAddPeriod": "Ajouter une plage",
+  "proTimeOff": "Absences et congés",
+  "proAddTimeOff": "Bloquer une période",
+  "proStart": "Début",
+  "proEnd": "Fin",
+  "proReason": "Motif",
+  "proAvatar": "Photo de profil",
+  "proPortfolio": "Réalisations",
+  "proAddPhoto": "Ajouter une photo",
+  "proCaption": "Légende",
+  "proAccept": "Accepter",
+  "proAcceptPrice": "Votre prix (MAD)",
+  "proAcceptNote": "Message au client (facultatif)",
+  "proDecline": "Refuser",
+  "proDeclineReason": "Motif du refus",
+  "proStartJob": "Commencer l’intervention",
+  "proCompleteJob": "Marquer comme terminée",
+  "proCompleteNote": "Compte rendu (facultatif)",
+  "proSendQuote": "Envoyer un devis",
+  "proQuoteTitle": "Travaux proposés",
+  "proQuoteAmount": "Montant (MAD)",
+  "proQuoteDuration": "Durée estimée (minutes)",
+  "proQuoteValidity": "Validité (jours)",
+  "proCustomer": "Client",
+  "proAddressHidden": "Adresse visible après acceptation",
+  "proReply": "Répondre",
+  "proReplyPlaceholder": "Votre réponse publique…",
+  "languageNamesAr": "Arabe / Darija",
+  "languageNamesFr": "Français",
+  "languageNamesEs": "Espagnol",
+  "languageNamesEn": "Anglais",
+  "languageNamesZgh": "Amazigh",
+  "earningStatusHeld": "Bloqué",
+  "earningStatusAvailable": "Disponible",
+  "earningStatusPaidOut": "Versé",
+  "earningStatusReversed": "Annulé (remboursé)",
+  "payoutStatusRequested": "Demandé",
+  "payoutStatusPaid": "Effectué",
+  "payoutStatusRejected": "Rejeté",
+  "providerStatusPending": "À valider",
+  "providerStatusApproved": "En ligne",
+  "providerStatusSuspended": "Suspendu",
+  "providerStatusRejected": "Refusé",
+  "proAreaViewPublic": "Voir mon profil public",
+  "proAreaRating": "Note moyenne",
+  "proAreaNoServices": "Aucun service pour le moment.",
+  "proAreaNoTimeOff": "Aucune absence prévue.",
+  "proAreaNoReviews": "Aucun avis pour le moment.",
+  "proAreaNoEarnings": "Aucun revenu pour le moment.",
+  "proAreaNoPayouts": "Aucun virement.",
+  "proAreaPayoutRequested": "Virement demandé. Il sera traité sous 2 jours ouvrés.",
+  "proAreaPayoutAccountMissing": "Ajoutez votre RIB dans votre profil pour recevoir vos virements.",
+  "proAreaDay": "Jour",
+  "proAreaPeriods": "Plages",
+  "proAreaClosedDay": "Repos",
+  "proAreaSave": "Enregistrer les horaires",
+  "proAreaRemove": "Retirer",
+  "proAreaDeletePhoto": "Supprimer la photo",
+  "proAreaChangeAvatar": "Changer la photo",
+  "proAreaUploadHint": "JPEG, PNG ou WebP, 5 Mo maximum.",
+  "proAreaGross": "Montant",
+  "proAreaRepliedOn": "Réponse publiée le {date}",
+  "@proAreaRepliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proAreaFilterPending": "À traiter",
+  "proAreaConsultation": "Consultations",
+  "proAreaMinutesShort": "min",
+  "weekdays0": "Lundi",
+  "weekdays1": "Mardi",
+  "weekdays2": "Mercredi",
+  "weekdays3": "Jeudi",
+  "weekdays4": "Vendredi",
+  "weekdays5": "Samedi",
+  "weekdays6": "Dimanche",
+  "errorsGeneric": "Une erreur est survenue. Réessayez.",
+  "errorsNotFound": "Introuvable.",
+  "errorsForbidden": "Accès refusé.",
+  "errorsNotAuthenticated": "Connectez-vous pour continuer.",
+  "errorsValidationError": "Certains champs sont invalides.",
+  "errorsInvalidCredentials": "E-mail ou mot de passe incorrect.",
+  "errorsEmailTaken": "Un compte existe déjà avec cet e-mail.",
+  "errorsWeakPassword": "Mot de passe trop faible.",
+  "errorsSlotUnavailable": "Ce créneau n’est plus disponible. Choisissez-en un autre.",
+  "errorsDistrictNotServed": "Ce professionnel n’intervient pas dans ce quartier.",
+  "errorsProviderUnavailable": "Ce professionnel n’accepte pas de réservations pour le moment.",
+  "errorsCannotBookYourself": "Vous ne pouvez pas réserver vos propres services.",
+  "errorsAmountRequired": "Indiquez un prix pour accepter cette demande.",
+  "errorsTooEarly": "Il est trop tôt pour cette action.",
+  "errorsInvalidState": "Cette action n’est plus possible.",
+  "errorsPayoutBelowMinimum": "Le montant disponible est inférieur au minimum de virement.",
+  "errorsPayoutAccountMissing": "Ajoutez votre RIB avant de demander un virement.",
+  "errorsInvalidRib": "Un RIB marocain comporte 24 chiffres.",
+  "errorsConsultationPriceTooHigh": "Prix de consultation trop élevé pour ces métiers.",
+  "errorsDisputeWindowClosed": "Le délai pour signaler un problème est dépassé.",
+  "errorsAlreadyReviewed": "Vous avez déjà laissé un avis.",
+  "errorsInvalidImage": "Image invalide (JPEG, PNG ou WebP, 5 Mo max).",
+  "errorsImageTooLarge": "Image trop lourde (5 Mo max).",
+  "errorsTooManyRequests": "Trop de tentatives. Patientez un moment.",
+  "errorsInvalidAvailability": "Plages horaires invalides ou qui se chevauchent.",
+  "errorsCategoryNotInProfile": "Ajoutez d’abord ce métier à votre profil.",
+  "appName": "Maalem",
+  "appRetry": "Réessayer",
+  "appRequired": "Champ obligatoire",
+  "appTooShort": "Trop court",
+  "appSignInToBook": "Connectez-vous pour voir et suivre vos réservations.",
+  "appSignInToMessage": "Connectez-vous pour échanger avec les professionnels.",
+  "appSignInToAccount": "Connectez-vous pour gérer votre compte.",
+  "appTabExplore": "Explorer",
+  "appTabPro": "Espace pro",
+  "appTabAccount": "Compte",
+  "appUnsavedChanges": "Quitter sans enregistrer ?",
+  "appDiscard": "Quitter",
+  "errorsNetwork": "Impossible de joindre Maalem. Vérifiez votre connexion."
+}

@@ -1,0 +1,92 @@
+{
+  "reference": "MLM-DA4T2G",
+  "kind": "service",
+  "status": "completed",
+  "title": "Réparation de fuite",
+  "category": {
+    "slug": "plomberie",
+    "name": "Plomberie",
+    "description": "Fuites, sanitaires, chauffe-eau, canalisations",
+    "icon": "plumbing"
+  },
+  "scheduled_start": "2026-12-13T20:46:51.931Z",
+  "scheduled_end": "2026-12-13T21:46:51.931Z",
+  "district": {
+    "slug": "california",
+    "name": "California"
+  },
+  "counterpart": {
+    "name": "Youssef Plomberie",
+    "phone": "+212600000000",
+    "slug": "youssef-plomberie",
+    "avatar_url": null
+  },
+  "total_amount": 26250,
+  "expires_at": null,
+  "created_at": "2026-12-17T20:46:51.901Z",
+  "viewer_role": "customer",
+  "pricing_unit": "fixed",
+  "quantity": 1,
+  "consultation_mode": "",
+  "address_line": "12 rue de la Liberté, 2e étage",
+  "address_details": "",
+  "description": "Le chauffe-eau fuit sous l'évier de la cuisine.",
+  "provider_note": "Joints changés, plus de fuite.",
+  "fees": {
+    "base_amount": 25000,
+    "customer_fee": 1250,
+    "total_amount": 26250,
+    "currency": "MAD",
+    "free_cancellation_hours": 24
+  },
+  "provider_earning": null,
+  "payment_status": "succeeded",
+  "cancellation_reason": "",
+  "completed_at": "2026-12-17T20:46:51.941Z",
+  "release_at": "2026-12-17T20:46:51.951Z",
+  "consultation_reference": null,
+  "follow_up_references": [],
+  "quotes": [],
+  "events": [
+    {
+      "from_status": "",
+      "to_status": "pending",
+      "note": "",
+      "created_at": "2026-12-17T20:46:51.902Z"
+    },
+    {
+      "from_status": "pending",
+      "to_status": "awaiting_payment",
+      "note": "",
+      "created_at": "2026-12-17T20:46:51.909Z"
+    },
+    {
+      "from_status": "awaiting_payment",
+      "to_status": "confirmed",
+      "note": "payment PAY96RHGTDZTY3N5HY9H",
+      "created_at": "2026-12-17T20:46:51.925Z"
+    },
+    {
+      "from_status": "confirmed",
+      "to_status": "in_progress",
+      "note": "",
+      "created_at": "2026-12-17T20:46:51.935Z"
+    },
+    {
+      "from_status": "in_progress",
+      "to_status": "completed",
+      "note": "Joints changés, plus de fuite.",
+      "created_at": "2026-12-17T20:46:51.941Z"
+    },
+    {
+      "from_status": "completed",
+      "to_status": "completed",
+      "note": "customer confirmed completion",
+      "created_at": "2026-12-17T20:46:51.954Z"
+    }
+  ],
+  "review_id": 2,
+  "dispute_id": null,
+  "conversation_id": 3,
+  "actions": []
+}
