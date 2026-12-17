@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Production image of the Maalem API (also used for the task worker and the scheduler).
-FROM python:3.14-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -12,7 +12,7 @@ RUN MAALEM_ENV=staging DJANGO_SECRET_KEY=build-only JWT_SECRET=build-only-build-
     DATABASE_URL=postgres://build@localhost/build PAYMENT_GATEWAYS=sandbox \
     .venv/bin/python manage.py collectstatic --noinput
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 RUN groupadd --system app && useradd --system --gid app --home /app app
 WORKDIR /app
 COPY --from=build --chown=app:app /app /app
