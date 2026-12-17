@@ -55,7 +55,7 @@
 </div>
 
 <style>
-	.narrow {
+	.narrow > * {
 		max-inline-size: 46rem;
 	}
 	.reply {

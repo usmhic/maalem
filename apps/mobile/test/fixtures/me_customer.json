@@ -1,0 +1,14 @@
+{
+  "id": 2,
+  "email": "amina@demo.maalem.ma",
+  "full_name": "Amina Customer",
+  "phone": "+212612345678",
+  "preferred_language": "fr",
+  "roles": [
+    "customer"
+  ],
+  "city": "tanger",
+  "provider_slug": null,
+  "provider_status": null,
+  "date_joined": "2026-12-17T20:44:39.914Z"
+}

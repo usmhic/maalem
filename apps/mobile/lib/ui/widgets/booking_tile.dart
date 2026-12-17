@@ -1,0 +1,93 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../api/models.dart';
+import '../../format.dart';
+import '../l10n.dart';
+import 'common.dart';
+
+class BookingTile extends StatelessWidget {
+  const BookingTile({super.key, required this.booking, this.asProvider = false});
+
+  final BookingSummary booking;
+  final bool asProvider;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = context.lang;
+    final b = booking;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push(asProvider ? '/pro/bookings/${b.reference}' : '/bookings/${b.reference}'),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(categoryIcons[b.category.icon] ?? '🛠️', style: const TextStyle(fontSize: 22)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(b.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                        Text(l.bookingsWith(b.counterpart.name), style: TextStyle(color: muted)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  StatusBadge(b.status),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  _Meta(Icons.schedule, Fmt.dateTime(b.scheduledStart, lang)),
+                  _Meta(Icons.place_outlined, b.district.name),
+                  if (b.totalAmount != null) _Meta(Icons.payments_outlined, Fmt.mad(b.totalAmount, lang)),
+                  _Meta(Icons.tag, b.reference),
+                ],
+              ),
+              if (b.expiresAt != null && (b.status == 'pending' || b.status == 'awaiting_payment'))
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    l.bookingsExpiresAt(Fmt.dateTime(b.expiresAt, lang)),
+                    style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 13),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Meta extends StatelessWidget {
+  const _Meta(this.icon, this.text);
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 15, color: muted),
+        const SizedBox(width: 4),
+        Text(text, style: TextStyle(fontSize: 13, color: muted)),
+      ],
+    );
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "reference": "MLM-TSRJ7B",
+  "kind": "service",
+  "status": "confirmed",
+  "title": "Montage de meubles",
+  "category": {
+    "slug": "bricolage",
+    "name": "Petits travaux",
+    "description": "Montage de meubles, fixations",
+    "icon": "handyman"
+  },
+  "scheduled_start": "2026-12-18T09:00:00Z",
+  "scheduled_end": "2026-12-18T10:00:00Z",
+  "district": {
+    "slug": "beni-makada",
+    "name": "Beni Makada"
+  },
+  "counterpart": {
+    "name": "Atelier Hamid Peinture",
+    "phone": "+212600000000",
+    "slug": "atelier-hamid-peinture",
+    "avatar_url": null
+  },
+  "total_amount": 10500,
+  "expires_at": null,
+  "created_at": "2026-12-17T20:46:51.975Z",
+  "viewer_role": "customer",
+  "pricing_unit": "hourly",
+  "quantity": 1,
+  "consultation_mode": "",
+  "address_line": "12 rue de la Liberté, 2e étage",
+  "address_details": "",
+  "description": "Monter une armoire et deux étagères.",
+  "provider_note": "",
+  "fees": {
+    "base_amount": 10000,
+    "customer_fee": 500,
+    "total_amount": 10500,
+    "currency": "MAD",
+    "free_cancellation_hours": 24
+  },
+  "provider_earning": null,
+  "payment_status": "succeeded",
+  "cancellation_reason": "",
+  "completed_at": null,
+  "release_at": null,
+  "consultation_reference": null,
+  "follow_up_references": [],
+  "quotes": [],
+  "events": [
+    {
+      "from_status": "",
+      "to_status": "pending",
+      "note": "",
+      "created_at": "2026-12-17T20:46:51.976Z"
+    },
+    {
+      "from_status": "pending",
+      "to_status": "awaiting_payment",
+      "note": "",
+      "created_at": "2026-12-17T20:46:51.982Z"
+    },
+    {
+      "from_status": "awaiting_payment",
+      "to_status": "confirmed",
+      "note": "payment PAYVFZXAD25A9DXS3VR3",
+      "created_at": "2026-12-17T20:46:51.994Z"
+    }
+  ],
+  "review_id": null,
+  "dispute_id": null,
+  "conversation_id": 4,
+  "actions": [
+    "cancel",
+    "dispute"
+  ]
+}

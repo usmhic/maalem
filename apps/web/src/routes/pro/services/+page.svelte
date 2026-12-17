@@ -119,7 +119,7 @@
 </div>
 
 <style>
-	.narrow {
+	.narrow > * {
 		max-inline-size: 48rem;
 	}
 	.three {

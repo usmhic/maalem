@@ -31,6 +31,7 @@
 	.pro-tabs {
 		overflow-x: auto;
 		margin-block-start: 1rem;
+		padding-block: 0;
 		white-space: nowrap;
 	}
 </style>

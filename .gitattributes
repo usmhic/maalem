@@ -1,11 +1,25 @@
 * text=auto eol=lf
+
 *.png binary
 *.jpg binary
+*.jpeg binary
 *.webp binary
 *.ico binary
 *.jar binary
-*.ttf binary
 *.otf binary
+*.ttf binary
+
+# Generated files: collapsed in diffs.
+openapi/openapi.json linguist-generated=true
+apps/web/src/lib/api/schema.ts linguist-generated=true
+examples/book-a-pro/src/schema.d.ts linguist-generated=true
+apps/mobile/lib/l10n/app_localizations*.dart linguist-generated=true
+apps/mobile/test/fixtures/*.json linguist-generated=true
+pnpm-lock.yaml -diff linguist-generated=true
+uv.lock -diff linguist-generated=true
+pubspec.lock linguist-generated=true
+
+# Windows scripts keep CRLF.
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf

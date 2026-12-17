@@ -1,0 +1,101 @@
+{
+  "items": [
+    {
+      "id": 29,
+      "kind": "message_received",
+      "title": "Nouveau message",
+      "body": "Youssef Plomberie : Bien sûr, je prendrai le kit de réparation. Dites-moi quand.",
+      "data": {
+        "path": "/messages/3",
+        "conversation": 3
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:52.034Z"
+    },
+    {
+      "id": 26,
+      "kind": "booking_accepted",
+      "title": "Demande acceptée",
+      "body": "Karim Électricité a accepté votre demande MLM-8GHDYF. Payez pour confirmer.",
+      "data": {
+        "path": "/bookings/MLM-8GHDYF",
+        "booking": "MLM-8GHDYF"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:52.014Z"
+    },
+    {
+      "id": 23,
+      "kind": "booking_confirmed",
+      "title": "Réservation confirmée",
+      "body": "La réservation MLM-TSRJ7B du 18/12/2026 09:00 est confirmée.",
+      "data": {
+        "path": "/bookings/MLM-TSRJ7B",
+        "booking": "MLM-TSRJ7B"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:51.996Z"
+    },
+    {
+      "id": 22,
+      "kind": "booking_accepted",
+      "title": "Demande acceptée",
+      "body": "Atelier Hamid Peinture a accepté votre demande MLM-TSRJ7B. Payez pour confirmer.",
+      "data": {
+        "path": "/bookings/MLM-TSRJ7B",
+        "booking": "MLM-TSRJ7B"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:51.984Z"
+    },
+    {
+      "id": 19,
+      "kind": "booking_completed",
+      "title": "Intervention terminée",
+      "body": "Youssef Plomberie a terminé MLM-DA4T2G. Donnez votre avis !",
+      "data": {
+        "path": "/bookings/MLM-DA4T2G",
+        "booking": "MLM-DA4T2G"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:51.948Z"
+    },
+    {
+      "id": 18,
+      "kind": "booking_started",
+      "title": "Intervention commencée",
+      "body": "Youssef Plomberie a commencé l'intervention MLM-DA4T2G.",
+      "data": {
+        "path": "/bookings/MLM-DA4T2G",
+        "booking": "MLM-DA4T2G"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:51.937Z"
+    },
+    {
+      "id": 16,
+      "kind": "booking_confirmed",
+      "title": "Réservation confirmée",
+      "body": "La réservation MLM-DA4T2G du 18/12/2026 09:00 est confirmée.",
+      "data": {
+        "path": "/bookings/MLM-DA4T2G",
+        "booking": "MLM-DA4T2G"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:51.929Z"
+    },
+    {
+      "id": 15,
+      "kind": "booking_accepted",
+      "title": "Demande acceptée",
+      "body": "Youssef Plomberie a accepté votre demande MLM-DA4T2G. Payez pour confirmer.",
+      "data": {
+        "path": "/bookings/MLM-DA4T2G",
+        "booking": "MLM-DA4T2G"
+      },
+      "read_at": null,
+      "created_at": "2026-12-17T20:46:51.911Z"
+    }
+  ],
+  "count": 8
+}

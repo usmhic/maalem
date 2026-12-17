@@ -49,8 +49,7 @@
 		<div class="card stack-sm">
 			<span class="small muted">{t('proArea.rating')}</span>
 			<span>
-				<Stars value={d.rating_avg} />
-				<span class="small muted">{t('common.reviews', { n: d.rating_count })}</span>
+				<Stars value={d.rating_avg} count={d.rating_count} newLabel={t('common.newPro')} />
 			</span>
 		</div>
 	</section>
@@ -93,7 +92,7 @@
 
 <style>
 	.stats {
-		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
 	}
 	.figure {
 		font-size: 1.6rem;
