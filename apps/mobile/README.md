@@ -11,7 +11,7 @@ its screens, so a notification's link opens the matching screen.
 ## Requirements
 
 - Flutter 3.50 or newer (Dart 3.14)
-- For Android: Android Studio or the Android SDK command-line tools
+- For Android: Android Studio or the Android SDK command-line tools, and JDK 21 (Android Studio ships one)
 - For iOS: macOS with Xcode
 - A running API (see the [development guide](../../docs/development.md));
   `uv run python manage.py seed_demo` loads demo accounts and bookings
