@@ -70,7 +70,7 @@ jobs:
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: apps/web/package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -175,7 +175,7 @@ jobs:
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: examples/book-a-pro/package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Example books a professional through the API
