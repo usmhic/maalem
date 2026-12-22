@@ -686,6 +686,7 @@
         "type": "object"
       },
       "CategoryOut": {
+        "description": "A service category, in the request's language.",
         "properties": {
           "description": {
             "title": "Description",
@@ -742,6 +743,7 @@
         "type": "object"
       },
       "CityOut": {
+        "description": "A city the platform serves.",
         "properties": {
           "name": {
             "title": "Name",
@@ -1156,6 +1158,7 @@
         "type": "object"
       },
       "DisputeReason": {
+        "description": "Why a dispute was opened.",
         "enum": [
           "no_show",
           "poor_quality",
@@ -1169,6 +1172,7 @@
         "type": "string"
       },
       "DisputeResolution": {
+        "description": "How staff resolved a dispute: full refund, partial refund, or payment released to the professional.",
         "enum": [
           "full_refund",
           "partial_refund",
@@ -1178,6 +1182,7 @@
         "type": "string"
       },
       "DistrictOut": {
+        "description": "A district of a city.",
         "properties": {
           "name": {
             "title": "Name",
@@ -1688,6 +1693,7 @@
         "type": "object"
       },
       "NoteIn": {
+        "description": "Optional note attached to an action.",
         "properties": {
           "note": {
             "default": "",
@@ -1752,6 +1758,7 @@
         "type": "object"
       },
       "OkOut": {
+        "description": "Body of a request that returns nothing else.",
         "properties": {
           "ok": {
             "default": true,
@@ -3213,6 +3220,7 @@
         "type": "object"
       },
       "ReasonIn": {
+        "description": "Optional reason for declining or cancelling.",
         "properties": {
           "reason": {
             "default": "",
@@ -4014,6 +4022,7 @@
   "paths": {
     "/api/v1/auth/login": {
       "post": {
+        "description": "Exchange an email and password for an access token and a refresh token.",
         "operationId": "maalem_accounts_api_login",
         "parameters": [],
         "requestBody": {
@@ -4046,6 +4055,7 @@
     },
     "/api/v1/auth/logout": {
       "post": {
+        "description": "Revoke a refresh token and the session it belongs to.",
         "operationId": "maalem_accounts_api_logout",
         "parameters": [],
         "requestBody": {
@@ -4078,6 +4088,7 @@
     },
     "/api/v1/auth/refresh": {
       "post": {
+        "description": "Exchange a refresh token for a new pair. Each refresh token works once; reusing one signs out\nthat session.",
         "operationId": "maalem_accounts_api_refresh",
         "parameters": [],
         "requestBody": {
@@ -4110,6 +4121,7 @@
     },
     "/api/v1/auth/register": {
       "post": {
+        "description": "Create a customer account and return tokens. Fails with ``email_taken`` (409) when the email\nis already used.",
         "operationId": "maalem_accounts_api_register",
         "parameters": [],
         "requestBody": {
@@ -4142,6 +4154,7 @@
     },
     "/api/v1/bookings": {
       "get": {
+        "description": "The signed-in customer's bookings, filtered by status. Paginated.",
         "operationId": "maalem_bookings_api_list_mine",
         "parameters": [
           {
@@ -4229,6 +4242,7 @@
         ]
       },
       "post": {
+        "description": "Request a service visit or a consultation from a professional at a free time. The\nprofessional then accepts or declines it.",
         "operationId": "maalem_bookings_api_create",
         "parameters": [],
         "requestBody": {
@@ -4266,6 +4280,7 @@
     },
     "/api/v1/bookings/estimate": {
       "post": {
+        "description": "Preview the price and fees of a booking request without creating it. Services priced on quote\nhave no price yet.",
         "operationId": "maalem_bookings_api_estimate",
         "parameters": [],
         "requestBody": {
@@ -4303,6 +4318,7 @@
     },
     "/api/v1/bookings/{reference}": {
       "get": {
+        "description": "A booking the signed-in user takes part in.",
         "operationId": "maalem_bookings_api_detail",
         "parameters": [
           {
@@ -4340,6 +4356,7 @@
     },
     "/api/v1/bookings/{reference}/cancel": {
       "post": {
+        "description": "Cancel a booking as its customer or professional. A paid booking is refunded according to the\nfee policy.",
         "operationId": "maalem_bookings_api_cancel",
         "parameters": [
           {
@@ -4387,6 +4404,7 @@
     },
     "/api/v1/bookings/{reference}/confirm-completion": {
       "post": {
+        "description": "Confirm, as the customer, that a completed job was done. This releases the payment to the\nprofessional before the dispute window ends.",
         "operationId": "maalem_bookings_api_confirm_completion",
         "parameters": [
           {
@@ -4424,6 +4442,7 @@
     },
     "/api/v1/bookings/{reference}/dispute": {
       "post": {
+        "description": "Open a dispute on a booking, as its customer or professional. Staff then review it.",
         "operationId": "maalem_disputes_api_open_dispute",
         "parameters": [
           {
@@ -4471,6 +4490,7 @@
     },
     "/api/v1/bookings/{reference}/pay": {
       "post": {
+        "description": "Start paying an accepted booking and get the checkout URL to open. Poll the payment\nafterwards for its result.",
         "operationId": "maalem_bookings_api_pay",
         "parameters": [
           {
@@ -4518,6 +4538,7 @@
     },
     "/api/v1/bookings/{reference}/review": {
       "post": {
+        "description": "Review a completed booking as its customer, once.",
         "operationId": "maalem_reviews_api_create_review",
         "parameters": [
           {
@@ -4565,6 +4586,7 @@
     },
     "/api/v1/categories": {
       "get": {
+        "description": "Service categories, named in the request's language.",
         "operationId": "maalem_catalog_api_categories",
         "parameters": [],
         "responses": {
@@ -4591,6 +4613,7 @@
     },
     "/api/v1/cities": {
       "get": {
+        "description": "Cities where Maalem operates.",
         "operationId": "maalem_catalog_api_cities",
         "parameters": [],
         "responses": {
@@ -4617,6 +4640,7 @@
     },
     "/api/v1/cities/{slug}/districts": {
       "get": {
+        "description": "Districts of a city, used to choose where a job takes place.",
         "operationId": "maalem_catalog_api_districts",
         "parameters": [
           {
@@ -4653,6 +4677,7 @@
     },
     "/api/v1/config": {
       "get": {
+        "description": "Settings clients need at start-up: currency, languages, default city, payment methods and\nbooking limits.",
         "operationId": "maalem_catalog_api_config",
         "parameters": [],
         "responses": {
@@ -4675,6 +4700,7 @@
     },
     "/api/v1/conversations": {
       "get": {
+        "description": "The signed-in user's conversations, most recent first, with their unread counts.",
         "operationId": "maalem_messaging_api_list_conversations",
         "parameters": [],
         "responses": {
@@ -4704,6 +4730,7 @@
         ]
       },
       "post": {
+        "description": "Send a first message to a professional, opening the conversation or reusing the existing one.",
         "operationId": "maalem_messaging_api_start",
         "parameters": [],
         "requestBody": {
@@ -4741,6 +4768,7 @@
     },
     "/api/v1/conversations/unread-count": {
       "get": {
+        "description": "Number of unread messages across all conversations.",
         "operationId": "maalem_messaging_api_unread",
         "parameters": [],
         "responses": {
@@ -4772,6 +4800,7 @@
     },
     "/api/v1/conversations/{conversation_id}": {
       "get": {
+        "description": "A conversation the signed-in user takes part in.",
         "operationId": "maalem_messaging_api_get_conversation",
         "parameters": [
           {
@@ -4809,6 +4838,7 @@
     },
     "/api/v1/conversations/{conversation_id}/messages": {
       "get": {
+        "description": "Messages of a conversation, oldest first. Pass ``before`` to load older ones.",
         "operationId": "maalem_messaging_api_list_messages",
         "parameters": [
           {
@@ -4878,6 +4908,7 @@
         ]
       },
       "post": {
+        "description": "Send a message in a conversation.",
         "operationId": "maalem_messaging_api_send",
         "parameters": [
           {
@@ -4925,6 +4956,7 @@
     },
     "/api/v1/conversations/{conversation_id}/read": {
       "post": {
+        "description": "Mark a conversation as read.",
         "operationId": "maalem_messaging_api_mark_read",
         "parameters": [
           {
@@ -4962,6 +4994,7 @@
     },
     "/api/v1/disputes": {
       "get": {
+        "description": "Disputes on the signed-in user's bookings.",
         "operationId": "maalem_disputes_api_list_disputes",
         "parameters": [],
         "responses": {
@@ -4993,6 +5026,7 @@
     },
     "/api/v1/disputes/{dispute_id}": {
       "get": {
+        "description": "A dispute on one of the signed-in user's bookings, with its messages.",
         "operationId": "maalem_disputes_api_get_dispute",
         "parameters": [
           {
@@ -5030,6 +5064,7 @@
     },
     "/api/v1/disputes/{dispute_id}/messages": {
       "post": {
+        "description": "Add a message or evidence to an open dispute.",
         "operationId": "maalem_disputes_api_post_message",
         "parameters": [
           {
@@ -5077,6 +5112,7 @@
     },
     "/api/v1/me": {
       "delete": {
+        "description": "Delete the account by anonymising its personal data. Refused while the user has bookings in\nprogress.",
         "operationId": "maalem_accounts_api_delete_me",
         "parameters": [],
         "responses": {
@@ -5102,6 +5138,7 @@
         ]
       },
       "get": {
+        "description": "The signed-in user, with their professional profile status if they have one.",
         "operationId": "maalem_accounts_api_me",
         "parameters": [],
         "responses": {
@@ -5127,6 +5164,7 @@
         ]
       },
       "patch": {
+        "description": "Update the signed-in user's name, phone, language or city. Only the fields sent change.",
         "operationId": "maalem_accounts_api_update_me",
         "parameters": [],
         "requestBody": {
@@ -5164,6 +5202,7 @@
     },
     "/api/v1/me/logout-all": {
       "post": {
+        "description": "Sign out every device: revoke every refresh token and invalidate access tokens.",
         "operationId": "maalem_accounts_api_logout_all",
         "parameters": [],
         "responses": {
@@ -5191,6 +5230,7 @@
     },
     "/api/v1/me/password": {
       "post": {
+        "description": "Change the password after checking the current one. Other devices are signed out.",
         "operationId": "maalem_accounts_api_change_password",
         "parameters": [],
         "requestBody": {
@@ -5228,6 +5268,7 @@
     },
     "/api/v1/me/reviews": {
       "get": {
+        "description": "Reviews the signed-in customer wrote. Paginated.",
         "operationId": "maalem_reviews_api_my_reviews",
         "parameters": [
           {
@@ -5284,6 +5325,7 @@
     },
     "/api/v1/notifications": {
       "get": {
+        "description": "The signed-in user's notifications, newest first, optionally unread only. Paginated.",
         "operationId": "maalem_notifications_api_list_notifications",
         "parameters": [
           {
@@ -5350,6 +5392,7 @@
     },
     "/api/v1/notifications/devices": {
       "post": {
+        "description": "Register the device's push notification token for the signed-in user.",
         "operationId": "maalem_notifications_api_register_device",
         "parameters": [],
         "requestBody": {
@@ -5387,6 +5430,7 @@
     },
     "/api/v1/notifications/devices/remove": {
       "post": {
+        "description": "Unregister a push notification token, for instance on sign-out.",
         "operationId": "maalem_notifications_api_remove_device",
         "parameters": [],
         "requestBody": {
@@ -5424,6 +5468,7 @@
     },
     "/api/v1/notifications/read-all": {
       "post": {
+        "description": "Mark every notification as read.",
         "operationId": "maalem_notifications_api_mark_all_read",
         "parameters": [],
         "responses": {
@@ -5451,6 +5496,7 @@
     },
     "/api/v1/notifications/unread-count": {
       "get": {
+        "description": "Number of unread notifications.",
         "operationId": "maalem_notifications_api_unread_count",
         "parameters": [],
         "responses": {
@@ -5482,6 +5528,7 @@
     },
     "/api/v1/notifications/{notification_id}/read": {
       "post": {
+        "description": "Mark one notification as read.",
         "operationId": "maalem_notifications_api_mark_read",
         "parameters": [
           {
@@ -5519,6 +5566,7 @@
     },
     "/api/v1/payments": {
       "get": {
+        "description": "The signed-in customer's payments. Paginated.",
         "operationId": "maalem_payments_api_list_payments",
         "parameters": [
           {
@@ -5575,6 +5623,7 @@
     },
     "/api/v1/payments/{reference}": {
       "get": {
+        "description": "A payment of the signed-in customer. Poll it after the checkout page to learn the result.",
         "operationId": "maalem_payments_api_payment_status",
         "parameters": [
           {
@@ -5612,6 +5661,7 @@
     },
     "/api/v1/pro/availability": {
       "get": {
+        "description": "Weekly working hours of the signed-in professional.",
         "operationId": "maalem_providers_pro_api_get_availability",
         "parameters": [],
         "responses": {
@@ -5641,6 +5691,7 @@
         ]
       },
       "put": {
+        "description": "Replace the weekly working hours. Periods of a day must not overlap.",
         "operationId": "maalem_providers_pro_api_put_availability",
         "parameters": [],
         "requestBody": {
@@ -5682,6 +5733,7 @@
     },
     "/api/v1/pro/bookings": {
       "get": {
+        "description": "Requests and bookings the signed-in professional received, filtered by status. Paginated.",
         "operationId": "maalem_bookings_api_pro_list",
         "parameters": [
           {
@@ -5771,6 +5823,7 @@
     },
     "/api/v1/pro/bookings/{reference}": {
       "get": {
+        "description": "A booking of the signed-in professional.",
         "operationId": "maalem_bookings_api_pro_detail",
         "parameters": [
           {
@@ -5808,6 +5861,7 @@
     },
     "/api/v1/pro/bookings/{reference}/accept": {
       "post": {
+        "description": "Accept a pending request. Services priced on quote need an amount.",
         "operationId": "maalem_bookings_api_pro_accept",
         "parameters": [
           {
@@ -5855,6 +5909,7 @@
     },
     "/api/v1/pro/bookings/{reference}/complete": {
       "post": {
+        "description": "Mark a job as done. The customer can then confirm it or open a dispute.",
         "operationId": "maalem_bookings_api_pro_complete",
         "parameters": [
           {
@@ -5902,6 +5957,7 @@
     },
     "/api/v1/pro/bookings/{reference}/decline": {
       "post": {
+        "description": "Decline a pending request, optionally with a reason.",
         "operationId": "maalem_bookings_api_pro_decline",
         "parameters": [
           {
@@ -5949,6 +6005,7 @@
     },
     "/api/v1/pro/bookings/{reference}/quotes": {
       "post": {
+        "description": "Send the customer a quote after a confirmed consultation.",
         "operationId": "maalem_bookings_api_pro_quote",
         "parameters": [
           {
@@ -5996,6 +6053,7 @@
     },
     "/api/v1/pro/bookings/{reference}/start": {
       "post": {
+        "description": "Mark a confirmed booking as started, at most three hours before it is scheduled.",
         "operationId": "maalem_bookings_api_pro_start",
         "parameters": [
           {
@@ -6033,6 +6091,7 @@
     },
     "/api/v1/pro/dashboard": {
       "get": {
+        "description": "Overview for the signed-in professional: profile status and checklist, bookings by stage,\nopen disputes, earnings and rating.",
         "operationId": "maalem_providers_pro_api_dashboard",
         "parameters": [],
         "responses": {
@@ -6060,6 +6119,7 @@
     },
     "/api/v1/pro/earnings": {
       "get": {
+        "description": "Earnings of the signed-in professional, one per paid booking. Paginated.",
         "operationId": "maalem_payments_api_list_earnings",
         "parameters": [
           {
@@ -6116,6 +6176,7 @@
     },
     "/api/v1/pro/earnings/summary": {
       "get": {
+        "description": "Totals of the signed-in professional's earnings, and whether their payout account is set.",
         "operationId": "maalem_payments_api_earnings_summary",
         "parameters": [],
         "responses": {
@@ -6143,6 +6204,7 @@
     },
     "/api/v1/pro/payouts": {
       "get": {
+        "description": "Payouts of the signed-in professional. Paginated.",
         "operationId": "maalem_payments_api_list_payouts",
         "parameters": [
           {
@@ -6197,6 +6259,7 @@
         ]
       },
       "post": {
+        "description": "Request a bank transfer of every available earning. Needs a payout account and the minimum\namount.",
         "operationId": "maalem_payments_api_create_payout",
         "parameters": [],
         "responses": {
@@ -6224,6 +6287,7 @@
     },
     "/api/v1/pro/portfolio": {
       "post": {
+        "description": "Add a picture of past work, optionally with a caption and category.",
         "operationId": "maalem_providers_pro_api_add_portfolio_image",
         "parameters": [],
         "requestBody": {
@@ -6282,6 +6346,7 @@
     },
     "/api/v1/pro/portfolio/{image_id}": {
       "delete": {
+        "description": "Remove a portfolio picture.",
         "operationId": "maalem_providers_pro_api_delete_portfolio_image",
         "parameters": [
           {
@@ -6319,6 +6384,7 @@
     },
     "/api/v1/pro/profile": {
       "get": {
+        "description": "The signed-in professional's own profile, including private fields such as the payout\naccount.",
         "operationId": "maalem_providers_pro_api_get_profile",
         "parameters": [],
         "responses": {
@@ -6344,6 +6410,7 @@
         ]
       },
       "patch": {
+        "description": "Update the signed-in professional's profile. Only the fields sent change.",
         "operationId": "maalem_providers_pro_api_update_profile",
         "parameters": [],
         "requestBody": {
@@ -6379,6 +6446,7 @@
         ]
       },
       "post": {
+        "description": "Create a professional profile for the signed-in user. It is reviewed by staff before\ncustomers can find it.",
         "operationId": "maalem_providers_pro_api_create_profile",
         "parameters": [],
         "requestBody": {
@@ -6416,6 +6484,7 @@
     },
     "/api/v1/pro/profile/avatar": {
       "post": {
+        "description": "Upload or replace the profile picture. Pictures are re-encoded and limited to 5 MB.",
         "operationId": "maalem_providers_pro_api_upload_avatar",
         "parameters": [],
         "requestBody": {
@@ -6464,6 +6533,7 @@
     },
     "/api/v1/pro/reviews": {
       "get": {
+        "description": "Reviews the signed-in professional received. Paginated.",
         "operationId": "maalem_reviews_api_received_reviews",
         "parameters": [
           {
@@ -6520,6 +6590,7 @@
     },
     "/api/v1/pro/reviews/{review_id}/reply": {
       "post": {
+        "description": "Publish or replace the professional's public reply to a review of them.",
         "operationId": "maalem_reviews_api_reply",
         "parameters": [
           {
@@ -6567,6 +6638,7 @@
     },
     "/api/v1/pro/services": {
       "get": {
+        "description": "Services the signed-in professional offers, active or not.",
         "operationId": "maalem_providers_pro_api_list_services",
         "parameters": [],
         "responses": {
@@ -6596,6 +6668,7 @@
         ]
       },
       "post": {
+        "description": "Add a service in one of the profile's categories.",
         "operationId": "maalem_providers_pro_api_create_service",
         "parameters": [],
         "requestBody": {
@@ -6633,6 +6706,7 @@
     },
     "/api/v1/pro/services/{service_id}": {
       "delete": {
+        "description": "Remove a service. Existing bookings keep a copy of it.",
         "operationId": "maalem_providers_pro_api_delete_service",
         "parameters": [
           {
@@ -6668,6 +6742,7 @@
         ]
       },
       "patch": {
+        "description": "Edit a service. Only the fields sent change. Existing bookings keep the price they were made\nat.",
         "operationId": "maalem_providers_pro_api_update_service",
         "parameters": [
           {
@@ -6715,6 +6790,7 @@
     },
     "/api/v1/pro/time-off": {
       "get": {
+        "description": "Upcoming periods the signed-in professional blocked.",
         "operationId": "maalem_providers_pro_api_list_time_off",
         "parameters": [],
         "responses": {
@@ -6744,6 +6820,7 @@
         ]
       },
       "post": {
+        "description": "Block a period so it cannot be booked.",
         "operationId": "maalem_providers_pro_api_create_time_off",
         "parameters": [],
         "requestBody": {
@@ -6781,6 +6858,7 @@
     },
     "/api/v1/pro/time-off/{time_off_id}": {
       "delete": {
+        "description": "Remove a blocked period.",
         "operationId": "maalem_providers_pro_api_delete_time_off",
         "parameters": [
           {
@@ -6818,6 +6896,7 @@
     },
     "/api/v1/providers": {
       "get": {
+        "description": "Search approved professionals by text, city, category, district, rating, price, working day,\nconsultations or verified identity. Paginated.",
         "operationId": "maalem_providers_api_list_providers",
         "parameters": [
           {
@@ -7041,6 +7120,7 @@
     },
     "/api/v1/providers/{slug}": {
       "get": {
+        "description": "Public profile of an approved professional: services, prices, districts, portfolio and\nrating.",
         "operationId": "maalem_providers_api_provider_detail",
         "parameters": [
           {
@@ -7073,6 +7153,7 @@
     },
     "/api/v1/providers/{slug}/availability": {
       "get": {
+        "description": "Free start times of a professional, day by day, for a given service or for a consultation.",
         "operationId": "maalem_providers_api_provider_availability",
         "parameters": [
           {
@@ -7177,6 +7258,7 @@
     },
     "/api/v1/providers/{slug}/reviews": {
       "get": {
+        "description": "Published reviews of a professional, newest first. Paginated.",
         "operationId": "maalem_providers_api_provider_reviews",
         "parameters": [
           {
@@ -7237,6 +7319,7 @@
     },
     "/api/v1/quotes/{quote_id}/accept": {
       "post": {
+        "description": "Accept a quote and book the job at a free time. The new booking waits for payment.",
         "operationId": "maalem_bookings_api_accept_quote",
         "parameters": [
           {
@@ -7284,6 +7367,7 @@
     },
     "/api/v1/quotes/{quote_id}/decline": {
       "post": {
+        "description": "Decline a quote.",
         "operationId": "maalem_bookings_api_decline_quote",
         "parameters": [
           {
@@ -7321,6 +7405,7 @@
     },
     "/api/v1/staff/disputes": {
       "get": {
+        "description": "Disputes, oldest first, open ones only by default.",
         "operationId": "maalem_backoffice_api_list_disputes",
         "parameters": [
           {
@@ -7363,6 +7448,7 @@
     },
     "/api/v1/staff/disputes/{dispute_id}/resolve": {
       "post": {
+        "description": "Resolve a dispute with a full refund, a partial refund or a release of the payment to the\nprofessional.",
         "operationId": "maalem_backoffice_api_resolve",
         "parameters": [
           {
@@ -7410,6 +7496,7 @@
     },
     "/api/v1/staff/payouts": {
       "get": {
+        "description": "Payout requests with a given status, oldest first. Paginated.",
         "operationId": "maalem_backoffice_api_list_payouts",
         "parameters": [
           {
@@ -7481,6 +7568,7 @@
     },
     "/api/v1/staff/payouts/{reference}/paid": {
       "post": {
+        "description": "Record that the bank transfer of a payout was made. The professional is notified.",
         "operationId": "maalem_backoffice_api_payout_paid",
         "parameters": [
           {
@@ -7528,6 +7616,7 @@
     },
     "/api/v1/staff/payouts/{reference}/reject": {
       "post": {
+        "description": "Reject a payout request. Its earnings become available again.",
         "operationId": "maalem_backoffice_api_payout_reject",
         "parameters": [
           {
@@ -7575,6 +7664,7 @@
     },
     "/api/v1/staff/providers": {
       "get": {
+        "description": "Professionals with a given status, oldest first, for review by staff. Paginated.",
         "operationId": "maalem_backoffice_api_list_providers",
         "parameters": [
           {
@@ -7647,6 +7737,7 @@
     },
     "/api/v1/staff/providers/{slug}/approve": {
       "post": {
+        "description": "Approve a professional so customers can find and book them. The professional is notified.",
         "operationId": "maalem_backoffice_api_approve",
         "parameters": [
           {
@@ -7684,6 +7775,7 @@
     },
     "/api/v1/staff/providers/{slug}/status": {
       "post": {
+        "description": "Reject or suspend a professional's profile.",
         "operationId": "maalem_backoffice_api_set_status",
         "parameters": [
           {
@@ -7744,6 +7836,7 @@
     },
     "/api/v1/staff/providers/{slug}/verify": {
       "post": {
+        "description": "Mark a professional's identity as verified, or remove the mark.",
         "operationId": "maalem_backoffice_api_verify",
         "parameters": [
           {
@@ -7791,6 +7884,7 @@
     },
     "/api/v1/staff/reviews/{review_id}/publish": {
       "post": {
+        "description": "Hide or show a review on the professional's profile.",
         "operationId": "maalem_backoffice_api_publish_review",
         "parameters": [
           {
@@ -7830,6 +7924,7 @@
     },
     "/api/v1/staff/stats": {
       "get": {
+        "description": "Key figures for staff: professionals to review, bookings and revenue over 30 days, open\ndisputes and requested payouts.",
         "operationId": "maalem_backoffice_api_stats",
         "parameters": [],
         "responses": {

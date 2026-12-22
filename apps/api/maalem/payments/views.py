@@ -25,6 +25,9 @@ logger = logging.getLogger(__name__)
 
 @require_GET
 def checkout(request: HttpRequest, token: str) -> HttpResponse:
+    """Checkout page of a payment, reached from its signed link. Hands over to the gateway, or back
+    to the booking when the payment is no longer pending.
+    """
     try:
         payment = services.payment_from_token(token)
     except (ApiError, Payment.DoesNotExist) as exc:

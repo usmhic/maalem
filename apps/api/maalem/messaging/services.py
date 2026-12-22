@@ -1,3 +1,5 @@
+"""Conversations between a customer and a professional, and their messages."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,6 +19,7 @@ if TYPE_CHECKING:
 
 
 def get_or_create_conversation(customer: User, provider: ProviderProfile) -> Conversation:
+    """Return the conversation between a customer and a professional, creating it if needed."""
     if provider.user_id == customer.pk:
         raise ApiError("cannot_message_yourself", "You cannot message yourself.")
     conversation, _ = Conversation.objects.get_or_create(customer=customer, provider=provider)
@@ -44,15 +47,18 @@ def conversations_for(user: User) -> QuerySet[Conversation]:
 
 
 def unread_total(user: User) -> int:
+    """Number of unread messages across all of a user's conversations."""
     return sum(getattr(c, "unread_count", 0) for c in conversations_for(user))
 
 
 def require_participant(conversation: Conversation, user: User) -> None:
+    """Raise Forbidden unless ``user`` is the conversation's customer or professional."""
     if user.pk not in (conversation.customer_id, conversation.provider.user_id):
         raise Forbidden()
 
 
 def send_message(conversation: Conversation, sender: User, body: str) -> Message:
+    """Post a message in a conversation, mark it read for its sender and notify the other side."""
     require_participant(conversation, sender)
     with transaction.atomic():
         message = Message.objects.create(conversation=conversation, sender=sender, body=body)
@@ -74,6 +80,7 @@ def send_message(conversation: Conversation, sender: User, body: str) -> Message
 
 
 def mark_read(conversation: Conversation, user: User) -> None:
+    """Mark a conversation as read up to now for ``user``."""
     require_participant(conversation, user)
     field = "customer_last_read_at" if user.pk == conversation.customer_id else "provider_last_read_at"
     Conversation.objects.filter(pk=conversation.pk).update(**{field: timezone.now()})

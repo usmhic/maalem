@@ -1,3 +1,5 @@
+"""Users, identified by email address, and their refresh tokens."""
+
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
@@ -5,11 +7,15 @@ from maalem.core.models import TimeStampedModel
 
 
 class Language(models.TextChoices):
+    """Language of a user's emails and notifications."""
+
     FRENCH = "fr", "Français"
     ARABIC = "ar", "العربية"
 
 
 class UserManager(BaseUserManager["User"]):
+    """Creates users identified by email address."""
+
     use_in_migrations = True
 
     def _create_user(self, email: str, password: str | None, **extra: object) -> User:

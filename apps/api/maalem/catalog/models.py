@@ -1,3 +1,5 @@
+"""Service categories offered on the platform."""
+
 from django.db import models
 
 from maalem.core.i18n import current_language
@@ -5,6 +7,8 @@ from maalem.core.models import LocalizedNameMixin
 
 
 class ServiceCategory(LocalizedNameMixin):
+    """A kind of service (plumbing, electricity, cleaning...), named in French and Arabic."""
+
     slug = models.SlugField(unique=True)
     description_fr = models.CharField(max_length=255, blank=True)
     description_ar = models.CharField(max_length=255, blank=True)

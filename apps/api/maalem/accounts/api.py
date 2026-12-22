@@ -1,3 +1,5 @@
+"""Authentication (``/auth``) and the current user's account (``/me``)."""
+
 from datetime import datetime
 from typing import Literal
 
@@ -147,6 +149,9 @@ def _user_agent(request: HttpRequest) -> str:
     summary="Create a customer account",
 )
 def register(request: HttpRequest, payload: RegisterIn):
+    """Create a customer account and return tokens. Fails with ``email_taken`` (409) when the email
+    is already used.
+    """
     if User.objects.filter(email=payload.email).exists():
         raise ApiError("email_taken", "An account already exists with this email.", status=409)
     candidate = User(email=payload.email, full_name=payload.full_name)
@@ -166,6 +171,7 @@ def register(request: HttpRequest, payload: RegisterIn):
 
 @router.post("/login", response=TokenOut, throttle=[AnonRateThrottle("10/m")], summary="Log in")
 def login(request: HttpRequest, payload: LoginIn):
+    """Exchange an email and password for an access token and a refresh token."""
     user = authenticate(request, username=payload.email.strip().lower(), password=payload.password)
     if user is None:
         raise ApiError("invalid_credentials", "Incorrect email or password.", status=401)
@@ -175,6 +181,9 @@ def login(request: HttpRequest, payload: LoginIn):
 
 @router.post("/refresh", response=TokenOut, throttle=[AnonRateThrottle("30/m")], summary="Rotate tokens")
 def refresh(request: HttpRequest, payload: RefreshIn):
+    """Exchange a refresh token for a new pair. Each refresh token works once; reusing one signs out
+    that session.
+    """
     try:
         pair = tokens.rotate_refresh_token(payload.refresh_token, _user_agent(request))
     except tokens.InvalidRefreshToken as exc:
@@ -187,23 +196,27 @@ def refresh(request: HttpRequest, payload: RefreshIn):
 
 @router.post("/logout", response=OkOut, summary="Revoke a refresh token")
 def logout(request: HttpRequest, payload: RefreshIn):
+    """Revoke a refresh token and the session it belongs to."""
     tokens.revoke_refresh_token(payload.refresh_token)
     return {"ok": True}
 
 
 @me_router.post("/logout-all", response=OkOut, summary="Log out from every device")
 def logout_all(request: HttpRequest):
+    """Sign out every device: revoke every refresh token and invalidate access tokens."""
     tokens.revoke_all_sessions(current_user(request))
     return {"ok": True}
 
 
 @me_router.get("", response=MeOut, summary="Current user")
 def me(request: HttpRequest):
+    """The signed-in user, with their professional profile status if they have one."""
     return current_user(request)
 
 
 @me_router.patch("", response=MeOut, summary="Update the current user")
 def update_me(request: HttpRequest, payload: MeUpdateIn):
+    """Update the signed-in user's name, phone, language or city. Only the fields sent change."""
     user = current_user(request)
     data = payload.dict(exclude_unset=True)
     if "city" in data:
@@ -220,6 +233,7 @@ def update_me(request: HttpRequest, payload: MeUpdateIn):
 
 @me_router.post("/password", response=OkOut, summary="Change password (logs out other devices)")
 def change_password(request: HttpRequest, payload: PasswordChangeIn):
+    """Change the password after checking the current one. Other devices are signed out."""
     user = current_user(request)
     if not user.check_password(payload.current_password):
         raise ApiError("invalid_credentials", "Your current password is incorrect.", status=400)
@@ -232,6 +246,9 @@ def change_password(request: HttpRequest, payload: PasswordChangeIn):
 
 @me_router.delete("", response=OkOut, summary="Delete the account (anonymises personal data)")
 def delete_me(request: HttpRequest):
+    """Delete the account by anonymising its personal data. Refused while the user has bookings in
+    progress.
+    """
     from maalem.bookings.models import SLOT_HOLDING_STATUSES, Booking
 
     user = current_user(request)

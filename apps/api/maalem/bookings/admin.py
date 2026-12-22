@@ -1,3 +1,5 @@
+"""Django admin pages for bookings."""
+
 from django.contrib import admin
 
 from .models import Booking, BookingEvent, Quote

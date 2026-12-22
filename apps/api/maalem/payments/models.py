@@ -1,3 +1,7 @@
+"""Payments, refunds, fee policies, professionals' earnings and payouts. Amounts are integer
+centimes of MAD.
+"""
+
 from decimal import Decimal
 
 from django.conf import settings
@@ -86,6 +90,8 @@ class FeePolicy(TimeStampedModel):
 
 
 class PaymentStatus(models.TextChoices):
+    """State of a payment at the gateway."""
+
     PENDING = "pending", "Pending"
     SUCCEEDED = "succeeded", "Succeeded"
     FAILED = "failed", "Failed"
@@ -95,6 +101,8 @@ class PaymentStatus(models.TextChoices):
 
 
 class Payment(TimeStampedModel):
+    """A customer's payment for a booking, with the fees and the fee policy it was made under."""
+
     reference = models.CharField(max_length=20, unique=True, default=payment_reference, editable=False)
     booking = models.ForeignKey("bookings.Booking", on_delete=models.PROTECT, related_name="payments")
     customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
@@ -131,12 +139,16 @@ class Payment(TimeStampedModel):
 
 
 class RefundStatus(models.TextChoices):
+    """State of a refund at the gateway."""
+
     SUCCEEDED = "succeeded", "Succeeded"
     MANUAL_REQUIRED = "manual_required", "To be processed manually"
     FAILED = "failed", "Failed"
 
 
 class Refund(TimeStampedModel):
+    """A full or partial refund of a payment."""
+
     payment = models.ForeignKey(Payment, on_delete=models.PROTECT, related_name="refunds")
     amount = models.PositiveIntegerField()
     reason = models.CharField(max_length=255)
@@ -148,6 +160,10 @@ class Refund(TimeStampedModel):
 
 
 class EarningStatus(models.TextChoices):
+    """State of a professional's earning: held until the job is settled, then available, paid out or
+    reversed.
+    """
+
     HELD = "held", "Held until the job is done"
     AVAILABLE = "available", "Available for payout"
     PAID_OUT = "paid_out", "Paid out"
@@ -174,12 +190,16 @@ class Earning(TimeStampedModel):
 
 
 class PayoutStatus(models.TextChoices):
+    """State of a payout request."""
+
     REQUESTED = "requested", "Requested"
     PAID = "paid", "Paid"
     REJECTED = "rejected", "Rejected"
 
 
 class Payout(TimeStampedModel):
+    """A professional's request to be paid their available earnings, processed by staff."""
+
     reference = models.CharField(max_length=12, unique=True, default=payout_reference, editable=False)
     provider = models.ForeignKey(
         "providers.ProviderProfile", on_delete=models.PROTECT, related_name="payouts"

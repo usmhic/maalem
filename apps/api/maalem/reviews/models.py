@@ -1,3 +1,5 @@
+"""Reviews of completed bookings."""
+
 from django.conf import settings
 from django.db import models
 
@@ -5,6 +7,8 @@ from maalem.core.models import TimeStampedModel
 
 
 class Review(TimeStampedModel):
+    """A customer's rating and comment on a completed booking, with the professional's reply."""
+
     booking = models.OneToOneField("bookings.Booking", on_delete=models.CASCADE, related_name="review")
     customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     provider = models.ForeignKey(

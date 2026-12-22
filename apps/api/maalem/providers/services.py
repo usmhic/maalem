@@ -1,3 +1,5 @@
+"""Professional profiles: slugs, bank details, approval and weekly hours."""
+
 from __future__ import annotations
 
 from itertools import pairwise
@@ -20,6 +22,7 @@ if TYPE_CHECKING:
 
 
 def unique_slug(display_name: str) -> str:
+    """Build a URL slug from a display name that no other professional uses yet."""
     base = slugify(display_name)[:60].strip("-") or "pro"
     slug = base
     while ProviderProfile.objects.filter(slug=slug).exists():
@@ -28,6 +31,7 @@ def unique_slug(display_name: str) -> str:
 
 
 def validate_rib(rib: str) -> str:
+    """Return a Moroccan RIB without spaces. Raises ApiError unless it has exactly 24 digits."""
     digits = rib.replace(" ", "")
     if len(digits) != 24 or not digits.isdigit():
         raise ApiError("invalid_rib", "A Moroccan RIB has exactly 24 digits.")
@@ -35,6 +39,7 @@ def validate_rib(rib: str) -> str:
 
 
 def approve_provider(profile: ProviderProfile, staff: User | None = None) -> ProviderProfile:
+    """Approve a professional's profile so customers can find and book them, and notify them."""
     if profile.status == ProviderStatus.APPROVED:
         return profile
     profile.status = ProviderStatus.APPROVED
@@ -45,6 +50,9 @@ def approve_provider(profile: ProviderProfile, staff: User | None = None) -> Pro
 
 
 def replace_availability(profile: ProviderProfile, rules: list[tuple[int, time, time]]) -> None:
+    """Replace a professional's weekly hours with ``rules`` (weekday 0 to 6, start, end). Raises
+    ApiError on invalid or overlapping periods.
+    """
     by_day: dict[int, list[tuple[time, time]]] = {}
     for weekday, start, end in rules:
         if not 0 <= weekday <= 6 or start >= end:

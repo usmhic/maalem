@@ -1,3 +1,5 @@
+"""Bookings, their status history and quotes."""
+
 from django.conf import settings
 from django.db import models
 
@@ -7,11 +9,17 @@ from maalem.providers.models import ConsultationMode, PricingUnit
 
 
 class BookingKind(models.TextChoices):
+    """A visit for a service, or a consultation that may lead to a quote."""
+
     CONSULTATION = "consultation", "Consultation"
     SERVICE = "service", "Service"
 
 
 class BookingStatus(models.TextChoices):
+    """Lifecycle of a booking: pending, awaiting payment, confirmed, in progress, completed, or one
+    of the end states.
+    """
+
     PENDING = "pending", "Waiting for the professional"
     AWAITING_PAYMENT = "awaiting_payment", "Waiting for payment"
     CONFIRMED = "confirmed", "Confirmed"
@@ -34,6 +42,8 @@ SLOT_HOLDING_STATUSES = (
 
 
 class Booking(TimeStampedModel):
+    """A customer's booking of a professional at a time and address, with its price and fees."""
+
     reference = models.CharField(max_length=12, unique=True, default=booking_reference, editable=False)
     kind = models.CharField(max_length=12, choices=BookingKind.choices)
     status = models.CharField(
@@ -124,6 +134,8 @@ class BookingEvent(models.Model):
 
 
 class QuoteStatus(models.TextChoices):
+    """State of a quote."""
+
     PENDING = "pending", "Pending"
     ACCEPTED = "accepted", "Accepted"
     DECLINED = "declined", "Declined"

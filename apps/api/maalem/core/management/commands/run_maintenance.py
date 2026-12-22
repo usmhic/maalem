@@ -19,6 +19,10 @@ logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
+    """Expire stale bookings and release earnings whose dispute window is over, once or every N
+    seconds.
+    """
+
     help = "Expire stale bookings and release earnings whose dispute window is over."
 
     def add_arguments(self, parser):

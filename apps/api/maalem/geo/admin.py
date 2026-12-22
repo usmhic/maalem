@@ -1,3 +1,5 @@
+"""Django admin pages for cities and districts."""
+
 from django.contrib import admin
 
 from .models import City, District

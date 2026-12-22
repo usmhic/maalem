@@ -1,3 +1,7 @@
+"""Request and response schemas of the API for professionals' profiles, services, hours and
+portfolio.
+"""
+
 from datetime import date, datetime, time
 from typing import Literal
 

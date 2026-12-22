@@ -1,3 +1,5 @@
+"""Moroccan phone numbers."""
+
 import re
 
 _DIGITS = re.compile(r"\D+")

@@ -104,6 +104,9 @@ class StatsOut(Schema):
 
 @router.get("/stats", response=StatsOut, summary="Key figures")
 def stats(request: HttpRequest):
+    """Key figures for staff: professionals to review, bookings and revenue over 30 days, open
+    disputes and requested payouts.
+    """
     require_staff(request)
     since = timezone.now() - timedelta(days=30)
     providers = ProviderProfile.objects.aggregate(
@@ -148,6 +151,7 @@ def _provider(slug: str) -> ProviderProfile:
 def list_providers(
     request: HttpRequest, status: Literal["pending", "approved", "suspended", "rejected"] = "pending"
 ):
+    """Professionals with a given status, oldest first, for review by staff. Paginated."""
     require_staff(request)
     return (
         ProviderProfile.objects.filter(status=status)
@@ -159,11 +163,13 @@ def list_providers(
 
 @router.post("/providers/{slug}/approve", response=StaffProviderOut, summary="Publish a professional")
 def approve(request: HttpRequest, slug: str):
+    """Approve a professional so customers can find and book them. The professional is notified."""
     return approve_provider(_provider(slug), require_staff(request))
 
 
 @router.post("/providers/{slug}/status", response=StaffProviderOut, summary="Reject or suspend")
 def set_status(request: HttpRequest, slug: str, status: Literal["rejected", "suspended"], payload: NoteIn):
+    """Reject or suspend a professional's profile."""
     require_staff(request)
     profile = _provider(slug)
     profile.status = status
@@ -173,6 +179,7 @@ def set_status(request: HttpRequest, slug: str, status: Literal["rejected", "sus
 
 @router.post("/providers/{slug}/verify", response=StaffProviderOut, summary="Mark identity as verified")
 def verify(request: HttpRequest, slug: str, verified: bool = True):
+    """Mark a professional's identity as verified, or remove the mark."""
     require_staff(request)
     profile = _provider(slug)
     profile.is_verified = verified
@@ -185,6 +192,7 @@ def verify(request: HttpRequest, slug: str, verified: bool = True):
 
 @router.get("/disputes", response=list[DisputeOut], summary="Disputes to handle")
 def list_disputes(request: HttpRequest, open_only: bool = True):
+    """Disputes, oldest first, open ones only by default."""
     user = require_staff(request)
     qs = Dispute.objects.select_related("booking").order_by("created_at")
     if open_only:
@@ -194,6 +202,9 @@ def list_disputes(request: HttpRequest, open_only: bool = True):
 
 @router.post("/disputes/{dispute_id}/resolve", response=DisputeOut, summary="Resolve a dispute")
 def resolve(request: HttpRequest, dispute_id: int, payload: ResolveIn):
+    """Resolve a dispute with a full refund, a partial refund or a release of the payment to the
+    professional.
+    """
     user = require_staff(request)
     dispute = Dispute.objects.filter(pk=dispute_id).first()
     if dispute is None:
@@ -215,6 +226,7 @@ def _payout(reference: str) -> Payout:
 @router.get("/payouts", response=list[StaffPayoutOut], summary="Payout requests")
 @paginate(PageNumberPagination, page_size=50)
 def list_payouts(request: HttpRequest, status: Literal["requested", "paid", "rejected"] = "requested"):
+    """Payout requests with a given status, oldest first. Paginated."""
     require_staff(request)
     return Payout.objects.filter(status=status).select_related("provider").order_by("created_at")
 
@@ -223,11 +235,13 @@ def list_payouts(request: HttpRequest, status: Literal["requested", "paid", "rej
     "/payouts/{reference}/paid", response=StaffPayoutOut, summary="Confirm the bank transfer was made"
 )
 def payout_paid(request: HttpRequest, reference: str, payload: NoteIn):
+    """Record that the bank transfer of a payout was made. The professional is notified."""
     return payments.mark_payout_paid(_payout(reference), require_staff(request), payload.note)
 
 
 @router.post("/payouts/{reference}/reject", response=StaffPayoutOut, summary="Reject a payout request")
 def payout_reject(request: HttpRequest, reference: str, payload: NoteIn):
+    """Reject a payout request. Its earnings become available again."""
     return payments.reject_payout(_payout(reference), require_staff(request), payload.note)
 
 
@@ -236,6 +250,7 @@ def payout_reject(request: HttpRequest, reference: str, payload: NoteIn):
 
 @router.post("/reviews/{review_id}/publish", summary="Hide or show a review")
 def publish_review(request: HttpRequest, review_id: int, published: bool):
+    """Hide or show a review on the professional's profile."""
     require_staff(request)
     review = Review.objects.filter(pk=review_id).first()
     if review is None:

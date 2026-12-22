@@ -1,3 +1,5 @@
+"""Disputes opened on bookings and their messages."""
+
 from django.conf import settings
 from django.db import models
 
@@ -5,6 +7,8 @@ from maalem.core.models import TimeStampedModel
 
 
 class DisputeReason(models.TextChoices):
+    """Why a dispute was opened."""
+
     NO_SHOW = "no_show", "The professional did not come"
     POOR_QUALITY = "poor_quality", "Work not done properly"
     INCOMPLETE = "incomplete", "Work not finished"
@@ -15,18 +19,26 @@ class DisputeReason(models.TextChoices):
 
 
 class DisputeStatus(models.TextChoices):
+    """Progress of a dispute."""
+
     OPEN = "open", "Open"
     UNDER_REVIEW = "under_review", "Under review"
     RESOLVED = "resolved", "Resolved"
 
 
 class DisputeResolution(models.TextChoices):
+    """How staff resolved a dispute: full refund, partial refund, or payment released to the professional."""
+
     FULL_REFUND = "full_refund", "Full refund to the customer"
     PARTIAL_REFUND = "partial_refund", "Partial refund to the customer"
     RELEASE = "release", "Payment released to the professional"
 
 
 class Dispute(TimeStampedModel):
+    """A dispute on a booking, handled by staff. The booking's previous status is kept to restore
+    it.
+    """
+
     booking = models.OneToOneField("bookings.Booking", on_delete=models.PROTECT, related_name="dispute")
     opened_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
     reason = models.CharField(max_length=20, choices=DisputeReason.choices)
@@ -48,6 +60,8 @@ class Dispute(TimeStampedModel):
 
 
 class DisputeMessage(models.Model):
+    """A message in a dispute, from a participant or staff."""
+
     dispute = models.ForeignKey(Dispute, on_delete=models.CASCADE, related_name="messages")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     body = models.TextField(max_length=2000)

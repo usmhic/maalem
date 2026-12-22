@@ -1,8 +1,12 @@
+"""In-app notifications and the devices that receive push notifications."""
+
 from django.conf import settings
 from django.db import models
 
 
 class Notification(models.Model):
+    """A message to a user, shown in the app and optionally sent by email and push."""
+
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications")
     kind = models.CharField(max_length=40, db_index=True)
     title = models.CharField(max_length=160)
@@ -17,6 +21,8 @@ class Notification(models.Model):
 
 
 class DevicePlatform(models.TextChoices):
+    """Platform of a device registered for push notifications."""
+
     ANDROID = "android", "Android"
     IOS = "ios", "iOS"
     WEB = "web", "Web"

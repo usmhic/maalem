@@ -1,3 +1,5 @@
+"""Messages between customers and professionals (``/conversations``)."""
+
 from datetime import datetime
 
 from django.http import HttpRequest
@@ -75,12 +77,14 @@ def _get(request: HttpRequest, conversation_id: int) -> Conversation:
 
 @router.get("", response=list[ConversationOut], summary="My conversations")
 def list_conversations(request: HttpRequest):
+    """The signed-in user's conversations, most recent first, with their unread counts."""
     user = current_user(request)
     return [_conversation_dict(c, user) for c in services.conversations_for(user)[:100]]
 
 
 @router.get("/unread-count", response=dict[str, int], summary="Unread messages")
 def unread(request: HttpRequest):
+    """Number of unread messages across all conversations."""
     return {"unread": services.unread_total(current_user(request))}
 
 
@@ -91,6 +95,7 @@ def unread(request: HttpRequest):
     throttle=[AuthRateThrottle("30/h")],
 )
 def start(request: HttpRequest, payload: StartIn):
+    """Send a first message to a professional, opening the conversation or reusing the existing one."""
     user = current_user(request)
     conversation = services.get_or_create_conversation(user, get_public_provider(payload.provider))
     services.send_message(conversation, user, payload.body)
@@ -99,11 +104,13 @@ def start(request: HttpRequest, payload: StartIn):
 
 @router.get("/{conversation_id}", response=ConversationOut, summary="Conversation")
 def get_conversation(request: HttpRequest, conversation_id: int):
+    """A conversation the signed-in user takes part in."""
     return _conversation_dict(_get(request, conversation_id), current_user(request))
 
 
 @router.get("/{conversation_id}/messages", response=list[MessageOut], summary="Messages, newest last")
 def list_messages(request: HttpRequest, conversation_id: int, query: Query[MessagesQuery]):
+    """Messages of a conversation, oldest first. Pass ``before`` to load older ones."""
     user = current_user(request)
     conversation = _get(request, conversation_id)
     qs = conversation.messages.order_by("-created_at", "-id")
@@ -124,6 +131,7 @@ def list_messages(request: HttpRequest, conversation_id: int, query: Query[Messa
     throttle=[AuthRateThrottle("120/h")],
 )
 def send(request: HttpRequest, conversation_id: int, payload: MessageIn):
+    """Send a message in a conversation."""
     user = current_user(request)
     message = services.send_message(_get(request, conversation_id), user, payload.body)
     return Status(
@@ -133,5 +141,6 @@ def send(request: HttpRequest, conversation_id: int, payload: MessageIn):
 
 @router.post("/{conversation_id}/read", response=OkOut, summary="Mark as read")
 def mark_read(request: HttpRequest, conversation_id: int):
+    """Mark a conversation as read."""
     services.mark_read(_get(request, conversation_id), current_user(request))
     return {"ok": True}

@@ -71,6 +71,9 @@ def _check_consultation_price(price: int, categories: list[ServiceCategory]) -> 
 
 @router.post("/profile", response={201: ProviderPrivateOut}, summary="Become a professional")
 def create_profile(request: HttpRequest, payload: ProviderProfileIn):
+    """Create a professional profile for the signed-in user. It is reviewed by staff before
+    customers can find it.
+    """
     user = current_user(request)
     if user.provider_or_none is not None:
         raise ApiError("profile_exists", "You already have a professional profile.", status=409)
@@ -103,11 +106,15 @@ def create_profile(request: HttpRequest, payload: ProviderProfileIn):
 
 @router.get("/profile", response=ProviderPrivateOut, summary="My professional profile")
 def get_profile(request: HttpRequest):
+    """The signed-in professional's own profile, including private fields such as the payout
+    account.
+    """
     return _profile(request)
 
 
 @router.patch("/profile", response=ProviderPrivateOut, summary="Update my professional profile")
 def update_profile(request: HttpRequest, payload: ProviderProfileUpdateIn):
+    """Update the signed-in professional's profile. Only the fields sent change."""
     profile = _profile(request)
     data = payload.dict(exclude_unset=True)
     categories = _categories(data.pop("categories")) if data.get("categories") else None
@@ -137,6 +144,7 @@ def update_profile(request: HttpRequest, payload: ProviderProfileUpdateIn):
 
 @router.post("/profile/avatar", response=ProviderPrivateOut, summary="Upload a profile picture")
 def upload_avatar(request: HttpRequest, image: File[UploadedFile]):
+    """Upload or replace the profile picture. Pictures are re-encoded and limited to 5 MB."""
     profile = require_provider(request)
     content = sanitize_image(image)
     if profile.avatar:
@@ -150,11 +158,13 @@ def upload_avatar(request: HttpRequest, image: File[UploadedFile]):
 
 @router.get("/services", response=list[ServiceOut], summary="My services")
 def list_services(request: HttpRequest):
+    """Services the signed-in professional offers, active or not."""
     return require_provider(request).services.select_related("category")
 
 
 @router.post("/services", response={201: ServiceOut}, summary="Add a service")
 def create_service(request: HttpRequest, payload: ServiceIn):
+    """Add a service in one of the profile's categories."""
     profile = require_provider(request)
     category = profile.categories.filter(slug=payload.category).first()
     if category is None:
@@ -184,6 +194,9 @@ def _own_service(request: HttpRequest, service_id: int) -> ProviderService:
 
 @router.patch("/services/{service_id}", response=ServiceOut, summary="Edit a service")
 def update_service(request: HttpRequest, service_id: int, payload: ServiceUpdateIn):
+    """Edit a service. Only the fields sent change. Existing bookings keep the price they were made
+    at.
+    """
     service = _own_service(request, service_id)
     for field, value in payload.dict(exclude_unset=True).items():
         setattr(service, field, value)
@@ -197,6 +210,7 @@ def update_service(request: HttpRequest, service_id: int, payload: ServiceUpdate
 
 @router.delete("/services/{service_id}", response=OkOut, summary="Remove a service")
 def delete_service(request: HttpRequest, service_id: int):
+    """Remove a service. Existing bookings keep a copy of it."""
     service = _own_service(request, service_id)
     # Bookings keep a snapshot of the service, so deleting is safe; the FK is nulled.
     service.delete()
@@ -208,11 +222,13 @@ def delete_service(request: HttpRequest, service_id: int):
 
 @router.get("/availability", response=list[AvailabilityRuleSchema], summary="My weekly hours")
 def get_availability(request: HttpRequest):
+    """Weekly working hours of the signed-in professional."""
     return require_provider(request).availability_rules.all()
 
 
 @router.put("/availability", response=list[AvailabilityRuleSchema], summary="Replace my weekly hours")
 def put_availability(request: HttpRequest, payload: AvailabilityIn):
+    """Replace the weekly working hours. Periods of a day must not overlap."""
     profile = require_provider(request)
     replace_availability(profile, [(r.weekday, r.start_time, r.end_time) for r in payload.rules])
     return profile.availability_rules.all()
@@ -220,11 +236,13 @@ def put_availability(request: HttpRequest, payload: AvailabilityIn):
 
 @router.get("/time-off", response=list[TimeOffOut], summary="My upcoming time off")
 def list_time_off(request: HttpRequest):
+    """Upcoming periods the signed-in professional blocked."""
     return require_provider(request).time_off.filter(ends_at__gt=timezone.now())
 
 
 @router.post("/time-off", response={201: TimeOffOut}, summary="Block a period")
 def create_time_off(request: HttpRequest, payload: TimeOffIn):
+    """Block a period so it cannot be booked."""
     profile = require_provider(request)
     if timezone.is_naive(payload.starts_at) or timezone.is_naive(payload.ends_at):
         raise ApiError("timezone_required", "Dates must include a timezone offset.")
@@ -236,6 +254,7 @@ def create_time_off(request: HttpRequest, payload: TimeOffIn):
 
 @router.delete("/time-off/{time_off_id}", response=OkOut, summary="Remove a blocked period")
 def delete_time_off(request: HttpRequest, time_off_id: int):
+    """Remove a blocked period."""
     deleted, _ = require_provider(request).time_off.filter(pk=time_off_id).delete()
     if not deleted:
         raise NotFound()
@@ -252,6 +271,7 @@ def add_portfolio_image(
     caption: Form[str] = "",
     category: Form[str] = "",
 ):
+    """Add a picture of past work, optionally with a caption and category."""
     profile = require_provider(request)
     if profile.portfolio.count() >= MAX_PORTFOLIO_IMAGES:
         raise ApiError("portfolio_full", f"You can upload at most {MAX_PORTFOLIO_IMAGES} pictures.")
@@ -270,6 +290,7 @@ def add_portfolio_image(
 
 @router.delete("/portfolio/{image_id}", response=OkOut, summary="Remove a picture")
 def delete_portfolio_image(request: HttpRequest, image_id: int):
+    """Remove a portfolio picture."""
     item = require_provider(request).portfolio.filter(pk=image_id).first()
     if item is None:
         raise NotFound()
@@ -296,6 +317,9 @@ class DashboardOut(Schema):
 
 @router.get("/dashboard", response=DashboardOut, summary="Business overview")
 def dashboard(request: HttpRequest):
+    """Overview for the signed-in professional: profile status and checklist, bookings by stage,
+    open disputes, earnings and rating.
+    """
     from maalem.bookings.models import BookingStatus
     from maalem.payments.services import earnings_summary
 

@@ -36,12 +36,16 @@ PRIOR_WEIGHT = 3
 
 
 def public_providers() -> QuerySet[ProviderProfile]:
+    """Approved professionals whose account is active."""
     return ProviderProfile.objects.filter(
         status=ProviderStatus.APPROVED, user__is_active=True
     ).select_related("city")
 
 
 def search_providers(filters: ProviderFilters) -> QuerySet[ProviderProfile]:
+    """Approved professionals matching the search filters (text, city, category, district, rating,
+    price, weekday, consultations, verified), sorted as asked.
+    """
     qs = public_providers()
     service_filter = Q(services__is_active=True)
     if filters.city:
@@ -101,6 +105,9 @@ def search_providers(filters: ProviderFilters) -> QuerySet[ProviderProfile]:
 
 
 def get_public_provider(slug: str) -> ProviderProfile:
+    """An approved professional by slug, with their categories, districts, services and portfolio.
+    Raises NotFound otherwise.
+    """
     provider = (
         public_providers()
         .prefetch_related(
@@ -121,17 +128,24 @@ def get_public_provider(slug: str) -> ProviderProfile:
 @router.get("", response=list[ProviderCardOut], summary="Search professionals")
 @paginate(PageNumberPagination, page_size=20)
 def list_providers(request: HttpRequest, filters: Query[ProviderFilters]):
+    """Search approved professionals by text, city, category, district, rating, price, working day,
+    consultations or verified identity. Paginated.
+    """
     return search_providers(filters)
 
 
 @router.get("/{slug}", response=ProviderDetailOut, summary="Professional profile")
 def provider_detail(request: HttpRequest, slug: str):
+    """Public profile of an approved professional: services, prices, districts, portfolio and
+    rating.
+    """
     return get_public_provider(slug)
 
 
 @router.get("/{slug}/reviews", response=list[ReviewPublicOut], summary="Published reviews")
 @paginate(PageNumberPagination, page_size=20)
 def provider_reviews(request: HttpRequest, slug: str):
+    """Published reviews of a professional, newest first. Paginated."""
     provider = get_public_provider(slug)
     return Review.objects.filter(provider=provider, is_published=True).select_related("customer", "booking")
 
@@ -146,6 +160,7 @@ class AvailabilityQuery(Schema):
 
 @router.get("/{slug}/availability", response=list[SlotDayOut], summary="Free time slots")
 def provider_availability(request: HttpRequest, slug: str, query: Query[AvailabilityQuery]):
+    """Free start times of a professional, day by day, for a given service or for a consultation."""
     provider = get_public_provider(slug)
     if query.kind == "consultation":
         duration = provider.consultation_duration_minutes

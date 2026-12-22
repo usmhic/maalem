@@ -1,3 +1,5 @@
+"""Professionals: their profile, services, weekly hours, time off and portfolio."""
+
 from django.conf import settings
 from django.db import models
 
@@ -5,6 +7,8 @@ from maalem.core.models import TimeStampedModel
 
 
 class ProviderStatus(models.TextChoices):
+    """Review state of a professional's profile. Only approved profiles can be found and booked."""
+
     PENDING = "pending", "Pending review"
     APPROVED = "approved", "Approved"
     SUSPENDED = "suspended", "Suspended"
@@ -12,12 +16,16 @@ class ProviderStatus(models.TextChoices):
 
 
 class ConsultationMode(models.TextChoices):
+    """Where a consultation takes place."""
+
     ON_SITE = "on_site", "On site"
     REMOTE = "remote", "Phone or video"
     BOTH = "both", "On site or remote"
 
 
 class PricingUnit(models.TextChoices):
+    """How a service is priced: fixed, per hour, per square metre, or on quote."""
+
     FIXED = "fixed", "Fixed price"
     HOURLY = "hourly", "Per hour"
     PER_SQM = "per_sqm", "Per square metre"
@@ -25,6 +33,10 @@ class PricingUnit(models.TextChoices):
 
 
 class ProviderProfile(TimeStampedModel):
+    """A professional's public profile, the districts they serve, their rating and their payout
+    account.
+    """
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="provider_profile"
     )
@@ -76,6 +88,8 @@ class ProviderProfile(TimeStampedModel):
 
 
 class ProviderService(TimeStampedModel):
+    """A service a professional offers, with its price and duration."""
+
     provider = models.ForeignKey(ProviderProfile, on_delete=models.CASCADE, related_name="services")
     category = models.ForeignKey("catalog.ServiceCategory", on_delete=models.PROTECT)
     title = models.CharField(max_length=120)
@@ -120,6 +134,8 @@ class AvailabilityRule(models.Model):
 
 
 class TimeOff(models.Model):
+    """A period when a professional cannot be booked."""
+
     provider = models.ForeignKey(ProviderProfile, on_delete=models.CASCADE, related_name="time_off")
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()
@@ -135,6 +151,7 @@ class TimeOff(models.Model):
 
 
 def portfolio_upload_to(instance: PortfolioImage, filename: str) -> str:
+    """Storage path of a portfolio picture, under the professional's folder."""
     extension = filename.rsplit(".", 1)[-1].lower()
     from maalem.core.references import random_code
 
@@ -142,6 +159,8 @@ def portfolio_upload_to(instance: PortfolioImage, filename: str) -> str:
 
 
 class PortfolioImage(TimeStampedModel):
+    """A picture of a professional's past work."""
+
     provider = models.ForeignKey(ProviderProfile, on_delete=models.CASCADE, related_name="portfolio")
     image = models.ImageField(upload_to=portfolio_upload_to)
     caption = models.CharField(max_length=160, blank=True)
