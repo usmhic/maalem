@@ -2,7 +2,7 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { createApi } from '#lib/server/api.ts';
 import { ACCESS_COOKIE, REFRESH_COOKIE } from '#lib/server/session.ts';
-import { negotiateLanguage } from '#lib/i18n/index.ts';
+import { dir, negotiateLanguage } from '#lib/i18n/index.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const { cookies, request } = event;
@@ -18,7 +18,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	const response = await resolve(event, {
 		transformPageChunk: ({ html }) =>
-			html.replace('%maalem.lang%', lang).replace('%maalem.dir%', lang === 'ar' ? 'rtl' : 'ltr')
+			html.replace('%maalem.lang%', lang).replace('%maalem.dir%', dir(lang))
 	});
 	response.headers.set('x-content-type-options', 'nosniff');
 	response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');

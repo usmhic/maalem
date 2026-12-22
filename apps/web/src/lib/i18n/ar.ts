@@ -17,7 +17,7 @@ const ar: Dictionary = {
 		login: 'تسجيل الدخول',
 		register: 'إنشاء حساب',
 		logout: 'تسجيل الخروج',
-		switchLanguage: 'Français',
+		language: 'اللغة',
 		menu: 'القائمة'
 	},
 	common: {

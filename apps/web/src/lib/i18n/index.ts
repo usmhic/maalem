@@ -1,17 +1,33 @@
 import fr from './fr';
 import ar from './ar';
+import en from './en';
+import es from './es';
 
-export type Lang = 'fr' | 'ar';
+export type Lang = 'fr' | 'ar' | 'en' | 'es';
 export type Dictionary = typeof fr;
 
-const dictionaries: Record<Lang, Dictionary> = { fr, ar };
+const dictionaries: Record<Lang, Dictionary> = { fr, ar, en, es };
+
+/** Every interface language, each named in itself, in the order the language menu shows them. */
+export const LANGUAGES: readonly { code: Lang; name: string }[] = [
+	{ code: 'fr', name: 'Français' },
+	{ code: 'ar', name: 'العربية' },
+	{ code: 'en', name: 'English' },
+	{ code: 'es', name: 'Español' }
+];
+
+export const isLang = (value: unknown): value is Lang =>
+	LANGUAGES.some((language) => language.code === value);
+
+/** Text direction of a language: Arabic is written right to left. */
+export const dir = (lang: Lang): 'rtl' | 'ltr' => (lang === 'ar' ? 'rtl' : 'ltr');
 
 export function negotiateLanguage(cookie: string | undefined, acceptLanguage: string | null): Lang {
-	if (cookie === 'fr' || cookie === 'ar') return cookie;
+	if (isLang(cookie)) return cookie;
 	const preferred = (acceptLanguage ?? '')
 		.split(',')
 		.map((part) => part.trim().slice(0, 2).toLowerCase());
-	return preferred.find((code): code is Lang => code === 'fr' || code === 'ar') ?? 'fr';
+	return preferred.find(isLang) ?? 'fr';
 }
 
 type Params = Record<string, string | number>;

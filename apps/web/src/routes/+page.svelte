@@ -73,7 +73,7 @@
 
 <style>
 	.hero {
-		background: linear-gradient(160deg, var(--teal-900), var(--teal-700));
+		background: linear-gradient(160deg, var(--blue-900), var(--blue-700));
 		color: #fff;
 		padding-block: 2.5rem;
 	}
@@ -109,6 +109,6 @@
 		font-size: 1.8rem;
 	}
 	.pro-cta {
-		background: var(--teal-50);
+		background: var(--blue-50);
 	}
 </style>

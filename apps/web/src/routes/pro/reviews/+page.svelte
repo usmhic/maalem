@@ -61,6 +61,6 @@
 	.reply {
 		margin: 0;
 		padding-inline-start: 0.75rem;
-		border-inline-start: 3px solid var(--teal-700);
+		border-inline-start: 3px solid var(--blue-700);
 	}
 </style>

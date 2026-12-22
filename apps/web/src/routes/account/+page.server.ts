@@ -2,6 +2,7 @@
 import { redirect } from '@sveltejs/kit';
 import { failWith, formValues, requireUser, unwrap } from '#lib/server/api.ts';
 import { clearTokens } from '#lib/server/session.ts';
+import { isLang } from '#lib/i18n/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
@@ -13,7 +14,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 export const actions: Actions = {
 	profile: async ({ locals, request, cookies }) => {
 		const v = formValues(await request.formData());
-		const lang = v.preferred_language === 'ar' ? 'ar' : 'fr';
+		const lang = isLang(v.preferred_language) ? v.preferred_language : 'fr';
 		const { data, error, response } = await locals.api.PATCH('/api/v1/me', {
 			body: { full_name: v.full_name, phone: v.phone, preferred_language: lang }
 		});

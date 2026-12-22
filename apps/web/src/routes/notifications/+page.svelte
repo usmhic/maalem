@@ -39,6 +39,6 @@
 
 <style>
 	.unread {
-		border-inline-start: 4px solid var(--teal-700);
+		border-inline-start: 4px solid var(--blue-700);
 	}
 </style>

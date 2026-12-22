@@ -376,7 +376,7 @@
 	}
 	.quote {
 		padding-block: 0.75rem;
-		border-block-end: 1px solid var(--sand-200);
+		border-block-end: 1px solid var(--gray-200);
 	}
 	.grow {
 		flex: 1;

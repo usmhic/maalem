@@ -1,7 +1,8 @@
 import type { Lang } from './i18n';
 
 const TIME_ZONE = 'Africa/Casablanca';
-const locale = (lang: Lang) => (lang === 'ar' ? 'ar-MA' : 'fr-MA');
+const LOCALES: Record<Lang, string> = { fr: 'fr-MA', ar: 'ar-MA', en: 'en-GB', es: 'es-ES' };
+const locale = (lang: Lang) => LOCALES[lang];
 
 /** Amounts are integer centimes of MAD. */
 export function mad(centimes: number | null | undefined, lang: Lang): string {

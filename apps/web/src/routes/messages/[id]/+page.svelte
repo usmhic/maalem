@@ -54,7 +54,7 @@
 	}
 	.bubble.mine {
 		justify-self: end;
-		background: var(--teal-100);
+		background: var(--blue-100);
 	}
 	.bubble p {
 		margin: 0;

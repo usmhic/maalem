@@ -15,7 +15,7 @@ const fr = {
 		login: 'Connexion',
 		register: 'Inscription',
 		logout: 'Déconnexion',
-		switchLanguage: 'العربية',
+		language: 'Langue',
 		menu: 'Menu'
 	},
 	common: {

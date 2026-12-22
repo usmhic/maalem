@@ -1,39 +1,49 @@
 /* Maalem design system. Mobile first; logical properties keep Arabic (RTL) layouts correct. */
 :root {
-	--teal-900: #0a3d35;
-	--teal-700: #0f6b5c;
-	--teal-600: #12806d;
-	--teal-100: #dcefea;
-	--teal-50: #eef7f4;
-	--sand-50: #fbfaf7;
-	--sand-100: #f6f4ef;
-	--sand-200: #ebe6dc;
-	--sand-300: #ddd6c7;
-	--ink-900: #1c1b19;
-	--ink-700: #3d3a35;
-	--ink-500: #6b665d;
-	--clay-600: #b4472f;
-	--clay-100: #fbe9e4;
-	--amber-600: #a86a00;
-	--amber-100: #fff3d6;
-	--green-700: #1f7a3d;
-	--green-100: #e1f4e7;
+	/* Brand blue. 700 is the main colour: 6.7:1 contrast with white, AA for any text size. */
+	--blue-900: #0c2d6b;
+	--blue-700: #1d4ed8;
+	--blue-600: #2563eb;
+	--blue-100: #dbe6fe;
+	--blue-50: #eef4ff;
+	/* Cool neutrals that sit well next to the blue. */
+	--gray-50: #f8fafc;
+	--gray-100: #f1f5f9;
+	--gray-200: #e2e8f0;
+	--gray-300: #cbd5e1;
+	--ink-900: #0f172a;
+	--ink-700: #334155;
+	--ink-500: #526176;
+	/* Status colours. */
+	--clay-600: #b42318;
+	--clay-100: #fdecea;
+	--amber-600: #9a5b00;
+	--amber-100: #fff4d6;
+	--green-700: #166534;
+	--green-100: #e3f6e9;
 
 	--radius-sm: 8px;
 	--radius: 14px;
 	--radius-lg: 20px;
-	--shadow: 0 1px 2px rgb(28 27 25 / 6%), 0 2px 8px rgb(28 27 25 / 5%);
+	--shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 12px rgb(15 23 42 / 5%);
+	/* Inter for Latin scripts and IBM Plex Sans Arabic for Arabic, both self-hosted
+	   (see +layout.svelte): browsers take each character from the first font that has it. */
 	--font:
-		system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Geeza Pro',
-		sans-serif;
+		'Inter Variable', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto,
+		'Noto Sans Arabic', sans-serif;
 	--page: min(1120px, 100% - 2rem);
 
 	color-scheme: light;
 	font-family: var(--font);
+	font-size: 100%;
+	font-optical-sizing: auto;
+	font-feature-settings: 'cv11', 'ss03';
 	color: var(--ink-900);
-	background: var(--sand-100);
-	line-height: 1.5;
+	background: var(--gray-100);
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
 	-webkit-text-size-adjust: 100%;
+	text-rendering: optimizeLegibility;
 }
 
 *,
@@ -47,8 +57,13 @@ body {
 	min-height: 100dvh;
 }
 
+/* Arabic letters are taller and more connected: give them a little more room. */
 [dir='rtl'] {
-	--font: 'Noto Sans Arabic', 'Geeza Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
+	--font:
+		'IBM Plex Sans Arabic', 'Inter Variable', system-ui, 'Segoe UI', Tahoma, 'Noto Sans Arabic',
+		sans-serif;
+	line-height: 1.75;
+	font-feature-settings: normal;
 }
 
 img {
@@ -57,7 +72,7 @@ img {
 }
 
 a {
-	color: var(--teal-700);
+	color: var(--blue-700);
 	text-underline-offset: 0.15em;
 }
 
@@ -66,10 +81,15 @@ h2,
 h3 {
 	line-height: 1.2;
 	margin-block: 0 0.5em;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
 }
 
 h1 {
-	font-size: clamp(1.5rem, 4vw, 2.25rem);
+	font-size: clamp(1.6rem, 4vw, 2.4rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
 }
 
 h2 {
@@ -78,6 +98,16 @@ h2 {
 
 h3 {
 	font-size: 1.05rem;
+	letter-spacing: -0.01em;
+}
+
+[dir='rtl'] :is(h1, h2, h3) {
+	letter-spacing: 0;
+	line-height: 1.4;
+}
+
+p {
+	text-wrap: pretty;
 }
 
 p {
@@ -85,7 +115,7 @@ p {
 }
 
 :focus-visible {
-	outline: 3px solid var(--teal-600);
+	outline: 3px solid var(--blue-600);
 	outline-offset: 2px;
 }
 
@@ -136,6 +166,7 @@ p {
 
 .num {
 	font-variant-numeric: tabular-nums;
+	font-feature-settings: 'tnum', 'cv11';
 }
 
 .card {
@@ -174,7 +205,7 @@ p {
 	padding: 0.6rem 1.1rem;
 	border-radius: 12px;
 	border: 1px solid transparent;
-	background: var(--teal-700);
+	background: var(--blue-700);
 	color: #fff;
 	font: inherit;
 	font-weight: 600;
@@ -183,7 +214,7 @@ p {
 }
 
 .btn:hover {
-	background: var(--teal-900);
+	background: var(--blue-900);
 }
 
 .btn:disabled {
@@ -194,11 +225,11 @@ p {
 .btn-secondary {
 	background: #fff;
 	color: var(--ink-900);
-	border-color: var(--sand-300);
+	border-color: var(--gray-300);
 }
 
 .btn-secondary:hover {
-	background: var(--sand-50);
+	background: var(--gray-50);
 }
 
 .btn-danger {
@@ -206,13 +237,13 @@ p {
 }
 
 .btn-danger:hover {
-	background: #8f3522;
+	background: #8a1a12;
 }
 
 .btn-link {
 	background: none;
 	border: 0;
-	color: var(--teal-700);
+	color: var(--blue-700);
 	padding: 0;
 	min-block-size: auto;
 	font-weight: 600;
@@ -256,7 +287,7 @@ textarea {
 	inline-size: 100%;
 	min-block-size: 44px;
 	padding: 0.55rem 0.75rem;
-	border: 1px solid var(--sand-300);
+	border: 1px solid var(--gray-300);
 	border-radius: var(--radius-sm);
 	background: #fff;
 	color: inherit;
@@ -271,7 +302,7 @@ input[type='checkbox'],
 input[type='radio'] {
 	inline-size: 1.15rem;
 	min-block-size: 1.15rem;
-	accent-color: var(--teal-700);
+	accent-color: var(--blue-700);
 }
 
 .check {
@@ -304,7 +335,7 @@ legend {
 	gap: 0.35rem;
 	padding: 0.35rem 0.7rem;
 	border-radius: 999px;
-	border: 1px solid var(--sand-300);
+	border: 1px solid var(--gray-300);
 	background: #fff;
 	font-size: 0.875rem;
 	color: inherit;
@@ -315,8 +346,8 @@ legend {
 .chip:has(input:checked),
 .chip[aria-pressed='true'],
 .chip.active {
-	background: var(--teal-700);
-	border-color: var(--teal-700);
+	background: var(--blue-700);
+	border-color: var(--blue-700);
 	color: #fff;
 }
 
@@ -332,7 +363,7 @@ legend {
 	border-radius: 999px;
 	font-size: 0.8rem;
 	font-weight: 600;
-	background: var(--sand-200);
+	background: var(--gray-200);
 	color: var(--ink-700);
 	white-space: nowrap;
 }
@@ -353,15 +384,15 @@ legend {
 }
 
 .badge-info {
-	background: var(--teal-100);
-	color: var(--teal-900);
+	background: var(--blue-100);
+	color: var(--blue-900);
 }
 
 .alert {
 	padding: 0.75rem 1rem;
 	border-radius: var(--radius-sm);
-	background: var(--teal-50);
-	border-inline-start: 4px solid var(--teal-700);
+	background: var(--blue-50);
+	border-inline-start: 4px solid var(--blue-700);
 }
 
 .alert-error {
@@ -379,8 +410,8 @@ legend {
 	block-size: 56px;
 	border-radius: 50%;
 	object-fit: cover;
-	background: var(--teal-100);
-	color: var(--teal-900);
+	background: var(--blue-100);
+	color: var(--blue-900);
 	display: grid;
 	place-items: center;
 	font-weight: 700;
@@ -394,7 +425,7 @@ legend {
 }
 
 .stars {
-	color: #d99a00;
+	color: #e0a100;
 	letter-spacing: 0.05em;
 }
 
@@ -414,7 +445,7 @@ dl.summary dd {
 
 dl.summary .total {
 	font-weight: 700;
-	border-block-start: 1px solid var(--sand-200);
+	border-block-start: 1px solid var(--gray-200);
 	padding-block-start: 0.4rem;
 }
 
@@ -422,7 +453,7 @@ dl.summary .total {
 	display: flex;
 	gap: 0.25rem;
 	overflow-x: auto;
-	border-block-end: 1px solid var(--sand-300);
+	border-block-end: 1px solid var(--gray-300);
 	margin-block-end: 1rem;
 }
 
@@ -436,8 +467,8 @@ dl.summary .total {
 }
 
 .tabs a[aria-current='page'] {
-	color: var(--teal-700);
-	border-color: var(--teal-700);
+	color: var(--blue-700);
+	border-color: var(--blue-700);
 }
 
 .list {
@@ -494,7 +525,7 @@ th,
 td {
 	text-align: start;
 	padding: 0.5rem;
-	border-block-end: 1px solid var(--sand-200);
+	border-block-end: 1px solid var(--gray-200);
 	vertical-align: top;
 }
 

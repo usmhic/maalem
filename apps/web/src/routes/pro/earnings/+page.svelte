@@ -130,7 +130,7 @@
 	td {
 		text-align: start;
 		padding: 0.4rem 0.5rem;
-		border-block-end: 1px solid var(--sand-200);
+		border-block-end: 1px solid var(--gray-200);
 	}
 	.end {
 		text-align: end;

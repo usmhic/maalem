@@ -188,7 +188,7 @@
 <style>
 	.service {
 		padding-block: 0.75rem;
-		border-block-end: 1px solid var(--sand-200);
+		border-block-end: 1px solid var(--gray-200);
 	}
 	.price {
 		justify-items: end;
@@ -210,12 +210,12 @@
 	}
 	.review {
 		padding-block: 0.75rem;
-		border-block-end: 1px solid var(--sand-200);
+		border-block-end: 1px solid var(--gray-200);
 	}
 	blockquote {
 		margin: 0;
 		padding: 0.5rem 0.75rem;
-		background: var(--sand-100);
+		background: var(--gray-100);
 		border-radius: var(--radius-sm);
 	}
 </style>
