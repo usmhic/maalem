@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 
 // ignore_for_file: type=lint
@@ -87,7 +89,7 @@ abstract class AppLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('fr')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('en'), Locale('es'), Locale('fr')];
 
   /// No description provided for @navSearch.
   ///
@@ -149,11 +151,11 @@ abstract class AppLocalizations {
   /// **'Déconnexion'**
   String get navLogout;
 
-  /// No description provided for @navSwitchLanguage.
+  /// No description provided for @navLanguage.
   ///
   /// In fr, this message translates to:
-  /// **'العربية'**
-  String get navSwitchLanguage;
+  /// **'Langue'**
+  String get navLanguage;
 
   /// No description provided for @navMenu.
   ///
@@ -2523,7 +2525,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2534,6 +2536,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
   }

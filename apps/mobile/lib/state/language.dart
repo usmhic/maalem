@@ -1,11 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The app language: French (default) or Arabic, kept between launches.
+/// The app language, kept between launches: French (the default), Arabic, English or Spanish.
 class LanguageController extends ChangeNotifier {
   LanguageController({String? initial}) : _code = _supported(initial);
 
-  static const supported = ['fr', 'ar'];
+  static const supported = ['fr', 'ar', 'en', 'es'];
+
+  /// Each language named in itself, for the language picker.
+  static const names = {'fr': 'Français', 'ar': 'العربية', 'en': 'English', 'es': 'Español'};
   static const _key = 'maalem.language';
 
   String _code;

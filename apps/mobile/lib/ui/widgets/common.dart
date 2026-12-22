@@ -134,10 +134,10 @@ class StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bg, fg) = switch (status) {
       'pending' || 'awaiting_payment' => (Brand.amber100, Brand.amber600),
-      'confirmed' || 'in_progress' => (Brand.teal100, Brand.teal700),
+      'confirmed' || 'in_progress' => (Brand.blue100, Brand.blue700),
       'completed' => (Brand.green100, Brand.green700),
       'disputed' => (Brand.clay100, Brand.clay600),
-      _ => (Brand.sand200, Brand.ink500),
+      _ => (Brand.gray200, Brand.ink500),
     };
     return Pill(label: statusLabel(context.l, status), background: bg, foreground: fg);
   }
@@ -211,8 +211,8 @@ class Avatar extends StatelessWidget {
     final initials = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).take(2).map((p) => p[0]).join();
     return CircleAvatar(
       radius: radius,
-      backgroundColor: Brand.teal100,
-      foregroundColor: Brand.teal900,
+      backgroundColor: Brand.blue100,
+      foregroundColor: Brand.blue900,
       foregroundImage: url == null ? null : NetworkImage(url!),
       child: Text(
         initials.toUpperCase(),

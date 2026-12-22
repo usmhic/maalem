@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- The Maalem mark: the letter mim (م) on the brand teal. The glyph outline comes from Noto Naskh Arabic (SIL Open Font License). -->
-  <rect width="100" height="100" rx="24" fill="#0f6b5c"/>
+  <!-- The Maalem mark: the letter mim (م) on the brand blue. The glyph outline comes from Noto Naskh Arabic (SIL Open Font License). -->
+  <rect width="100" height="100" rx="24" fill="#1d4ed8"/>
   <path fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" fill-rule="evenodd" d="M42.2 73.2Q40.2 74.8 37.3 76Q37.2 70.3 36.5 62.2Q35.9 54.7 35.9 53.1Q35.9 51.7 36.6 49.9Q37.3 48.1 38.2 46.2Q42.3 44.9 46.6 44.3Q50.8 43.7 57.3 43.7L55.8 41.5Q51.1 33.8 47.7 33.8Q46 33.8 44.4 35Q42.8 36.3 40.9 39.2L38.5 38Q40.4 33.1 43.2 30.3Q46 27.6 49.2 27.6Q50.8 27.6 52.4 28.8Q54 30 55.9 32.5Q58.3 35.7 60.3 37.9Q62.2 40.1 64.1 41.6L61.3 49.2Q53.5 49.2 48.1 49.9Q42.8 50.6 38.7 52L39.2 55.4L40.2 60.6Q41.6 67.8 42.2 73.2Z"/>
 </svg>

@@ -9,7 +9,7 @@ import 'state/session.dart';
 import 'theme.dart';
 import 'ui/l10n.dart';
 
-/// Root widget: theme, French and Arabic localisation (right to left in Arabic) and routes.
+/// Root widget: theme, localisation in French, Arabic (right to left), English and Spanish, and routes.
 class MaalemApp extends StatefulWidget {
   const MaalemApp({super.key, required this.api, required this.session, required this.language, this.router});
 
@@ -56,8 +56,8 @@ class _MaalemAppState extends State<MaalemApp> {
         builder: (context, _) => MaterialApp.router(
           onGenerateTitle: (context) => context.l.appName,
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
+          theme: buildTheme(Brightness.light, arabic: widget.language.isArabic),
+          darkTheme: buildTheme(Brightness.dark, arabic: widget.language.isArabic),
           locale: widget.language.locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
@@ -75,7 +75,7 @@ class _Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const ColoredBox(
-      color: Brand.teal700,
+      color: Brand.blue700,
       child: Center(child: CircularProgressIndicator(color: Colors.white)),
     );
   }

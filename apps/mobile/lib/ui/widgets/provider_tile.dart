@@ -47,7 +47,7 @@ class ProviderTile extends StatelessWidget {
                           const SizedBox(width: 6),
                           Tooltip(
                             message: l.commonVerified,
-                            child: const Icon(Icons.verified_rounded, size: 18, color: Brand.teal600),
+                            child: const Icon(Icons.verified_rounded, size: 18, color: Brand.blue600),
                           ),
                         ],
                       ],

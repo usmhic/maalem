@@ -97,7 +97,7 @@ class _ProviderScreenState extends State<ProviderScreen> {
                   Section(
                     title: l.kindConsultation,
                     child: Panel(
-                      color: Brand.teal50,
+                      color: Brand.blue50,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -134,12 +134,12 @@ class _ProviderScreenState extends State<ProviderScreen> {
                             child: AspectRatio(
                               aspectRatio: 1,
                               child: item.imageUrl == null
-                                  ? const ColoredBox(color: Brand.sand200)
+                                  ? const ColoredBox(color: Brand.gray200)
                                   : Image.network(
                                       item.imageUrl!,
                                       fit: BoxFit.cover,
                                       semanticLabel: item.caption,
-                                      errorBuilder: (_, _, _) => const ColoredBox(color: Brand.sand200),
+                                      errorBuilder: (_, _, _) => const ColoredBox(color: Brand.gray200),
                                     ),
                             ),
                           );
@@ -210,8 +210,8 @@ class _Header extends StatelessWidget {
                         Pill(
                           label: l.commonVerified,
                           icon: Icons.verified_rounded,
-                          background: Brand.teal100,
-                          foreground: Brand.teal700,
+                          background: Brand.blue100,
+                          foreground: Brand.blue700,
                         ),
                       if (p.ratingCount > 0)
                         Row(

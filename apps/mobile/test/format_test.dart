@@ -4,8 +4,7 @@ import 'package:maalem/format.dart';
 
 void main() {
   setUpAll(() async {
-    await initializeDateFormatting('fr_MA');
-    await initializeDateFormatting('ar_MA');
+    await Future.wait(Fmt.locales.map(initializeDateFormatting));
   });
 
   test('amounts are centimes of MAD', () {
@@ -14,6 +13,15 @@ void main() {
     expect(Fmt.mad(25050, 'fr'), contains('250,50'));
     expect(Fmt.mad(null, 'fr'), '—');
     expect(Fmt.mad(10000, 'ar'), contains('د.م.'));
+    expect(Fmt.mad(25050, 'en'), contains('250.50'));
+    expect(Fmt.mad(25050, 'es'), contains('250,50'));
+  });
+
+  test('dates follow the language', () {
+    final monday = DateTime.utc(2026, 12, 21, 9);
+    expect(Fmt.dateTime(monday, 'en'), startsWith('Mon'));
+    expect(Fmt.dateTime(monday, 'es'), startsWith('lun'));
+    expect(Fmt.dateTime(monday, 'fr'), startsWith('lun'));
   });
 
   test('typed amounts', () {

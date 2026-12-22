@@ -40,7 +40,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navLogout => 'Déconnexion';
 
   @override
-  String get navSwitchLanguage => 'العربية';
+  String get navLanguage => 'Langue';
 
   @override
   String get navMenu => 'Menu';

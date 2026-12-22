@@ -40,7 +40,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navLogout => 'تسجيل الخروج';
 
   @override
-  String get navSwitchLanguage => 'Français';
+  String get navLanguage => 'اللغة';
 
   @override
   String get navMenu => 'القائمة';

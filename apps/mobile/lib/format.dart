@@ -17,7 +17,12 @@ abstract final class Fmt {
     return _zone!;
   }
 
-  static String _locale(String lang) => lang == 'ar' ? 'ar_MA' : 'fr_MA';
+  static const _locales = {'fr': 'fr_MA', 'ar': 'ar_MA', 'en': 'en_GB', 'es': 'es_ES'};
+
+  /// Every locale whose date names the app loads at start.
+  static Iterable<String> get locales => _locales.values;
+
+  static String _locale(String lang) => _locales[lang] ?? 'fr_MA';
 
   /// An instant converted to Tangier wall-clock time.
   static tz.TZDateTime local(DateTime value) => tz.TZDateTime.from(value, zone);

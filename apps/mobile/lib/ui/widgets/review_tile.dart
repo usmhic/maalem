@@ -45,13 +45,13 @@ class ReviewTile extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.only(top: 8),
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: Brand.teal50, borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: Brand.blue50, borderRadius: BorderRadius.circular(10)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l.providerReplyFrom,
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Brand.teal900),
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Brand.blue900),
                     ),
                     Text(r.providerReply, style: const TextStyle(color: Brand.ink900)),
                   ],

@@ -84,6 +84,17 @@ void main() {
     expect(direction, TextDirection.rtl);
   });
 
+  testWidgets('English and Spanish read left to right', (tester) async {
+    for (final (language, title) in [
+      ('en', 'Trusted pros, close to you in Tangier'),
+      ('es', 'Profesionales de confianza, cerca de ti en Tánger'),
+    ]) {
+      await pumpApp(tester, language: language);
+      expect(find.text(title), findsOneWidget);
+      expect(Directionality.of(tester.element(find.text(title))), TextDirection.ltr);
+    }
+  });
+
   testWidgets('signing out returns to the signed-out account tab', (tester) async {
     final app = await pumpApp(tester, signedIn: true);
     await app.go(tester, '/account');

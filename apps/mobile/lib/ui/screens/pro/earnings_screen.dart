@@ -82,7 +82,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         Panel(
-          color: Brand.teal700,
+          color: Brand.blue700,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -94,7 +94,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
               ),
               const SizedBox(height: 12),
               FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Brand.teal900),
+                style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Brand.blue900),
                 onPressed: canRequest ? () => _requestPayout(summary) : null,
                 child: Text(l.proRequestPayout),
               ),

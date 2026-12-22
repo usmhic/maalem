@@ -5,7 +5,9 @@ Run against a local API loaded with `manage.py seed_demo`:
 
     python3 tool/capture_fixtures.py http://localhost:8000
 
-Each response is saved as test/fixtures/<name>.json. Only the standard library is used.
+Each response is saved as test/fixtures/<name>.json. Reference data that the API
+translates (services, neighbourhoods and the pros who offer them) is also saved in
+Arabic, English and Spanish as <name>.<lang>.json. Only the standard library is used.
 """
 
 import json
@@ -17,10 +19,12 @@ PASSWORD = "maalem-demo"
 OUT = Path(__file__).resolve().parent.parent / "test" / "fixtures"
 
 
-def call(base: str, path: str, token: str | None = None, body: object | None = None) -> object:
+def call(
+    base: str, path: str, token: str | None = None, body: object | None = None, lang: str = "fr"
+) -> object:
     data = json.dumps(body).encode() if body is not None else None
     request = urllib.request.Request(f"{base}/api/v1{path}", data=data, method="POST" if data else "GET")
-    request.add_header("Accept-Language", "fr")
+    request.add_header("Accept-Language", lang)
     request.add_header("Content-Type", "application/json")
     if token:
         request.add_header("Authorization", f"Bearer {token}")
@@ -46,6 +50,11 @@ def main(base: str) -> None:
     slug = "youssef-plomberie"
     save("provider", call(base, f"/providers/{slug}"))
     save("provider_reviews", call(base, f"/providers/{slug}/reviews"))
+    for lang in ("ar", "en", "es"):
+        save(f"categories.{lang}", call(base, "/categories", lang=lang))
+        save(f"districts.{lang}", call(base, "/cities/tanger/districts", lang=lang))
+        save(f"providers.{lang}", call(base, "/providers", lang=lang))
+        save(f"provider.{lang}", call(base, f"/providers/{slug}", lang=lang))
 
     customer = login(base, "amina@demo.maalem.ma")
     save("me_customer", call(base, "/me", customer))

@@ -122,7 +122,7 @@ class _Hero extends StatelessWidget {
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
-          colors: [Brand.teal900, Brand.teal700],
+          colors: [Brand.blue900, Brand.blue700],
         ),
       ),
       child: SafeArea(
@@ -155,7 +155,7 @@ class _Hero extends StatelessWidget {
                       ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.2),
                 ),
                 const SizedBox(height: 8),
-                Text(l.homeSubtitle, style: const TextStyle(color: Brand.teal100)),
+                Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
                 const SizedBox(height: 16),
                 TextField(
                   controller: controller,
@@ -212,14 +212,15 @@ class _CategoryGrid extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(categoryIcons[c.icon] ?? '🛠️', style: const TextStyle(fontSize: 28)),
+                        Text(categoryIcons[c.icon] ?? '🛠️', style: const TextStyle(fontSize: 28, height: 1.15)),
                         const SizedBox(height: 6),
                         Text(
                           c.name,
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+                          // A tight line height keeps two lines of Arabic inside the tile.
+                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, height: 1.35),
                         ),
                       ],
                     ),
@@ -253,7 +254,7 @@ class _HowItWorks extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CircleAvatar(backgroundColor: Brand.teal100, foregroundColor: Brand.teal900, child: Icon(icon)),
+                  CircleAvatar(backgroundColor: Brand.blue100, foregroundColor: Brand.blue900, child: Icon(icon)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
