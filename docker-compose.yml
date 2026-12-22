@@ -43,6 +43,7 @@ x-api: &api
     S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
     S3_PUBLIC_DOMAIN: ${S3_PUBLIC_DOMAIN:-}
     LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    SENTRY_DSN: ${SENTRY_DSN:-}
   volumes:
     - media:/app/media
   depends_on:
@@ -141,8 +142,51 @@ services:
       - api
       - web
 
+  # --- Optional services, started only with their profile -------------------
+  #   docker compose --profile mail --profile backup up -d
+
+  # Catches every email the platform sends; read them on http://localhost:8025.
+  # Set EMAIL_URL=smtp://mailpit:1025 in .env so the API sends them here.
+  mailpit:
+    image: axllent/mailpit:v1.35
+    profiles: [mail]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+
+  # Dumps the database once a day into the `backups` volume, one file per
+  # weekday (maalem-Mon.dump ... maalem-Sun.dump), so the last seven days are
+  # kept and older dumps are overwritten. Copy them off the server as well.
+  backup:
+    image: postgres:17-alpine
+    profiles: [backup]
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: maalem
+      PGDATABASE: maalem
+      PGPASSWORD: ${POSTGRES_PASSWORD:-local-only-password}
+    volumes:
+      - backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          file=/backups/maalem-$$(date -u +%a).dump
+          if pg_dump --format=custom --file="$$file.partial"; then
+            mv "$$file.partial" "$$file" && echo "backup: wrote $$file"
+          else
+            echo "backup: pg_dump failed" >&2
+          fi
+          sleep 86400
+        done
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres:
   media:
+  backups:
   caddy-data:
   caddy-config:
