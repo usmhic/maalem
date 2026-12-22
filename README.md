@@ -59,6 +59,10 @@ The demo uses the sandbox payment gateway, whose checkout page lets you approve 
 a payment. To run the stack on a server with a domain name and HTTPS, see
 [docs/deployment.md](docs/deployment.md).
 
+Two optional services start only when asked: `docker compose --profile mail up` adds a
+mailbox that shows every email the platform sends, and `--profile backup` adds daily
+database dumps. See [docs/scaling.md](docs/scaling.md#optional-services-in-this-repository).
+
 ## Local development
 
 | Tool | Version | For |
@@ -113,8 +117,9 @@ examples/
   book-a-pro/    Typed TypeScript client that books a professional through the API
 openapi/         openapi.json, exported from the API; the clients' types are generated from it
 deploy/          Caddyfile for the reverse proxy in docker-compose.yml
-docs/            Architecture, configuration, deployment, development and API guides
+docs/            Tutorial, architecture, scaling, configuration, deployment, development and API guides
 .github/         CI and release workflows, Dependabot, issue and pull request templates
+AGENTS.md        Commands, rules and code map for AI coding agents (CLAUDE.md points to it)
 ```
 
 ## Configuration
@@ -127,7 +132,9 @@ from [.env.example](.env.example). Every variable is listed in
 
 ## Documentation
 
+- [Tutorial](docs/tutorial/README.md): run the platform, follow one booking, make your first change
 - [Architecture](docs/architecture.md): components, booking and payment flow, key decisions
+- [Scaling and hosting](docs/scaling.md): growth stages, where each service runs, costs, optional services
 - [Configuration](docs/configuration.md): every environment variable
 - [Deployment](docs/deployment.md): Docker images, Compose on a server, backups, upgrades
 - [Development](docs/development.md): setup, checks, tests, generated files
@@ -137,8 +144,11 @@ from [.env.example](.env.example). Every variable is listed in
 
 ## Contributing, security and license
 
-Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[code of conduct](CODE_OF_CONDUCT.md). Please report vulnerabilities privately as
+Contributions are welcome: start with the [tutorial](docs/tutorial/README.md), then read
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Working
+with an AI coding agent? Point it at [AGENTS.md](AGENTS.md).
+
+Please report vulnerabilities privately as
 [SECURITY.md](SECURITY.md) explains.
 
 Maalem is free software under the [GNU Affero General Public License v3.0 or later](LICENSE).
