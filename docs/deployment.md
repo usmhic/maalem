@@ -11,10 +11,33 @@ single server. For other platforms (Kubernetes, a PaaS), run the same processes 
 | `ghcr.io/usmhic/maalem-api` | `apps/api/Dockerfile` | `gunicorn` (default command), `python manage.py db_worker`, `python manage.py run_maintenance --every 300`, `python manage.py migrate` |
 | `ghcr.io/usmhic/maalem-web` | `apps/web/Dockerfile` | `node build` (default command) |
 
-The `Docker images` workflow publishes both when a `v*` tag is pushed, tagged with the
-version (`0.1.0`, `0.1`) and the commit. Both images run as a non-root user, have a
-`HEALTHCHECK`, and take all their settings from the environment
+The `Docker images` workflow publishes both to GitHub Container Registry: releases (`v*`
+tags) for `linux/amd64` and `linux/arm64`, and every push to `main` for `linux/amd64`. Pull
+requests and `dev` publish nothing; CI builds and tests the images there.
+
+| Tag | Example | Points to |
+| --- | --- | --- |
+| Version | `ghcr.io/usmhic/maalem-api:0.1.0` | That release, never moved |
+| Minor | `ghcr.io/usmhic/maalem-api:0.1` | The latest patch of 0.1 |
+| `latest` | `ghcr.io/usmhic/maalem-api:latest` | The latest release |
+| `main` | `ghcr.io/usmhic/maalem-api:main` | The latest commit on `main`, not a release |
+| Commit | `ghcr.io/usmhic/maalem-api:sha-1a2b3c4` | The commit the image was built from |
+
+Pin a version (or a minor) on servers rather than `latest`. Both images run as a non-root
+user, have a `HEALTHCHECK`, carry the standard `org.opencontainers.image.*` labels (source,
+license, version, revision), and take all their settings from the environment
 ([configuration.md](configuration.md)).
+
+To build them yourself, from the repository root:
+
+```sh
+docker compose build                                   # maalem-api:local and maalem-web:local
+docker build -t maalem-api:dev apps/api                # or one image on its own
+```
+
+Builds keep the Python and pnpm download caches between runs, and dependencies are installed
+in their own layer, so changing only the code rebuilds in seconds. In CI the layers are cached
+in GitHub Actions and shared by the CI and Docker images workflows.
 
 ## A server with Docker Compose
 

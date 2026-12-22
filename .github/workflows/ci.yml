@@ -155,9 +155,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build and start
+      - uses: docker/setup-buildx-action@v4
+      # The images are built with the layer cache the Docker images workflow
+      # shares, then started as docker-compose.yml names them.
+      - name: Build the API image
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/api
+          load: true
+          tags: maalem-api:local
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+      - name: Build the web image
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/web
+          load: true
+          tags: maalem-web:local
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+      - name: Start
         run: |
-          docker compose up -d --build
+          docker compose up -d --no-build
           for i in $(seq 1 60); do
             curl -sf http://localhost:8080/health/ && exit 0
             sleep 3
