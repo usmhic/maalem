@@ -94,6 +94,8 @@ PROS: list[dict[str, Any]] = [
 
 
 class Command(BaseCommand):
+    """Create demo accounts, professionals and bookings (development and staging only)."""
+
     help = "Create demo accounts and professionals (development and staging only)."
 
     def add_arguments(self, parser):

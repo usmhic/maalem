@@ -1,3 +1,5 @@
+"""Registry of payment gateways enabled by PAYMENT_GATEWAYS."""
+
 from django.conf import settings
 
 from maalem.core.errors import ApiError
@@ -13,10 +15,12 @@ _REGISTRY: dict[str, type[PaymentGateway]] = {
 
 
 def enabled_gateways() -> list[str]:
+    """Codes of the enabled gateways, the default first."""
     return [code for code in settings.PAYMENT_GATEWAYS if code in _REGISTRY]
 
 
 def get_gateway(code: str) -> PaymentGateway:
+    """An instance of an enabled gateway. Raises ApiError when it is not enabled."""
     if code not in enabled_gateways():
         raise ApiError("gateway_unavailable", f"Payment method '{code}' is not available.")
     return _REGISTRY[code]()
@@ -29,6 +33,7 @@ def get_gateway_for_callback(code: str) -> PaymentGateway:
 
 
 def gateway_label(code: str) -> str:
+    """Name of a gateway shown to customers."""
     return _REGISTRY[code].label
 
 

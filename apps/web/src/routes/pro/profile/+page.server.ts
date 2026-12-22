@@ -1,3 +1,4 @@
+// Professional's public profile, payout account, picture and portfolio.
 import { fail } from '@sveltejs/kit';
 import { failWith, fileValue, formValues, multipart, perform, unwrap } from '#lib/server/api.ts';
 import { profileBody, profileOptions } from '#lib/server/pro.ts';

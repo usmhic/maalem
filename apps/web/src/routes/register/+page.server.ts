@@ -1,3 +1,4 @@
+// Sign-up page for customers; on success the user is signed in.
 import { redirect } from '@sveltejs/kit';
 import { failWith, formValues } from '#lib/server/api.ts';
 import { storeTokens } from '#lib/server/session.ts';

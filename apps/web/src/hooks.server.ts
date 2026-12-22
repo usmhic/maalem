@@ -1,3 +1,4 @@
+// Runs on every request: sets the language, creates the API client from the session cookies and loads the signed-in user.
 import type { Handle } from '@sveltejs/kit/hooks';
 import { createApi } from '#lib/server/api.ts';
 import { ACCESS_COOKIE, REFRESH_COOKIE } from '#lib/server/session.ts';

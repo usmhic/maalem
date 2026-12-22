@@ -1,3 +1,4 @@
+// Signs out: revokes the refresh token and clears the session cookies.
 import { redirect } from '@sveltejs/kit';
 import { REFRESH_COOKIE, clearTokens } from '#lib/server/session.ts';
 import type { RequestHandler } from './$types';

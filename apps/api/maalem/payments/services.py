@@ -66,6 +66,7 @@ def booking_fees(booking: Booking) -> FeeBreakdown | None:
 
 
 def successful_payment(booking: Booking) -> Payment | None:
+    """Return the booking's latest payment that went through (even if refunded since), or None."""
     return (
         booking.payments.filter(
             status__in=[
@@ -83,6 +84,9 @@ def successful_payment(booking: Booking) -> Payment | None:
 
 
 def start_payment(booking: Booking, user: User, gateway_code: str | None = None) -> Payment:
+    """Start a payment for a booking that awaits one, as its customer. Cancels earlier pending
+    payments and returns the new pending payment.
+    """
     from maalem.bookings.models import Booking, BookingStatus
 
     code = gateway_code or enabled_gateways()[0]
@@ -111,14 +115,19 @@ def start_payment(booking: Booking, user: User, gateway_code: str | None = None)
 
 
 def checkout_token(payment: Payment) -> str:
+    """Signed token that identifies a payment in its checkout link."""
     return signing.dumps(payment.reference, salt=CHECKOUT_SALT)
 
 
 def checkout_url(payment: Payment) -> str:
+    """Public URL of the checkout page of a payment."""
     return f"{settings.PUBLIC_API_URL}/pay/{checkout_token(payment)}/"
 
 
 def payment_from_token(token: str) -> Payment:
+    """Return the payment a checkout token points to. Raises ApiError when the token is invalid or
+    expired.
+    """
     try:
         reference = signing.loads(token, salt=CHECKOUT_SALT, max_age=settings.CHECKOUT_LINK_MAX_AGE)
     except signing.BadSignature as exc:
@@ -130,6 +139,9 @@ def payment_from_token(token: str) -> Payment:
 
 
 def mark_payment_succeeded(reference: str, transaction_id: str, payload: dict[str, Any]) -> Payment:
+    """Record a successful payment from the gateway, confirm the booking and hold the professional's
+    earning. Safe to call more than once for the same payment.
+    """
     from maalem.bookings.models import Booking, BookingStatus
     from maalem.bookings.services import confirm_after_payment
 
@@ -152,6 +164,9 @@ def mark_payment_succeeded(reference: str, transaction_id: str, payload: dict[st
 
 
 def mark_payment_failed(reference: str, reason: str, payload: dict[str, Any]) -> Payment:
+    """Record a failed payment from the gateway and notify the customer. Ignores payments that are
+    no longer pending.
+    """
     with transaction.atomic():
         payment = Payment.objects.select_for_update().select_related("booking").get(reference=reference)
         if payment.status != PaymentStatus.PENDING:
@@ -173,6 +188,9 @@ def mark_payment_failed(reference: str, reason: str, payload: dict[str, Any]) ->
 
 
 def refund_payment(payment: Payment, amount: int, reason: str, actor: User | None) -> Refund | None:
+    """Refund up to ``amount`` centimes of a payment through its gateway. Returns None when nothing
+    is left to refund.
+    """
     amount = min(amount, payment.refundable_amount)
     if amount <= 0:
         return None
@@ -208,18 +226,27 @@ def refund_payment(payment: Payment, amount: int, reason: str, actor: User | Non
 
 
 def create_held_earning(booking: Booking, payment: Payment) -> Earning:
+    """Create the professional's earning for a paid booking, held until the job is done and the
+    dispute window has passed.
+    """
     return Earning.objects.create(
         booking=booking, provider=booking.provider, payment=payment, amount=payment.provider_net
     )
 
 
 def dispute_window(booking: Booking) -> timedelta:
+    """How long after completion the customer can open a dispute, from the fee policy the payment
+    was made under (48 hours by default).
+    """
     payment = successful_payment(booking)
     hours = (payment.fee_policy_snapshot.get("dispute_window_hours") if payment else None) or 48
     return timedelta(hours=int(hours))
 
 
 def release_earning(booking: Booking, amount: int | None = None) -> None:
+    """Make a held earning available for payout, optionally with a new amount. An amount of zero
+    reverses it.
+    """
     earning = Earning.objects.select_for_update().filter(booking=booking).first()
     if earning is None or earning.status != EarningStatus.HELD:
         return
@@ -231,6 +258,7 @@ def release_earning(booking: Booking, amount: int | None = None) -> None:
 
 
 def reverse_earning(booking: Booking) -> None:
+    """Cancel a held earning, for instance after a full refund."""
     Earning.objects.filter(booking=booking, status=EarningStatus.HELD).update(
         status=EarningStatus.REVERSED, updated_at=timezone.now()
     )
@@ -255,6 +283,10 @@ def release_due_earnings(now=None) -> int:
 
 
 def earnings_summary(provider: ProviderProfile) -> dict[str, int]:
+    """Totals of a professional's earnings in centimes: held, available, in a requested payout, and
+    paid out.
+    """
+
     def total(**filters: Any) -> int:
         return provider.earnings.filter(**filters).aggregate(s=Sum("amount"))["s"] or 0
 
@@ -270,6 +302,9 @@ def earnings_summary(provider: ProviderProfile) -> dict[str, int]:
 
 
 def request_payout(provider: ProviderProfile) -> Payout:
+    """Group every available earning of a professional into a payout request. Needs a bank account
+    and at least PAYOUT_MINIMUM_AMOUNT.
+    """
     if not (provider.payout_rib and provider.payout_account_holder):
         raise ApiError("payout_account_missing", "Add your bank account (RIB) before requesting a payout.")
     with transaction.atomic():
@@ -295,6 +330,7 @@ def request_payout(provider: ProviderProfile) -> Payout:
 
 
 def mark_payout_paid(payout: Payout, staff: User, note: str = "") -> Payout:
+    """Mark a requested payout as paid, as staff, and notify the professional."""
     with transaction.atomic():
         payout = Payout.objects.select_for_update().get(pk=payout.pk)
         if payout.status != PayoutStatus.REQUESTED:
@@ -316,6 +352,7 @@ def mark_payout_paid(payout: Payout, staff: User, note: str = "") -> Payout:
 
 
 def reject_payout(payout: Payout, staff: User, note: str) -> Payout:
+    """Reject a requested payout, as staff. Its earnings become available again."""
     with transaction.atomic():
         payout = Payout.objects.select_for_update().get(pk=payout.pk)
         if payout.status != PayoutStatus.REQUESTED:

@@ -1,3 +1,5 @@
+"""Payment pages outside the JSON API: checkout, gateway callbacks and returns."""
+
 from django.urls import path
 
 from . import views

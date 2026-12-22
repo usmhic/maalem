@@ -1,3 +1,5 @@
+"""Django admin pages for disputes."""
+
 from django.contrib import admin
 
 from .models import Dispute, DisputeMessage

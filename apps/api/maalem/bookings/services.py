@@ -70,6 +70,9 @@ START_EARLY_ALLOWANCE = timedelta(hours=3)
 
 
 def transition(booking: Booking, to: str, actor: User | None = None, note: str = "") -> None:
+    """Move a booking to status ``to`` and record a BookingEvent. Raises InvalidTransition if the
+    booking's current status does not allow it. The caller saves the booking.
+    """
     if to not in TRANSITIONS.get(booking.status, set()):
         raise InvalidTransition()
     BookingEvent.objects.create(
@@ -106,6 +109,10 @@ def _require_customer(booking: Booking, user: User) -> None:
 
 @dataclass
 class BookingRequest:
+    """What a customer asks for: a fixed or quoted service, or a consultation, at a time and
+    address.
+    """
+
     provider: ProviderProfile
     kind: str
     scheduled_start: datetime
@@ -121,6 +128,8 @@ class BookingRequest:
 
 @dataclass
 class PricedRequest:
+    """A booking request with its title, category, base price and duration worked out."""
+
     title: str
     category: ServiceCategory
     pricing_unit: str
@@ -129,6 +138,9 @@ class PricedRequest:
 
 
 def price_request(req: BookingRequest) -> PricedRequest:
+    """Work out the title, category, base price and duration of a request from the chosen service or
+    consultation. Raises ApiError when the professional does not offer what was asked.
+    """
     provider = req.provider
     if req.kind == BookingKind.CONSULTATION:
         if not provider.accepts_consultations:
@@ -161,6 +173,9 @@ def price_request(req: BookingRequest) -> PricedRequest:
 
 
 def create_booking(customer: User, req: BookingRequest) -> Booking:
+    """Create a pending booking after checking the slot is free, the professional is bookable and
+    the time respects the lead and advance limits. Notifies the professional.
+    """
     priced = price_request(req)
     start = req.scheduled_start
     if timezone.is_naive(start):
@@ -226,6 +241,9 @@ def create_booking(customer: User, req: BookingRequest) -> Booking:
 
 
 def accept_booking(booking: Booking, user: User, amount: int | None = None, note: str = "") -> Booking:
+    """Accept a pending request as its professional. Services priced on quote need ``amount``. Free
+    bookings become confirmed, others wait for the customer's payment.
+    """
     with transaction.atomic():
         booking = _lock(booking)
         _require_provider_owner(booking, user)
@@ -262,6 +280,7 @@ def accept_booking(booking: Booking, user: User, amount: int | None = None, note
 
 
 def decline_booking(booking: Booking, user: User, reason: str = "") -> Booking:
+    """Decline a pending request as its professional and notify the customer."""
     with transaction.atomic():
         booking = _lock(booking)
         _require_provider_owner(booking, user)
@@ -279,6 +298,7 @@ def decline_booking(booking: Booking, user: User, reason: str = "") -> Booking:
 
 
 def start_booking(booking: Booking, user: User) -> Booking:
+    """Mark a confirmed booking as in progress, at most three hours before its start."""
     with transaction.atomic():
         booking = _lock(booking)
         _require_provider_owner(booking, user)
@@ -298,6 +318,9 @@ def start_booking(booking: Booking, user: User) -> Booking:
 
 
 def complete_booking(booking: Booking, user: User, note: str = "") -> Booking:
+    """Mark a booking as completed. The professional's earning is released once the customer
+    confirms or the dispute window ends.
+    """
     with transaction.atomic():
         booking = _lock(booking)
         _require_provider_owner(booking, user)
@@ -362,6 +385,9 @@ def confirm_completion(booking: Booking, user: User) -> Booking:
 
 
 def cancel_booking(booking: Booking, user: User, reason: str = "") -> Booking:
+    """Cancel a booking as its customer or professional. Pending payments are cancelled, and a
+    confirmed booking is refunded according to the fee policy.
+    """
     with transaction.atomic():
         booking = _lock(booking)
         is_customer = booking.customer_id == user.pk
@@ -423,6 +449,9 @@ def create_quote(
     service: ProviderService | None = None,
     valid_days: int = 7,
 ) -> Quote:
+    """Send a quote after a confirmed consultation, as its professional. The quote stays valid for
+    ``valid_days``.
+    """
     _require_provider_owner(consultation, user)
     if consultation.kind != BookingKind.CONSULTATION or consultation.status not in (
         BookingStatus.CONFIRMED,
@@ -453,6 +482,9 @@ def create_quote(
 
 
 def accept_quote(quote: Quote, user: User, scheduled_start: datetime) -> Booking:
+    """Accept a pending quote as the customer and book it at ``scheduled_start``. Creates a booking
+    that waits for payment.
+    """
     consultation = quote.consultation
     _require_customer(consultation, user)
     if quote.status != QuoteStatus.PENDING or quote.valid_until <= timezone.now():
@@ -502,6 +534,7 @@ def accept_quote(quote: Quote, user: User, scheduled_start: datetime) -> Booking
 
 
 def decline_quote(quote: Quote, user: User) -> Quote:
+    """Decline a pending quote as the customer."""
     _require_customer(quote.consultation, user)
     if quote.status != QuoteStatus.PENDING:
         raise InvalidTransition()
@@ -514,6 +547,9 @@ def decline_quote(quote: Quote, user: User) -> Quote:
 
 
 def expire_stale_bookings(now: datetime | None = None) -> int:
+    """Expire bookings that were not answered or paid in time, cancel their pending payments,
+    notify the customers and expire outdated quotes. Returns how many bookings expired.
+    """
     now = now or timezone.now()
     stale = Booking.objects.filter(
         status__in=[BookingStatus.PENDING, BookingStatus.AWAITING_PAYMENT], expires_at__lte=now

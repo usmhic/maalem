@@ -1,3 +1,5 @@
+"""Django admin pages for professionals."""
+
 from django.contrib import admin
 
 from .models import AvailabilityRule, PortfolioImage, ProviderProfile, ProviderService, TimeOff

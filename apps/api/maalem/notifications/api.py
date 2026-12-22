@@ -1,3 +1,5 @@
+"""In-app notifications and push notification devices (``/notifications``)."""
+
 from datetime import datetime
 from typing import Any, Literal
 
@@ -36,17 +38,20 @@ class DeviceRemoveIn(Schema):
 @router.get("", response=list[NotificationOut], summary="My notifications, newest first")
 @paginate(PageNumberPagination, page_size=30)
 def list_notifications(request: HttpRequest, unread: bool = False):
+    """The signed-in user's notifications, newest first, optionally unread only. Paginated."""
     qs = current_user(request).notifications.all()
     return qs.filter(read_at__isnull=True) if unread else qs
 
 
 @router.get("/unread-count", response=dict[str, int], summary="Unread notifications")
 def unread_count(request: HttpRequest):
+    """Number of unread notifications."""
     return {"unread": current_user(request).notifications.filter(read_at__isnull=True).count()}
 
 
 @router.post("/{notification_id}/read", response=OkOut, summary="Mark one as read")
 def mark_read(request: HttpRequest, notification_id: int):
+    """Mark one notification as read."""
     current_user(request).notifications.filter(pk=notification_id, read_at__isnull=True).update(
         read_at=timezone.now()
     )
@@ -55,12 +60,14 @@ def mark_read(request: HttpRequest, notification_id: int):
 
 @router.post("/read-all", response=OkOut, summary="Mark all as read")
 def mark_all_read(request: HttpRequest):
+    """Mark every notification as read."""
     current_user(request).notifications.filter(read_at__isnull=True).update(read_at=timezone.now())
     return {"ok": True}
 
 
 @router.post("/devices", response=OkOut, summary="Register a push notification token")
 def register_device(request: HttpRequest, payload: DeviceIn):
+    """Register the device's push notification token for the signed-in user."""
     Device.objects.update_or_create(
         token=payload.token, defaults={"user": current_user(request), "platform": payload.platform}
     )
@@ -69,5 +76,6 @@ def register_device(request: HttpRequest, payload: DeviceIn):
 
 @router.post("/devices/remove", response=OkOut, summary="Unregister a push token (on logout)")
 def remove_device(request: HttpRequest, payload: DeviceRemoveIn):
+    """Unregister a push notification token, for instance on sign-out."""
     Device.objects.filter(token=payload.token, user=current_user(request)).delete()
     return {"ok": True}

@@ -13,6 +13,8 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
+    """Export the API's OpenAPI schema as JSON."""
+
     help = "Export the API's OpenAPI schema as JSON."
 
     def add_arguments(self, parser):

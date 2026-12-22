@@ -1,3 +1,4 @@
+// Professional area: only for signed-in users, and sends those without a profile to onboarding.
 import { redirect } from '@sveltejs/kit';
 import { requireUser } from '#lib/server/api.ts';
 import type { LayoutServerLoad } from './$types';

@@ -9,6 +9,7 @@ import '../l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/provider_tile.dart';
 
+/// Home tab: search box, service categories and featured professionals.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

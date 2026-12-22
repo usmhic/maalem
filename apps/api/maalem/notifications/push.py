@@ -16,15 +16,20 @@ logger = logging.getLogger(__name__)
 
 
 class PushBackend(Protocol):
+    """Sends a notification to one device."""
+
     def send(self, device, notification) -> None: ...
 
 
 class LoggingPushBackend:
+    """Default push backend: logs notifications instead of sending them."""
+
     def send(self, device, notification) -> None:
         logger.info("push[%s] -> user %s: %s", device.platform, device.user_id, notification.title)
 
 
 @cache
 def push_backend() -> PushBackend:
+    """The push backend set by PUSH_BACKEND."""
     path = getattr(settings, "PUSH_BACKEND", "maalem.notifications.push.LoggingPushBackend")
     return import_string(path)()  # type: ignore[no-any-return]

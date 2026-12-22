@@ -1,11 +1,17 @@
 name: Docker images
 
-# Builds the API and web images on pull requests that touch them, and publishes
-# them to GitHub Container Registry when a version tag (v*) is pushed.
+# Publishes the API and web images to GitHub Container Registry:
+#
+#   ghcr.io/<owner>/maalem-api and ghcr.io/<owner>/maalem-web
+#
+#   tag vX.Y.Z    -> X.Y.Z, X.Y, latest, sha-<commit>  (linux/amd64 and linux/arm64)
+#   push to main  -> main, sha-<commit>                (linux/amd64)
+#
+# Pull requests and dev publish nothing; the CI workflow builds and tests the
+# images there. Layers are cached in GitHub Actions, shared with CI.
 on:
-  pull_request:
-    paths: ["apps/api/**", "apps/web/**", ".github/workflows/docker.yml"]
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -22,13 +28,17 @@ jobs:
     name: ${{ matrix.app }} image
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         app: [api, web]
+    env:
+      DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        if: startsWith(github.ref, 'refs/tags/v')
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
-        if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -36,17 +46,31 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository }}-${{ matrix.app }}
+          images: ghcr.io/${{ github.repository_owner }}/maalem-${{ matrix.app }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
+            type=ref,event=branch
             type=sha
-            type=ref,event=pr
+          labels: |
+            org.opencontainers.image.title=maalem-${{ matrix.app }}
       - uses: docker/build-push-action@v6
         with:
           context: apps/${{ matrix.app }}
-          push: ${{ github.event_name != 'pull_request' }}
+          platforms: ${{ startsWith(github.ref, 'refs/tags/v') && 'linux/amd64,linux/arm64' || 'linux/amd64' }}
+          push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
           cache-from: type=gha,scope=${{ matrix.app }}
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+      - name: Summary
+        env:
+          IMAGE: maalem-${{ matrix.app }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          {
+            echo "### $IMAGE"
+            echo
+            printf '%s\n' "$TAGS" | sed 's/^/- `/; s/$/`/'
+          } >> "$GITHUB_STEP_SUMMARY"

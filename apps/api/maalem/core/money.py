@@ -9,11 +9,13 @@ from decimal import ROUND_HALF_UP, Decimal
 
 
 def percent_of(amount: int, percent: Decimal | int | str) -> int:
+    """``percent`` percent of an amount in centimes, rounded half up to the centime."""
     value = Decimal(amount) * Decimal(percent) / Decimal(100)
     return int(value.quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
 
 def clamp(value: int, minimum: int = 0, maximum: int | None = None) -> int:
+    """Limit a value to ``minimum`` and, if given, ``maximum``."""
     value = max(value, minimum)
     if maximum is not None:
         value = min(value, maximum)

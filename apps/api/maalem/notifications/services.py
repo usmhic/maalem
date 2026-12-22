@@ -1,3 +1,7 @@
+"""Creating notifications from templates in French and Arabic, and delivering them in the
+background.
+"""
+
 from __future__ import annotations
 
 import logging
@@ -19,11 +23,15 @@ logger = logging.getLogger(__name__)
 
 
 def format_datetime(value: datetime) -> str:
+    """Format a date and time in the platform's time zone, as ``dd/mm/yyyy HH:MM``."""
     local = value.astimezone(ZoneInfo(settings.TIME_ZONE))
     return local.strftime("%d/%m/%Y %H:%M")
 
 
 def render(kind: str, language: str, context: dict[str, Any]) -> tuple[str, str]:
+    """Render the title and body of a notification of ``kind`` in ``language``, formatting amounts
+    and dates in ``context``.
+    """
     lang = normalize_language(language)
     title, body = TEMPLATES[kind][lang]
     values = {

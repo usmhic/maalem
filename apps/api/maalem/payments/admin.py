@@ -1,3 +1,5 @@
+"""Django admin pages for payments, earnings and payouts."""
+
 from django.contrib import admin
 
 from .models import Earning, FeePolicy, Payment, Payout, Refund

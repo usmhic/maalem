@@ -20,6 +20,8 @@ if TYPE_CHECKING:
 
 
 class SandboxGateway(PaymentGateway):
+    """Test gateway whose checkout page lets you approve or refuse a payment. Refused in production."""
+
     code = "sandbox"
     label = "Sandbox (test payments)"
 

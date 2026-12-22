@@ -44,12 +44,17 @@ def _escape(value: str) -> str:
 
 
 def compute_hash(params: dict[str, str], store_key: str) -> str:
+    """CMI's request and callback signature: SHA-512 over the sorted parameters and the store key,
+    base64 encoded.
+    """
     keys = sorted((k for k in params if k.lower() not in _EXCLUDED), key=str.lower)
     plain = "|".join(_escape(str(params[k]).strip()) for k in keys) + "|" + _escape(store_key)
     return base64.b64encode(hashlib.sha512(plain.encode("utf-8")).digest()).decode("ascii")
 
 
 class CmiGateway(PaymentGateway):
+    """CMI, the card gateway of Moroccan banks (3-D Secure hosted payment page)."""
+
     code = "cmi"
     label = "Carte bancaire (CMI)"
 

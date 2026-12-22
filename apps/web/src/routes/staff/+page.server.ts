@@ -1,3 +1,4 @@
+// Staff back office: figures, professionals to review, disputes and payouts.
 import { error } from '@sveltejs/kit';
 import { formValues, perform, requireUser, toCentimes, unwrap } from '#lib/server/api.ts';
 import type { components } from '#lib/api/schema.ts';

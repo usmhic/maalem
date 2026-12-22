@@ -23,6 +23,10 @@ from .models import FeePolicy
 
 @dataclass(frozen=True)
 class FeeBreakdown:
+    """What a booking costs the customer and earns the professional, in centimes, and the policy
+    used.
+    """
+
     base_amount: int
     customer_fee: int
     total_amount: int
@@ -38,6 +42,7 @@ class FeeBreakdown:
 def select_policy(
     *, city_id: int | None, category_id: int | None, booking_kind: str, at: datetime | None = None
 ) -> FeePolicy | None:
+    """The active fee policy that matches a city, category and booking kind most closely, or None."""
     at = at or timezone.now()
     candidates = FeePolicy.objects.filter(
         Q(valid_until__isnull=True) | Q(valid_until__gt=at),
@@ -58,6 +63,9 @@ def select_policy(
 
 
 def compute_fees(base_amount: int, policy: FeePolicy | None) -> FeeBreakdown:
+    """Apply a fee policy to a base price: the customer's fee, the professional's commission and the
+    resulting totals.
+    """
     if policy is None or base_amount == 0:
         return FeeBreakdown(base_amount, 0, base_amount, 0, base_amount, policy)
     customer_fee = clamp(
@@ -82,5 +90,8 @@ def compute_fees(base_amount: int, policy: FeePolicy | None) -> FeeBreakdown:
 def fees_for(
     base_amount: int, *, city_id: int | None, category_id: int | None, booking_kind: str
 ) -> FeeBreakdown:
+    """Fees for a base price in a city, category and booking kind, using the policy that applies
+    now.
+    """
     policy = select_policy(city_id=city_id, category_id=category_id, booking_kind=booking_kind)
     return compute_fees(base_amount, policy)

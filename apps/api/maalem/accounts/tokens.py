@@ -22,11 +22,15 @@ from .models import RefreshToken, User
 
 
 class InvalidRefreshToken(Exception):
+    """The refresh token is unknown, expired or revoked."""
+
     pass
 
 
 @dataclass(frozen=True)
 class TokenPair:
+    """Access and refresh tokens returned on login and refresh."""
+
     access_token: str
     refresh_token: str
     expires_in: int
@@ -38,6 +42,7 @@ def _hash(raw: str) -> str:
 
 
 def create_access_token(user: User) -> str:
+    """Signed, short-lived access token (JWT) for a user."""
     now = timezone.now()
     payload = {
         "sub": str(user.pk),
@@ -51,6 +56,9 @@ def create_access_token(user: User) -> str:
 
 
 def decode_access_token(token: str) -> dict[str, Any]:
+    """Verify an access token and return its claims. Raises a PyJWT error when it is invalid or
+    expired.
+    """
     payload: dict[str, Any] = jwt.decode(
         token,
         settings.JWT_SECRET,
@@ -64,6 +72,7 @@ def decode_access_token(token: str) -> dict[str, Any]:
 
 
 def issue_tokens(user: User, user_agent: str = "", family: str | None = None) -> TokenPair:
+    """Create a new refresh token (in a new or existing family) and an access token for a user."""
     raw = secrets.token_urlsafe(48)
     RefreshToken.objects.create(
         user=user,
@@ -80,6 +89,9 @@ def issue_tokens(user: User, user_agent: str = "", family: str | None = None) ->
 
 
 def rotate_refresh_token(raw: str, user_agent: str = "") -> TokenPair:
+    """Exchange a refresh token for a new pair. Reusing an already rotated token revokes its whole
+    family.
+    """
     now = timezone.now()
     with transaction.atomic():
         token = (
@@ -99,6 +111,7 @@ def rotate_refresh_token(raw: str, user_agent: str = "") -> TokenPair:
 
 
 def revoke_refresh_token(raw: str) -> None:
+    """Revoke a refresh token and every token rotated from the same login."""
     token = RefreshToken.objects.filter(token_hash=_hash(raw)).first()
     if token is not None:
         RefreshToken.objects.filter(family=token.family, revoked_at__isnull=True).update(
@@ -107,6 +120,7 @@ def revoke_refresh_token(raw: str) -> None:
 
 
 def revoke_all_sessions(user: User) -> None:
+    """Sign a user out everywhere: invalidate their access tokens and revoke their refresh tokens."""
     user.token_version += 1
     user.save(update_fields=["token_version"])
     user.refresh_tokens.filter(revoked_at__isnull=True).update(revoked_at=timezone.now())

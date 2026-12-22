@@ -13,7 +13,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Log in */
+		/**
+		 * Log in
+		 * @description Exchange an email and password for an access token and a refresh token.
+		 */
 		post: operations['maalem_accounts_api_login'];
 		delete?: never;
 		options?: never;
@@ -30,7 +33,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Revoke a refresh token */
+		/**
+		 * Revoke a refresh token
+		 * @description Revoke a refresh token and the session it belongs to.
+		 */
 		post: operations['maalem_accounts_api_logout'];
 		delete?: never;
 		options?: never;
@@ -47,7 +53,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Rotate tokens */
+		/**
+		 * Rotate tokens
+		 * @description Exchange a refresh token for a new pair. Each refresh token works once; reusing one signs out
+		 *     that session.
+		 */
 		post: operations['maalem_accounts_api_refresh'];
 		delete?: never;
 		options?: never;
@@ -64,7 +74,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Create a customer account */
+		/**
+		 * Create a customer account
+		 * @description Create a customer account and return tokens. Fails with ``email_taken`` (409) when the email
+		 *     is already used.
+		 */
 		post: operations['maalem_accounts_api_register'];
 		delete?: never;
 		options?: never;
@@ -79,10 +93,17 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My bookings (as a customer) */
+		/**
+		 * My bookings (as a customer)
+		 * @description The signed-in customer's bookings, filtered by status. Paginated.
+		 */
 		get: operations['maalem_bookings_api_list_mine'];
 		put?: never;
-		/** Request a booking or consultation */
+		/**
+		 * Request a booking or consultation
+		 * @description Request a service visit or a consultation from a professional at a free time. The
+		 *     professional then accepts or declines it.
+		 */
 		post: operations['maalem_bookings_api_create'];
 		delete?: never;
 		options?: never;
@@ -99,7 +120,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Price preview with fees, before booking */
+		/**
+		 * Price preview with fees, before booking
+		 * @description Preview the price and fees of a booking request without creating it. Services priced on quote
+		 *     have no price yet.
+		 */
 		post: operations['maalem_bookings_api_estimate'];
 		delete?: never;
 		options?: never;
@@ -114,7 +139,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Booking details */
+		/**
+		 * Booking details
+		 * @description A booking the signed-in user takes part in.
+		 */
 		get: operations['maalem_bookings_api_detail'];
 		put?: never;
 		post?: never;
@@ -133,7 +161,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Cancel (customer or professional) */
+		/**
+		 * Cancel (customer or professional)
+		 * @description Cancel a booking as its customer or professional. A paid booking is refunded according to the
+		 *     fee policy.
+		 */
 		post: operations['maalem_bookings_api_cancel'];
 		delete?: never;
 		options?: never;
@@ -150,7 +182,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Confirm the job is done (releases the payment to the professional) */
+		/**
+		 * Confirm the job is done (releases the payment to the professional)
+		 * @description Confirm, as the customer, that a completed job was done. This releases the payment to the
+		 *     professional before the dispute window ends.
+		 */
 		post: operations['maalem_bookings_api_confirm_completion'];
 		delete?: never;
 		options?: never;
@@ -167,7 +203,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Open a dispute */
+		/**
+		 * Open a dispute
+		 * @description Open a dispute on a booking, as its customer or professional. Staff then review it.
+		 */
 		post: operations['maalem_disputes_api_open_dispute'];
 		delete?: never;
 		options?: never;
@@ -184,7 +223,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Start the payment */
+		/**
+		 * Start the payment
+		 * @description Start paying an accepted booking and get the checkout URL to open. Poll the payment
+		 *     afterwards for its result.
+		 */
 		post: operations['maalem_bookings_api_pay'];
 		delete?: never;
 		options?: never;
@@ -201,7 +244,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Review a completed booking */
+		/**
+		 * Review a completed booking
+		 * @description Review a completed booking as its customer, once.
+		 */
 		post: operations['maalem_reviews_api_create_review'];
 		delete?: never;
 		options?: never;
@@ -216,7 +262,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Service categories */
+		/**
+		 * Service categories
+		 * @description Service categories, named in the request's language.
+		 */
 		get: operations['maalem_catalog_api_categories'];
 		put?: never;
 		post?: never;
@@ -233,7 +282,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Cities where Maalem operates */
+		/**
+		 * Cities where Maalem operates
+		 * @description Cities where Maalem operates.
+		 */
 		get: operations['maalem_catalog_api_cities'];
 		put?: never;
 		post?: never;
@@ -250,7 +302,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Districts of a city */
+		/**
+		 * Districts of a city
+		 * @description Districts of a city, used to choose where a job takes place.
+		 */
 		get: operations['maalem_catalog_api_districts'];
 		put?: never;
 		post?: never;
@@ -267,7 +322,11 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Public client configuration */
+		/**
+		 * Public client configuration
+		 * @description Settings clients need at start-up: currency, languages, default city, payment methods and
+		 *     booking limits.
+		 */
 		get: operations['maalem_catalog_api_config'];
 		put?: never;
 		post?: never;
@@ -284,10 +343,16 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My conversations */
+		/**
+		 * My conversations
+		 * @description The signed-in user's conversations, most recent first, with their unread counts.
+		 */
 		get: operations['maalem_messaging_api_list_conversations'];
 		put?: never;
-		/** Message a professional */
+		/**
+		 * Message a professional
+		 * @description Send a first message to a professional, opening the conversation or reusing the existing one.
+		 */
 		post: operations['maalem_messaging_api_start'];
 		delete?: never;
 		options?: never;
@@ -302,7 +367,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Unread messages */
+		/**
+		 * Unread messages
+		 * @description Number of unread messages across all conversations.
+		 */
 		get: operations['maalem_messaging_api_unread'];
 		put?: never;
 		post?: never;
@@ -319,7 +387,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Conversation */
+		/**
+		 * Conversation
+		 * @description A conversation the signed-in user takes part in.
+		 */
 		get: operations['maalem_messaging_api_get_conversation'];
 		put?: never;
 		post?: never;
@@ -336,10 +407,16 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Messages, newest last */
+		/**
+		 * Messages, newest last
+		 * @description Messages of a conversation, oldest first. Pass ``before`` to load older ones.
+		 */
 		get: operations['maalem_messaging_api_list_messages'];
 		put?: never;
-		/** Send a message */
+		/**
+		 * Send a message
+		 * @description Send a message in a conversation.
+		 */
 		post: operations['maalem_messaging_api_send'];
 		delete?: never;
 		options?: never;
@@ -356,7 +433,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Mark as read */
+		/**
+		 * Mark as read
+		 * @description Mark a conversation as read.
+		 */
 		post: operations['maalem_messaging_api_mark_read'];
 		delete?: never;
 		options?: never;
@@ -371,7 +451,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My disputes */
+		/**
+		 * My disputes
+		 * @description Disputes on the signed-in user's bookings.
+		 */
 		get: operations['maalem_disputes_api_list_disputes'];
 		put?: never;
 		post?: never;
@@ -388,7 +471,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Dispute details */
+		/**
+		 * Dispute details
+		 * @description A dispute on one of the signed-in user's bookings, with its messages.
+		 */
 		get: operations['maalem_disputes_api_get_dispute'];
 		put?: never;
 		post?: never;
@@ -407,7 +493,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Add a message or evidence */
+		/**
+		 * Add a message or evidence
+		 * @description Add a message or evidence to an open dispute.
+		 */
 		post: operations['maalem_disputes_api_post_message'];
 		delete?: never;
 		options?: never;
@@ -422,15 +511,25 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Current user */
+		/**
+		 * Current user
+		 * @description The signed-in user, with their professional profile status if they have one.
+		 */
 		get: operations['maalem_accounts_api_me'];
 		put?: never;
 		post?: never;
-		/** Delete the account (anonymises personal data) */
+		/**
+		 * Delete the account (anonymises personal data)
+		 * @description Delete the account by anonymising its personal data. Refused while the user has bookings in
+		 *     progress.
+		 */
 		delete: operations['maalem_accounts_api_delete_me'];
 		options?: never;
 		head?: never;
-		/** Update the current user */
+		/**
+		 * Update the current user
+		 * @description Update the signed-in user's name, phone, language or city. Only the fields sent change.
+		 */
 		patch: operations['maalem_accounts_api_update_me'];
 		trace?: never;
 	};
@@ -443,7 +542,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Log out from every device */
+		/**
+		 * Log out from every device
+		 * @description Sign out every device: revoke every refresh token and invalidate access tokens.
+		 */
 		post: operations['maalem_accounts_api_logout_all'];
 		delete?: never;
 		options?: never;
@@ -460,7 +562,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Change password (logs out other devices) */
+		/**
+		 * Change password (logs out other devices)
+		 * @description Change the password after checking the current one. Other devices are signed out.
+		 */
 		post: operations['maalem_accounts_api_change_password'];
 		delete?: never;
 		options?: never;
@@ -475,7 +580,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Reviews I wrote */
+		/**
+		 * Reviews I wrote
+		 * @description Reviews the signed-in customer wrote. Paginated.
+		 */
 		get: operations['maalem_reviews_api_my_reviews'];
 		put?: never;
 		post?: never;
@@ -492,7 +600,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My notifications, newest first */
+		/**
+		 * My notifications, newest first
+		 * @description The signed-in user's notifications, newest first, optionally unread only. Paginated.
+		 */
 		get: operations['maalem_notifications_api_list_notifications'];
 		put?: never;
 		post?: never;
@@ -511,7 +622,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Register a push notification token */
+		/**
+		 * Register a push notification token
+		 * @description Register the device's push notification token for the signed-in user.
+		 */
 		post: operations['maalem_notifications_api_register_device'];
 		delete?: never;
 		options?: never;
@@ -528,7 +642,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Unregister a push token (on logout) */
+		/**
+		 * Unregister a push token (on logout)
+		 * @description Unregister a push notification token, for instance on sign-out.
+		 */
 		post: operations['maalem_notifications_api_remove_device'];
 		delete?: never;
 		options?: never;
@@ -545,7 +662,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Mark all as read */
+		/**
+		 * Mark all as read
+		 * @description Mark every notification as read.
+		 */
 		post: operations['maalem_notifications_api_mark_all_read'];
 		delete?: never;
 		options?: never;
@@ -560,7 +680,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Unread notifications */
+		/**
+		 * Unread notifications
+		 * @description Number of unread notifications.
+		 */
 		get: operations['maalem_notifications_api_unread_count'];
 		put?: never;
 		post?: never;
@@ -579,7 +702,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Mark one as read */
+		/**
+		 * Mark one as read
+		 * @description Mark one notification as read.
+		 */
 		post: operations['maalem_notifications_api_mark_read'];
 		delete?: never;
 		options?: never;
@@ -594,7 +720,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My payments */
+		/**
+		 * My payments
+		 * @description The signed-in customer's payments. Paginated.
+		 */
 		get: operations['maalem_payments_api_list_payments'];
 		put?: never;
 		post?: never;
@@ -611,7 +740,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Payment status (poll after checkout) */
+		/**
+		 * Payment status (poll after checkout)
+		 * @description A payment of the signed-in customer. Poll it after the checkout page to learn the result.
+		 */
 		get: operations['maalem_payments_api_payment_status'];
 		put?: never;
 		post?: never;
@@ -628,9 +760,15 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My weekly hours */
+		/**
+		 * My weekly hours
+		 * @description Weekly working hours of the signed-in professional.
+		 */
 		get: operations['maalem_providers_pro_api_get_availability'];
-		/** Replace my weekly hours */
+		/**
+		 * Replace my weekly hours
+		 * @description Replace the weekly working hours. Periods of a day must not overlap.
+		 */
 		put: operations['maalem_providers_pro_api_put_availability'];
 		post?: never;
 		delete?: never;
@@ -646,7 +784,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Requests and bookings I received */
+		/**
+		 * Requests and bookings I received
+		 * @description Requests and bookings the signed-in professional received, filtered by status. Paginated.
+		 */
 		get: operations['maalem_bookings_api_pro_list'];
 		put?: never;
 		post?: never;
@@ -663,7 +804,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Booking details (professional) */
+		/**
+		 * Booking details (professional)
+		 * @description A booking of the signed-in professional.
+		 */
 		get: operations['maalem_bookings_api_pro_detail'];
 		put?: never;
 		post?: never;
@@ -682,7 +826,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Accept a request */
+		/**
+		 * Accept a request
+		 * @description Accept a pending request. Services priced on quote need an amount.
+		 */
 		post: operations['maalem_bookings_api_pro_accept'];
 		delete?: never;
 		options?: never;
@@ -699,7 +846,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Mark the job as done */
+		/**
+		 * Mark the job as done
+		 * @description Mark a job as done. The customer can then confirm it or open a dispute.
+		 */
 		post: operations['maalem_bookings_api_pro_complete'];
 		delete?: never;
 		options?: never;
@@ -716,7 +866,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Decline a request */
+		/**
+		 * Decline a request
+		 * @description Decline a pending request, optionally with a reason.
+		 */
 		post: operations['maalem_bookings_api_pro_decline'];
 		delete?: never;
 		options?: never;
@@ -733,7 +886,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Send a quote after a consultation */
+		/**
+		 * Send a quote after a consultation
+		 * @description Send the customer a quote after a confirmed consultation.
+		 */
 		post: operations['maalem_bookings_api_pro_quote'];
 		delete?: never;
 		options?: never;
@@ -750,7 +906,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Start the job */
+		/**
+		 * Start the job
+		 * @description Mark a confirmed booking as started, at most three hours before it is scheduled.
+		 */
 		post: operations['maalem_bookings_api_pro_start'];
 		delete?: never;
 		options?: never;
@@ -765,7 +924,11 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Business overview */
+		/**
+		 * Business overview
+		 * @description Overview for the signed-in professional: profile status and checklist, bookings by stage,
+		 *     open disputes, earnings and rating.
+		 */
 		get: operations['maalem_providers_pro_api_dashboard'];
 		put?: never;
 		post?: never;
@@ -782,7 +945,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Earnings per booking */
+		/**
+		 * Earnings per booking
+		 * @description Earnings of the signed-in professional, one per paid booking. Paginated.
+		 */
 		get: operations['maalem_payments_api_list_earnings'];
 		put?: never;
 		post?: never;
@@ -799,7 +965,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Earnings totals */
+		/**
+		 * Earnings totals
+		 * @description Totals of the signed-in professional's earnings, and whether their payout account is set.
+		 */
 		get: operations['maalem_payments_api_earnings_summary'];
 		put?: never;
 		post?: never;
@@ -816,10 +985,17 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My payouts */
+		/**
+		 * My payouts
+		 * @description Payouts of the signed-in professional. Paginated.
+		 */
 		get: operations['maalem_payments_api_list_payouts'];
 		put?: never;
-		/** Request a bank transfer of available earnings */
+		/**
+		 * Request a bank transfer of available earnings
+		 * @description Request a bank transfer of every available earning. Needs a payout account and the minimum
+		 *     amount.
+		 */
 		post: operations['maalem_payments_api_create_payout'];
 		delete?: never;
 		options?: never;
@@ -836,7 +1012,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Add a picture of past work */
+		/**
+		 * Add a picture of past work
+		 * @description Add a picture of past work, optionally with a caption and category.
+		 */
 		post: operations['maalem_providers_pro_api_add_portfolio_image'];
 		delete?: never;
 		options?: never;
@@ -854,7 +1033,10 @@ export interface paths {
 		get?: never;
 		put?: never;
 		post?: never;
-		/** Remove a picture */
+		/**
+		 * Remove a picture
+		 * @description Remove a portfolio picture.
+		 */
 		delete: operations['maalem_providers_pro_api_delete_portfolio_image'];
 		options?: never;
 		head?: never;
@@ -868,15 +1050,26 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My professional profile */
+		/**
+		 * My professional profile
+		 * @description The signed-in professional's own profile, including private fields such as the payout
+		 *     account.
+		 */
 		get: operations['maalem_providers_pro_api_get_profile'];
 		put?: never;
-		/** Become a professional */
+		/**
+		 * Become a professional
+		 * @description Create a professional profile for the signed-in user. It is reviewed by staff before
+		 *     customers can find it.
+		 */
 		post: operations['maalem_providers_pro_api_create_profile'];
 		delete?: never;
 		options?: never;
 		head?: never;
-		/** Update my professional profile */
+		/**
+		 * Update my professional profile
+		 * @description Update the signed-in professional's profile. Only the fields sent change.
+		 */
 		patch: operations['maalem_providers_pro_api_update_profile'];
 		trace?: never;
 	};
@@ -889,7 +1082,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Upload a profile picture */
+		/**
+		 * Upload a profile picture
+		 * @description Upload or replace the profile picture. Pictures are re-encoded and limited to 5 MB.
+		 */
 		post: operations['maalem_providers_pro_api_upload_avatar'];
 		delete?: never;
 		options?: never;
@@ -904,7 +1100,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Reviews I received */
+		/**
+		 * Reviews I received
+		 * @description Reviews the signed-in professional received. Paginated.
+		 */
 		get: operations['maalem_reviews_api_received_reviews'];
 		put?: never;
 		post?: never;
@@ -923,7 +1122,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Reply publicly to a review */
+		/**
+		 * Reply publicly to a review
+		 * @description Publish or replace the professional's public reply to a review of them.
+		 */
 		post: operations['maalem_reviews_api_reply'];
 		delete?: never;
 		options?: never;
@@ -938,10 +1140,16 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My services */
+		/**
+		 * My services
+		 * @description Services the signed-in professional offers, active or not.
+		 */
 		get: operations['maalem_providers_pro_api_list_services'];
 		put?: never;
-		/** Add a service */
+		/**
+		 * Add a service
+		 * @description Add a service in one of the profile's categories.
+		 */
 		post: operations['maalem_providers_pro_api_create_service'];
 		delete?: never;
 		options?: never;
@@ -959,11 +1167,18 @@ export interface paths {
 		get?: never;
 		put?: never;
 		post?: never;
-		/** Remove a service */
+		/**
+		 * Remove a service
+		 * @description Remove a service. Existing bookings keep a copy of it.
+		 */
 		delete: operations['maalem_providers_pro_api_delete_service'];
 		options?: never;
 		head?: never;
-		/** Edit a service */
+		/**
+		 * Edit a service
+		 * @description Edit a service. Only the fields sent change. Existing bookings keep the price they were made
+		 *     at.
+		 */
 		patch: operations['maalem_providers_pro_api_update_service'];
 		trace?: never;
 	};
@@ -974,10 +1189,16 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** My upcoming time off */
+		/**
+		 * My upcoming time off
+		 * @description Upcoming periods the signed-in professional blocked.
+		 */
 		get: operations['maalem_providers_pro_api_list_time_off'];
 		put?: never;
-		/** Block a period */
+		/**
+		 * Block a period
+		 * @description Block a period so it cannot be booked.
+		 */
 		post: operations['maalem_providers_pro_api_create_time_off'];
 		delete?: never;
 		options?: never;
@@ -995,7 +1216,10 @@ export interface paths {
 		get?: never;
 		put?: never;
 		post?: never;
-		/** Remove a blocked period */
+		/**
+		 * Remove a blocked period
+		 * @description Remove a blocked period.
+		 */
 		delete: operations['maalem_providers_pro_api_delete_time_off'];
 		options?: never;
 		head?: never;
@@ -1009,7 +1233,11 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Search professionals */
+		/**
+		 * Search professionals
+		 * @description Search approved professionals by text, city, category, district, rating, price, working day,
+		 *     consultations or verified identity. Paginated.
+		 */
 		get: operations['maalem_providers_api_list_providers'];
 		put?: never;
 		post?: never;
@@ -1026,7 +1254,11 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Professional profile */
+		/**
+		 * Professional profile
+		 * @description Public profile of an approved professional: services, prices, districts, portfolio and
+		 *     rating.
+		 */
 		get: operations['maalem_providers_api_provider_detail'];
 		put?: never;
 		post?: never;
@@ -1043,7 +1275,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Free time slots */
+		/**
+		 * Free time slots
+		 * @description Free start times of a professional, day by day, for a given service or for a consultation.
+		 */
 		get: operations['maalem_providers_api_provider_availability'];
 		put?: never;
 		post?: never;
@@ -1060,7 +1295,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Published reviews */
+		/**
+		 * Published reviews
+		 * @description Published reviews of a professional, newest first. Paginated.
+		 */
 		get: operations['maalem_providers_api_provider_reviews'];
 		put?: never;
 		post?: never;
@@ -1079,7 +1317,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Accept a quote and book */
+		/**
+		 * Accept a quote and book
+		 * @description Accept a quote and book the job at a free time. The new booking waits for payment.
+		 */
 		post: operations['maalem_bookings_api_accept_quote'];
 		delete?: never;
 		options?: never;
@@ -1096,7 +1337,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Decline a quote */
+		/**
+		 * Decline a quote
+		 * @description Decline a quote.
+		 */
 		post: operations['maalem_bookings_api_decline_quote'];
 		delete?: never;
 		options?: never;
@@ -1111,7 +1355,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Disputes to handle */
+		/**
+		 * Disputes to handle
+		 * @description Disputes, oldest first, open ones only by default.
+		 */
 		get: operations['maalem_backoffice_api_list_disputes'];
 		put?: never;
 		post?: never;
@@ -1130,7 +1377,11 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Resolve a dispute */
+		/**
+		 * Resolve a dispute
+		 * @description Resolve a dispute with a full refund, a partial refund or a release of the payment to the
+		 *     professional.
+		 */
 		post: operations['maalem_backoffice_api_resolve'];
 		delete?: never;
 		options?: never;
@@ -1145,7 +1396,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Payout requests */
+		/**
+		 * Payout requests
+		 * @description Payout requests with a given status, oldest first. Paginated.
+		 */
 		get: operations['maalem_backoffice_api_list_payouts'];
 		put?: never;
 		post?: never;
@@ -1164,7 +1418,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Confirm the bank transfer was made */
+		/**
+		 * Confirm the bank transfer was made
+		 * @description Record that the bank transfer of a payout was made. The professional is notified.
+		 */
 		post: operations['maalem_backoffice_api_payout_paid'];
 		delete?: never;
 		options?: never;
@@ -1181,7 +1438,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Reject a payout request */
+		/**
+		 * Reject a payout request
+		 * @description Reject a payout request. Its earnings become available again.
+		 */
 		post: operations['maalem_backoffice_api_payout_reject'];
 		delete?: never;
 		options?: never;
@@ -1196,7 +1456,10 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Professionals by status */
+		/**
+		 * Professionals by status
+		 * @description Professionals with a given status, oldest first, for review by staff. Paginated.
+		 */
 		get: operations['maalem_backoffice_api_list_providers'];
 		put?: never;
 		post?: never;
@@ -1215,7 +1478,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Publish a professional */
+		/**
+		 * Publish a professional
+		 * @description Approve a professional so customers can find and book them. The professional is notified.
+		 */
 		post: operations['maalem_backoffice_api_approve'];
 		delete?: never;
 		options?: never;
@@ -1232,7 +1498,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Reject or suspend */
+		/**
+		 * Reject or suspend
+		 * @description Reject or suspend a professional's profile.
+		 */
 		post: operations['maalem_backoffice_api_set_status'];
 		delete?: never;
 		options?: never;
@@ -1249,7 +1518,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Mark identity as verified */
+		/**
+		 * Mark identity as verified
+		 * @description Mark a professional's identity as verified, or remove the mark.
+		 */
 		post: operations['maalem_backoffice_api_verify'];
 		delete?: never;
 		options?: never;
@@ -1266,7 +1538,10 @@ export interface paths {
 		};
 		get?: never;
 		put?: never;
-		/** Hide or show a review */
+		/**
+		 * Hide or show a review
+		 * @description Hide or show a review on the professional's profile.
+		 */
 		post: operations['maalem_backoffice_api_publish_review'];
 		delete?: never;
 		options?: never;
@@ -1281,7 +1556,11 @@ export interface paths {
 			path?: never;
 			cookie?: never;
 		};
-		/** Key figures */
+		/**
+		 * Key figures
+		 * @description Key figures for staff: professionals to review, bookings and revenue over 30 days, open
+		 *     disputes and requested payouts.
+		 */
 		get: operations['maalem_backoffice_api_stats'];
 		put?: never;
 		post?: never;
@@ -1558,7 +1837,10 @@ export interface components {
 			/** Total Amount */
 			total_amount: number | null;
 		};
-		/** CategoryOut */
+		/**
+		 * CategoryOut
+		 * @description A service category, in the request's language.
+		 */
 		CategoryOut: {
 			/** Description */
 			description: string;
@@ -1580,7 +1862,10 @@ export interface components {
 			/** Total Amount */
 			total_amount: number;
 		};
-		/** CityOut */
+		/**
+		 * CityOut
+		 * @description A city the platform serves.
+		 */
 		CityOut: {
 			/** Name */
 			name: string;
@@ -1738,6 +2023,7 @@ export interface components {
 		};
 		/**
 		 * DisputeReason
+		 * @description Why a dispute was opened.
 		 * @enum {string}
 		 */
 		DisputeReason:
@@ -1750,10 +2036,14 @@ export interface components {
 			| 'other';
 		/**
 		 * DisputeResolution
+		 * @description How staff resolved a dispute: full refund, partial refund, or payment released to the professional.
 		 * @enum {string}
 		 */
 		DisputeResolution: 'full_refund' | 'partial_refund' | 'release';
-		/** DistrictOut */
+		/**
+		 * DistrictOut
+		 * @description A district of a city.
+		 */
 		DistrictOut: {
 			/** Name */
 			name: string;
@@ -1935,7 +2225,10 @@ export interface components {
 			 */
 			limit: number;
 		};
-		/** NoteIn */
+		/**
+		 * NoteIn
+		 * @description Optional note attached to an action.
+		 */
 		NoteIn: {
 			/**
 			 * Note
@@ -1965,7 +2258,10 @@ export interface components {
 			/** Title */
 			title: string;
 		};
-		/** OkOut */
+		/**
+		 * OkOut
+		 * @description Body of a request that returns nothing else.
+		 */
 		OkOut: {
 			/**
 			 * Ok
@@ -2448,7 +2744,10 @@ export interface components {
 			 */
 			valid_until: string;
 		};
-		/** ReasonIn */
+		/**
+		 * ReasonIn
+		 * @description Optional reason for declining or cancelling.
+		 */
 		ReasonIn: {
 			/**
 			 * Reason

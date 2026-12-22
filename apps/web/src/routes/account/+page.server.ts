@@ -1,3 +1,4 @@
+// Account page: profile, payments, password change, signing out everywhere and deleting the account.
 import { redirect } from '@sveltejs/kit';
 import { failWith, formValues, requireUser, unwrap } from '#lib/server/api.ts';
 import { clearTokens } from '#lib/server/session.ts';

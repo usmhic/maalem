@@ -6,6 +6,7 @@ import '../l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/provider_tile.dart';
 
+/// Search for professionals by text, category and district, with sorting and filters.
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key, this.initialQuery, this.initialCategory});
 

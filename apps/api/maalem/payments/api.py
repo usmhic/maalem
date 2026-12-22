@@ -96,11 +96,13 @@ class PayoutOut(Schema):
 @router.get("", response=list[PaymentOut], summary="My payments")
 @paginate(PageNumberPagination, page_size=20)
 def list_payments(request: HttpRequest):
+    """The signed-in customer's payments. Paginated."""
     return Payment.objects.filter(customer=current_user(request)).select_related("booking")
 
 
 @router.get("/{reference}", response=PaymentOut, summary="Payment status (poll after checkout)")
 def payment_status(request: HttpRequest, reference: str):
+    """A payment of the signed-in customer. Poll it after the checkout page to learn the result."""
     payment = (
         Payment.objects.filter(customer=current_user(request), reference=reference)
         .select_related("booking")
@@ -113,6 +115,7 @@ def payment_status(request: HttpRequest, reference: str):
 
 @pro_router.get("/earnings/summary", response=EarningsSummaryOut, summary="Earnings totals")
 def earnings_summary(request: HttpRequest):
+    """Totals of the signed-in professional's earnings, and whether their payout account is set."""
     profile = require_provider(request)
     return {
         **services.earnings_summary(profile),
@@ -123,12 +126,14 @@ def earnings_summary(request: HttpRequest):
 @pro_router.get("/earnings", response=list[EarningOut], summary="Earnings per booking")
 @paginate(PageNumberPagination, page_size=20)
 def list_earnings(request: HttpRequest):
+    """Earnings of the signed-in professional, one per paid booking. Paginated."""
     return require_provider(request).earnings.select_related("booking", "payment", "payout")
 
 
 @pro_router.get("/payouts", response=list[PayoutOut], summary="My payouts")
 @paginate(PageNumberPagination, page_size=20)
 def list_payouts(request: HttpRequest):
+    """Payouts of the signed-in professional. Paginated."""
     return require_provider(request).payouts.all()
 
 
@@ -136,4 +141,7 @@ def list_payouts(request: HttpRequest):
     "/payouts", response={201: PayoutOut}, summary="Request a bank transfer of available earnings"
 )
 def create_payout(request: HttpRequest):
+    """Request a bank transfer of every available earning. Needs a payout account and the minimum
+    amount.
+    """
     return Status(201, services.request_payout(require_provider(request)))

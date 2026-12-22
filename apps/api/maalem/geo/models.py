@@ -1,3 +1,5 @@
+"""Cities and districts the platform serves."""
+
 from django.db import models
 
 from maalem.core.models import LocalizedNameMixin
@@ -23,6 +25,8 @@ class City(LocalizedNameMixin):
 
 
 class District(LocalizedNameMixin):
+    """A district of a city, used to match customers with the professionals who serve it."""
+
     city = models.ForeignKey(City, on_delete=models.CASCADE, related_name="districts")
     slug = models.SlugField()
     is_active = models.BooleanField(default=True)
