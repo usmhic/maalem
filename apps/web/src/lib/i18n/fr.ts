@@ -1,8 +1,8 @@
 const fr = {
 	meta: {
-		title: 'Maalem · Artisans et pros de confiance à Tanger',
+		title: 'Maalem · Trouvez, réservez et payez des pros près de chez vous',
 		description:
-			'Trouvez, réservez et payez des professionnels indépendants à Tanger : plomberie, électricité, peinture, climatisation et plus.'
+			'Maalem est la place de marché libre et open source pour trouver, réserver et payer des professionnels de services partout au Maroc : plomberie, électricité, peinture, climatisation et plus.'
 	},
 	nav: {
 		search: 'Trouver un pro',
@@ -61,11 +61,12 @@ const fr = {
 	},
 	kind: { service: 'Intervention', consultation: 'Consultation' },
 	home: {
-		title: 'Des pros de confiance, près de chez vous à Tanger',
+		title: 'Des pros de confiance, près de chez vous',
 		subtitle:
-			'Plombiers, électriciens, peintres, techniciens… Comparez, réservez et payez en toute sécurité.',
+			'Plombiers, électriciens, peintres, techniciens… partout au Maroc. Comparez, réservez et payez en toute sécurité.',
 		searchPlaceholder: 'Ex. fuite d’eau, climatiseur, peinture…',
 		searchButton: 'Rechercher',
+		cities: 'Maalem dans votre ville',
 		categories: 'Services populaires',
 		topPros: 'Pros recommandés',
 		how: 'Comment ça marche',
@@ -80,12 +81,14 @@ const fr = {
 			'Le prix total est affiché avant paiement. Le pro est payé une fois le travail terminé.',
 		becomePro: 'Vous êtes artisan ou technicien ?',
 		becomeProText:
-			'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients à Tanger.',
+			'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients dans votre ville.',
 		becomeProCta: 'Devenir pro sur Maalem'
 	},
 	search: {
 		title: 'Trouver un professionnel',
 		category: 'Service',
+		city: 'Ville',
+		allCities: 'Tout le Maroc',
 		allCategories: 'Tous les services',
 		district: 'Quartier',
 		allDistricts: 'Toute la ville',
@@ -280,6 +283,7 @@ const fr = {
 		onboardingIntro:
 			'Présentez votre activité. Notre équipe vérifie chaque profil avant sa mise en ligne.',
 		displayName: 'Nom affiché (vous ou votre entreprise)',
+		city: 'Votre ville',
 		headline: 'Accroche',
 		bio: 'Présentation',
 		categories: 'Vos métiers',
@@ -466,12 +470,15 @@ const fr = {
 		image_too_large: 'Image trop lourde (5 Mo max).',
 		too_many_requests: 'Trop de tentatives. Patientez un moment.',
 		invalid_availability: 'Plages horaires invalides ou qui se chevauchent.',
-		category_not_in_profile: 'Ajoutez d’abord ce métier à votre profil.'
+		category_not_in_profile: 'Ajoutez d’abord ce métier à votre profil.',
+		unknown_city: 'Cette ville n’est pas encore disponible.',
+		unknown_district: 'Un des quartiers n’existe pas dans cette ville.'
 	},
 	footer: {
-		tagline: 'La plateforme des professionnels indépendants de Tanger.',
+		tagline:
+			'La place de marché pour trouver, réserver et payer des professionnels de services près de chez vous.',
 		openSource: 'Logiciel libre',
-		cities: 'Actuellement à Tanger. Bientôt dans d’autres villes du Maroc.'
+		cities: 'Partout au Maroc, ville par ville, et pensé pour aller plus loin.'
 	}
 };
 

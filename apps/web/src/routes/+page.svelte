@@ -15,12 +15,25 @@
 		<form class="search" action="/pros" method="get" role="search">
 			<label class="visually-hidden" for="q">{t('search.keywords')}</label>
 			<input id="q" name="q" placeholder={t('home.searchPlaceholder')} />
+			<label class="visually-hidden" for="city">{t('search.city')}</label>
+			<select id="city" name="city" value={data.user?.city ?? ''}>
+				<option value="">{t('search.allCities')}</option>
+				{#each data.cities as c (c.slug)}<option value={c.slug}>{c.name}</option>{/each}
+			</select>
 			<button class="btn">{t('home.searchButton')}</button>
 		</form>
 	</div>
 </section>
 
 <div class="page stack">
+	<section class="stack">
+		<h2>{t('home.cities')}</h2>
+		<ul class="cities list">
+			{#each data.cities as c (c.slug)}
+				<li><a class="chip" href="/pros?city={c.slug}">{c.name}</a></li>
+			{/each}
+		</ul>
+	</section>
 	<section class="stack">
 		<h2>{t('home.categories')}</h2>
 		<ul class="categories list">
@@ -84,15 +97,43 @@
 	}
 	.search {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.5rem;
-		max-inline-size: 36rem;
+		max-inline-size: 44rem;
 	}
 	.search input {
-		flex: 1;
+		flex: 1 1 16rem;
+		border: 0;
+	}
+	.search select {
+		flex: 0 1 12rem;
 		border: 0;
 	}
 	.search .btn {
-		background: var(--clay-600);
+		background: #fff;
+		color: var(--blue-700);
+	}
+	.search .btn:hover {
+		background: var(--blue-50);
+	}
+	.cities {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.chip {
+		display: inline-block;
+		padding: 0.4rem 0.9rem;
+		border-radius: 999px;
+		border: 1px solid var(--gray-200);
+		background: #fff;
+		color: var(--ink-700);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.chip:hover {
+		border-color: var(--blue-600);
+		color: var(--blue-700);
 	}
 	.categories {
 		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));

@@ -51,7 +51,7 @@ export function dayLabel(isoDate: string, lang: Lang): string {
 	}).format(new Date(`${isoDate}T00:00:00Z`));
 }
 
-/** "2026-12-20T10:00" typed in a datetime-local input (Tangier time) -> ISO string with offset. */
+/** "2026-12-20T10:00" typed in a datetime-local input (Moroccan time, Africa/Casablanca) -> ISO string with offset. */
 export function localInputToIso(value: string): string {
 	if (!value) return value;
 	const probe = new Date(`${value}:00Z`);

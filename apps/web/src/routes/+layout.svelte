@@ -98,7 +98,10 @@
 <footer class="footer">
 	<div class="page">
 		<p><strong>Maalem</strong> · {t('footer.tagline')}</p>
-		<p class="muted small">{t('footer.cities')} · {t('footer.openSource')} (AGPL-3.0)</p>
+		<p class="muted small">
+			{t('footer.cities')} ·
+			<a href="https://github.com/usmhic/maalem">{t('footer.openSource')} (AGPL-3.0)</a>
+		</p>
 	</div>
 </footer>
 

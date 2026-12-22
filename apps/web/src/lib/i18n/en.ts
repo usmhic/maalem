@@ -2,9 +2,9 @@ import type { Dictionary } from './index';
 
 const en: Dictionary = {
 	meta: {
-		title: 'Maalem · Trusted tradespeople and pros in Tangier',
+		title: 'Maalem · Find, book and pay trusted pros near you',
 		description:
-			'Find, book and pay independent professionals in Tangier: plumbing, electrical work, painting, air conditioning and more.'
+			'Maalem is the free, open-source marketplace to find, book and pay service professionals across Morocco: plumbing, electrical work, painting, air conditioning and more.'
 	},
 	nav: {
 		search: 'Find a pro',
@@ -63,11 +63,12 @@ const en: Dictionary = {
 	},
 	kind: { service: 'Service visit', consultation: 'Consultation' },
 	home: {
-		title: 'Trusted pros, close to you in Tangier',
+		title: 'Trusted pros, close to you',
 		subtitle:
-			'Plumbers, electricians, painters, technicians… Compare, book and pay with peace of mind.',
+			'Plumbers, electricians, painters, technicians… across Morocco. Compare, book and pay with peace of mind.',
 		searchPlaceholder: 'E.g. water leak, air conditioner, painting…',
 		searchButton: 'Search',
+		cities: 'Maalem in your city',
 		categories: 'Popular services',
 		topPros: 'Recommended pros',
 		how: 'How it works',
@@ -79,12 +80,14 @@ const en: Dictionary = {
 		step3Text: 'You see the total price before paying. The pro is paid once the job is done.',
 		becomePro: 'Are you a tradesperson or technician?',
 		becomeProText:
-			'Create your profile for free, set your prices and get requests from customers in Tangier.',
+			'Create your profile for free, set your prices and get requests from customers in your city.',
 		becomeProCta: 'Become a pro on Maalem'
 	},
 	search: {
 		title: 'Find a professional',
 		category: 'Service',
+		city: 'City',
+		allCities: 'All of Morocco',
 		allCategories: 'All services',
 		district: 'Neighbourhood',
 		allDistricts: 'Whole city',
@@ -278,6 +281,7 @@ const en: Dictionary = {
 		onboardingIntro:
 			'Tell customers about your work. Our team checks every profile before it goes live.',
 		displayName: 'Display name (you or your business)',
+		city: 'Your city',
 		headline: 'Headline',
 		bio: 'About you',
 		categories: 'Your trades',
@@ -463,12 +467,14 @@ const en: Dictionary = {
 		image_too_large: 'Image too large (5 MB max).',
 		too_many_requests: 'Too many attempts. Please wait a moment.',
 		invalid_availability: 'Invalid or overlapping hours.',
-		category_not_in_profile: 'Add this trade to your profile first.'
+		category_not_in_profile: 'Add this trade to your profile first.',
+		unknown_city: 'This city isn’t available yet.',
+		unknown_district: 'One of the neighbourhoods isn’t in this city.'
 	},
 	footer: {
-		tagline: 'The platform for independent professionals in Tangier.',
-		openSource: 'Free software',
-		cities: 'Currently in Tangier. Coming soon to other Moroccan cities.'
+		tagline: 'The marketplace to find, book and pay local service professionals.',
+		openSource: 'Open source',
+		cities: 'Across Morocco, city by city, and built to go further.'
 	}
 };
 

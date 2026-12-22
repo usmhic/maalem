@@ -2,9 +2,9 @@ import type { Dictionary } from './index';
 
 const es: Dictionary = {
 	meta: {
-		title: 'Maalem · Profesionales de confianza en Tánger',
+		title: 'Maalem · Encuentra, reserva y paga a profesionales cerca de ti',
 		description:
-			'Encuentra, reserva y paga a profesionales independientes en Tánger: fontanería, electricidad, pintura, climatización y más.'
+			'Maalem es el marketplace libre y de código abierto para encontrar, reservar y pagar a profesionales de servicios en todo Marruecos: fontanería, electricidad, pintura, climatización y más.'
 	},
 	nav: {
 		search: 'Buscar un profesional',
@@ -63,11 +63,12 @@ const es: Dictionary = {
 	},
 	kind: { service: 'Servicio', consultation: 'Consulta' },
 	home: {
-		title: 'Profesionales de confianza, cerca de ti en Tánger',
+		title: 'Profesionales de confianza, cerca de ti',
 		subtitle:
-			'Fontaneros, electricistas, pintores, técnicos… Compara, reserva y paga con total seguridad.',
+			'Fontaneros, electricistas, pintores, técnicos… en todo Marruecos. Compara, reserva y paga con total seguridad.',
 		searchPlaceholder: 'Ej. fuga de agua, aire acondicionado, pintura…',
 		searchButton: 'Buscar',
+		cities: 'Maalem en tu ciudad',
 		categories: 'Servicios populares',
 		topPros: 'Profesionales recomendados',
 		how: 'Cómo funciona',
@@ -81,12 +82,14 @@ const es: Dictionary = {
 			'Ves el precio total antes de pagar. El profesional cobra cuando el trabajo está terminado.',
 		becomePro: '¿Eres artesano o técnico?',
 		becomeProText:
-			'Crea tu perfil gratis, fija tus precios y recibe solicitudes de clientes en Tánger.',
+			'Crea tu perfil gratis, fija tus precios y recibe solicitudes de clientes de tu ciudad.',
 		becomeProCta: 'Hazte profesional en Maalem'
 	},
 	search: {
 		title: 'Buscar un profesional',
 		category: 'Servicio',
+		city: 'Ciudad',
+		allCities: 'Todo Marruecos',
 		allCategories: 'Todos los servicios',
 		district: 'Barrio',
 		allDistricts: 'Toda la ciudad',
@@ -281,6 +284,7 @@ const es: Dictionary = {
 		onboardingIntro:
 			'Presenta tu actividad. Nuestro equipo revisa cada perfil antes de publicarlo.',
 		displayName: 'Nombre visible (tú o tu empresa)',
+		city: 'Tu ciudad',
 		headline: 'Frase de presentación',
 		bio: 'Presentación',
 		categories: 'Tus oficios',
@@ -466,12 +470,15 @@ const es: Dictionary = {
 		image_too_large: 'Imagen demasiado pesada (5 MB máx.).',
 		too_many_requests: 'Demasiados intentos. Espera un momento.',
 		invalid_availability: 'Franjas horarias no válidas o que se solapan.',
-		category_not_in_profile: 'Añade primero este oficio a tu perfil.'
+		category_not_in_profile: 'Añade primero este oficio a tu perfil.',
+		unknown_city: 'Esta ciudad todavía no está disponible.',
+		unknown_district: 'Uno de los barrios no pertenece a esta ciudad.'
 	},
 	footer: {
-		tagline: 'La plataforma de los profesionales independientes de Tánger.',
-		openSource: 'Software libre',
-		cities: 'Ahora en Tánger. Pronto en otras ciudades de Marruecos.'
+		tagline:
+			'El marketplace para encontrar, reservar y pagar a profesionales de servicios locales.',
+		openSource: 'Código abierto',
+		cities: 'En todo Marruecos, ciudad a ciudad, y pensado para ir más allá.'
 	}
 };
 

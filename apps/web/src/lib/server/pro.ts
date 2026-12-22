@@ -35,11 +35,12 @@ export function profileBody(form: FormData) {
 	} satisfies Omit<ProfileIn, 'city'>;
 }
 
-/** Categories and Tangier districts for the profile forms. */
-export async function profileOptions(api: ApiClient) {
-	const [categories, districts] = await Promise.all([
+/** Categories, cities and the districts of `city` for the profile forms. */
+export async function profileOptions(api: ApiClient, city: string) {
+	const [categories, cities, districts] = await Promise.all([
 		unwrap(api.GET('/api/v1/categories')),
-		unwrap(api.GET('/api/v1/cities/{slug}/districts', { params: { path: { slug: 'tanger' } } }))
+		unwrap(api.GET('/api/v1/cities')),
+		unwrap(api.GET('/api/v1/cities/{slug}/districts', { params: { path: { slug: city } } }))
 	]);
-	return { categories, districts, languages: LANGUAGES };
+	return { categories, cities, city, districts, languages: LANGUAGES };
 }
