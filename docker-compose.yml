@@ -54,7 +54,7 @@ x-api: &api
 
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: maalem
@@ -158,7 +158,7 @@ services:
   # weekday (maalem-Mon.dump ... maalem-Sun.dump), so the last seven days are
   # kept and older dumps are overwritten. Copy them off the server as well.
   backup:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     profiles: [backup]
     restart: unless-stopped
     environment:
