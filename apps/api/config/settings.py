@@ -263,6 +263,25 @@ LOGGING = {
     "loggers": {"django.db.backends": {"level": "WARNING"}},
 }
 
+# --- Error tracking (optional) ---------------------------------------------------
+# Any Sentry-compatible service: Sentry, or a self-hosted GlitchTip. Personal data
+# (user details, request bodies, cookies) is not sent.
+SENTRY_DSN = env.str("SENTRY_DSN", default="")
+if SENTRY_DSN:
+    import sentry_sdk
+
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        environment=MAALEM_ENV,
+        data_collection={
+            "user_info": False,
+            "cookies": {"mode": "off"},
+            "http_bodies": [],
+            "stack_frame_variables": False,
+        },
+        traces_sample_rate=env.float("SENTRY_TRACES_SAMPLE_RATE", default=0.0),
+    )
+
 # --- Marketplace rules ----------------------------------------------------------
 # Money is stored as integer centimes of Moroccan dirham (MAD).
 CURRENCY = "MAD"

@@ -65,6 +65,13 @@ Pictures are limited to 5 MB.
 | `EMAIL_URL` | `consolemail://` (printed to the logs) | in production | Mail server, e.g. `smtp+tls://user:password@smtp.example.org:587`. |
 | `DEFAULT_FROM_EMAIL` | `Maalem <no-reply@maalem.ma>` | | Sender of emails. |
 
+### Error tracking
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SENTRY_DSN` | empty (off) | Report errors to Sentry or a self-hosted GlitchTip. User details, cookies and request bodies are not sent. |
+| `SENTRY_TRACES_SAMPLE_RATE` | `0.0` | Share of requests traced for performance, from `0.0` to `1.0`. |
+
 ### HTTPS
 
 These apply to `staging` and `production` only.
@@ -132,3 +139,7 @@ Compiled into the app at build time, so never put secrets here. Copy
 | `EMAIL_URL`, `DEFAULT_FROM_EMAIL` | console | As above. |
 | `S3_*` | empty | As above. |
 | `LOG_LEVEL` | `INFO` | As above. |
+| `SENTRY_DSN` | empty | As above. |
+| `MAILPIT_PORT` | `8025` | With the `mail` profile, port of Mailpit's web page on this machine. |
+
+The optional services (`mail`, `backup`) are described in [scaling.md](scaling.md#optional-services-in-this-repository).

@@ -33,5 +33,10 @@ First public version.
 - A commented `.env.example` for Docker Compose and for each app, the mobile one for
   `flutter run --dart-define-from-file=.env`.
 - One app icon and favicon for every client, drawn from `docs/images/mark.svg`.
+- Optional Docker Compose services: Mailpit (`--profile mail`) to read every email sent, and
+  daily database dumps (`--profile backup`).
+- Optional error tracking for the API with Sentry or GlitchTip (`SENTRY_DSN`).
+- A scaling and hosting guide (`docs/scaling.md`), a hands-on tutorial (`docs/tutorial.md`),
+  and `AGENTS.md` for AI coding agents.
 
 [Unreleased]: https://github.com/usmhic/maalem/commits/main
