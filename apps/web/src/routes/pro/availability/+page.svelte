@@ -131,7 +131,7 @@
 	.hours td {
 		text-align: start;
 		padding-block: 0.4rem;
-		border-block-end: 1px solid var(--sand-200);
+		border-block-end: 1px solid var(--gray-200);
 		vertical-align: top;
 	}
 	.periods {

@@ -5,11 +5,8 @@ import { profileBody, profileOptions } from '#lib/server/pro.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
-	const [profile, options] = await Promise.all([
-		unwrap(locals.api.GET('/api/v1/pro/profile')),
-		profileOptions(locals.api)
-	]);
-	return { profile, ...options };
+	const profile = await unwrap(locals.api.GET('/api/v1/pro/profile'));
+	return { profile, ...(await profileOptions(locals.api, profile.city.slug)) };
 };
 
 const noFile = () => fail(400, { error: 'invalid_image', detail: '', fields: {} });

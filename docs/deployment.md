@@ -13,7 +13,7 @@ single server. For other platforms (Kubernetes, a PaaS), run the same processes 
 
 The `Docker images` workflow publishes both to GitHub Container Registry: releases (`v*`
 tags) for `linux/amd64` and `linux/arm64`, and every push to `main` for `linux/amd64`. Pull
-requests and `dev` publish nothing; CI builds and tests the images there.
+requests publish nothing; CI builds and tests the images there.
 
 | Tag | Example | Points to |
 | --- | --- | --- |
@@ -77,8 +77,8 @@ and ports 80 and 443 open.
    docker compose up -d --build
    ```
 
-   The `migrate` service applies migrations (and creates the launch data: Tangier, its
-   districts, the service categories and a default fee policy) before the API starts.
+   The `migrate` service applies migrations (and creates the launch data: six Moroccan
+   cities and their districts, the service categories and a default fee policy) before the API starts.
    Caddy requests a TLS certificate for `DOMAIN` on its first start.
 
 4. Create a staff account for the admin and the back office:

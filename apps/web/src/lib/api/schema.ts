@@ -1867,6 +1867,8 @@ export interface components {
 		 * @description A city the platform serves.
 		 */
 		CityOut: {
+			/** Country */
+			country: string;
 			/** Name */
 			name: string;
 			/** Slug */
@@ -2191,7 +2193,7 @@ export interface components {
 			/** Phone */
 			phone?: string | null;
 			/** Preferred Language */
-			preferred_language?: ('fr' | 'ar') | null;
+			preferred_language?: ('fr' | 'ar' | 'en' | 'es') | null;
 		};
 		/** MessageIn */
 		MessageIn: {
@@ -2624,9 +2626,9 @@ export interface components {
 			categories: string[];
 			/**
 			 * City
-			 * @default tanger
+			 * @description City slug; the default city when left out
 			 */
-			city: string;
+			city?: string | null;
 			/**
 			 * Consultation Duration Minutes
 			 * @default 30
@@ -2778,7 +2780,7 @@ export interface components {
 			 * @default fr
 			 * @enum {string}
 			 */
-			preferred_language: 'fr' | 'ar';
+			preferred_language: 'fr' | 'ar' | 'en' | 'es';
 		};
 		/** ReplyIn */
 		ReplyIn: {

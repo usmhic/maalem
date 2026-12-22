@@ -81,11 +81,15 @@ class MaalemApi {
   Future<List<Category>> categories() async =>
       (await client.get('/categories') as List<dynamic>).map((e) => Category.fromJson(e as Json)).toList();
 
+  Future<List<Place>> cities() async =>
+      (await client.get('/cities') as List<dynamic>).map((e) => Place.fromJson(e as Json)).toList();
+
   Future<List<Place>> districts(String city) async =>
       (await client.get('/cities/$city/districts') as List<dynamic>).map((e) => Place.fromJson(e as Json)).toList();
 
   Future<Paged<ProviderCard>> providers({
     String? q,
+    String? city,
     String? category,
     String? district,
     String sort = 'recommended',
@@ -97,6 +101,7 @@ class MaalemApi {
       '/providers',
       query: {
         'q': q,
+        'city': city,
         'category': category,
         'district': district,
         'sort': sort,
@@ -298,7 +303,7 @@ class MaalemApi {
   Future<List<TimeOff>> timeOff() async =>
       (await client.get('/pro/time-off') as List<dynamic>).map((e) => TimeOff.fromJson(e as Json)).toList();
 
-  /// [startsAt] and [endsAt] are ISO 8601 strings with an offset (see `Fmt.isoInTangier`).
+  /// [startsAt] and [endsAt] are ISO 8601 strings with an offset (see `Fmt.isoInMorocco`).
   Future<void> addTimeOff(String startsAt, String endsAt, String reason) =>
       client.post('/pro/time-off', body: {'starts_at': startsAt, 'ends_at': endsAt, 'reason': reason});
 

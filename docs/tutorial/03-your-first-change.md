@@ -2,9 +2,9 @@
 
 [Tutorial index](README.md) · Previous: [2. Follow a booking](02-follow-a-booking.md) · Next: [4. Where next](04-where-next.md)
 
-In chapter 2, Amina booked Youssef without knowing how long he had to answer. Let's tell
-her: the price estimate will say "the professional answers within 24 h", in French and in
-Arabic. It is a small feature, but it goes through every layer a real change touches:
+In chapter 2, Amina booked Youssef without knowing how long the answer could take. Let's
+say so: the price estimate will say "the professional answers within 24 h", in all four
+languages. It is a small feature, but it goes through every layer a real change touches:
 
 ```mermaid
 flowchart LR
@@ -117,8 +117,8 @@ forget this step, so the clients and the API never drift apart.
 
 ## 5. Show it on the booking page
 
-Every text exists in French and Arabic. Add a line to the `book` section of both
-dictionaries, next to `freeCancellation`:
+Every text exists in French, Arabic, English and Spanish. Add a line to the `book` section
+of all four dictionaries, next to `freeCancellation`:
 
 ```ts
 // apps/web/src/lib/i18n/fr.ts
@@ -126,6 +126,12 @@ dictionaries, next to `freeCancellation`:
 
 // apps/web/src/lib/i18n/ar.ts
 		respondWithin: 'يرد عليك المهني خلال {h} ساعة.',
+
+// apps/web/src/lib/i18n/en.ts
+		respondWithin: 'The professional answers within {h} h.',
+
+// apps/web/src/lib/i18n/es.ts
+		respondWithin: 'El profesional te responde en un plazo de {h} h.',
 ```
 
 Then show it in the summary of
@@ -142,12 +148,12 @@ just before the `book.payLater` line:
 Your editor already knows `respond_within_hours` is a number, thanks to step 4. Try typing
 `data.estimate.respond_` and see it complete.
 
-🧩 **What happens if you add the key to `fr.ts` and forget `ar.ts`?**
+🧩 **What happens if you add the key to `fr.ts` and forget `es.ts`?**
 
 <details><summary>Answer</summary>
 
-`make typecheck` fails: the Arabic dictionary must have the same keys as the French one, so
-a missing translation is caught before review, not by an Arabic-speaking user.
+`make typecheck` fails: every dictionary must have the same keys as the French one, so a
+missing translation is caught before review, not by a Spanish-speaking user.
 
 </details>
 
@@ -159,20 +165,21 @@ cd apps/web && pnpm dev
 ```
 
 Open a professional's booking page on <http://localhost:5173>, pick a slot, and read the
-summary. Switch to Arabic. ✅ Your sentence is there, in both languages.
+summary. Pick العربية in the language menu. ✅ Your sentence is there, right to left, and
+in English and Spanish too.
 
-You have touched a test, a schema, a view, generated types, two dictionaries and a page:
+You have touched a test, a schema, a view, generated types, four dictionaries and a page:
 the same path as most features in Maalem.
 
 ## Extra credit
 
 - **Mobile.** Show the same sentence in the Flutter app's booking screen: add the field to
   the estimate model in `apps/mobile/lib/api/models.dart`, the texts to
-  `apps/mobile/lib/l10n/app_fr.arb` and `app_ar.arb`, and a widget test.
+  the four `apps/mobile/lib/l10n/app_*.arb` files, and a widget test.
 - **Changelog.** Add a line under "Unreleased" in [CHANGELOG.md](../../CHANGELOG.md).
 - **Ship it.** Commit with a [Conventional Commit](https://www.conventionalcommits.org/)
   message (`feat: show how soon professionals answer in the estimate`), push, and open a
-  pull request into `dev`. That is exactly how real changes land; see
+  pull request into `main`. That is exactly how real changes land; see
   [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Next: [4. Where next](04-where-next.md).

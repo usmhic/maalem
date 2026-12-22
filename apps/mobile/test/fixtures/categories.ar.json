@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "plomberie",
+    "name": "الترصيص",
+    "description": "تسربات، أدوات صحية، سخانات، قنوات",
+    "icon": "plumbing"
+  },
+  {
+    "slug": "electricite",
+    "name": "الكهرباء",
+    "description": "أعطال، لوحات كهربائية، مقابس، إنارة",
+    "icon": "electrical"
+  },
+  {
+    "slug": "climatisation",
+    "name": "التكييف",
+    "description": "تركيب، صيانة وشحن المكيفات",
+    "icon": "ac"
+  },
+  {
+    "slug": "electromenager",
+    "name": "الأجهزة المنزلية",
+    "description": "إصلاح الغسالات والثلاجات والأفران",
+    "icon": "appliance"
+  },
+  {
+    "slug": "peinture",
+    "name": "الصباغة",
+    "description": "صباغة داخلية وخارجية",
+    "icon": "painting"
+  },
+  {
+    "slug": "menuiserie",
+    "name": "النجارة",
+    "description": "أبواب، خزائن، أثاث حسب الطلب",
+    "icon": "carpentry"
+  },
+  {
+    "slug": "maconnerie",
+    "name": "البناء والزليج",
+    "description": "أشغال صغيرة، زليج، تبليط",
+    "icon": "masonry"
+  },
+  {
+    "slug": "aluminium",
+    "name": "الألمنيوم والزجاج",
+    "description": "نوافذ، شرفات، زجاج",
+    "icon": "aluminium"
+  },
+  {
+    "slug": "serrurerie",
+    "name": "الأقفال",
+    "description": "فتح الأبواب، تغيير الأقفال",
+    "icon": "locksmith"
+  },
+  {
+    "slug": "etancheite",
+    "name": "العزل المائي",
+    "description": "السطوح، تسربات المياه",
+    "icon": "waterproofing"
+  },
+  {
+    "slug": "nettoyage",
+    "name": "التنظيف",
+    "description": "تنظيف المنازل، بعد الأشغال، الزرابي",
+    "icon": "cleaning"
+  },
+  {
+    "slug": "jardinage",
+    "name": "البستنة",
+    "description": "صيانة الحدائق والتقليم",
+    "icon": "gardening"
+  },
+  {
+    "slug": "bricolage",
+    "name": "أشغال صغيرة",
+    "description": "تركيب الأثاث، التثبيت",
+    "icon": "handyman"
+  },
+  {
+    "slug": "demenagement",
+    "name": "نقل الأثاث",
+    "description": "النقل والحمل",
+    "icon": "moving"
+  }
+]

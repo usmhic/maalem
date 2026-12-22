@@ -14,8 +14,8 @@ docker compose run --rm api python manage.py seed_demo
 ```
 
 Open <http://localhost:8080> (the site) and <http://localhost:8025> (the mailbox, empty for
-now). The demo created a staff member, two customers and four professionals, all with the
-password `maalem-demo`.
+now). The demo created a staff member, two customers and eight professionals spread over
+six cities, from Casablanca to Agadir, all with the password `maalem-demo`.
 
 Keep these two helpers in your terminal for the rest of the tutorial:
 
@@ -37,15 +37,17 @@ map of everything that follows.
 
 Before any code, click around as a customer would:
 
-- On <http://localhost:8080>, search for a plumber, open **Youssef Plomberie** and look at
-  his services, reviews and free slots.
+- On <http://localhost:8080>, pick a city, search for a plumber, open **Youssef Plomberie**
+  in Tangier and look at the services, reviews and free slots.
 - Sign in as `amina@demo.maalem.ma` (password `maalem-demo`) and open **Réservations**: the
-  demo gave her bookings in several states.
-- Switch the language to Arabic from the menu. The whole page turns right to left.
+  demo created bookings in several states for this account.
+- Open the language menu (the globe) and pick العربية: the whole page turns right to left.
+  English and Spanish are there too.
 - Open <http://localhost:8080/api/v1/docs>: every endpoint of the API, with a "Try it out"
   button.
 
-✅ **Checkpoint.** You should see four professionals on the home page, Amina's bookings
+✅ **Checkpoint.** You should see six cities and the recommended professionals on the home
+page, Amina's bookings
 once signed in, and an empty mailbox on <http://localhost:8025>.
 
 🧩 **Which container answers when you open <http://localhost:8080/pros>, and which one

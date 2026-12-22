@@ -6,7 +6,8 @@ precise version an agent needs before changing code.
 
 ## What this is
 
-A local services marketplace for Tangier, in French and Arabic. One Django API serves a
+A marketplace to find, book and pay local service professionals, for all of Morocco (six
+cities at launch, built to add more and other countries), in French, Arabic, English and Spanish. One Django API serves a
 SvelteKit web app, a Flutter mobile app and third-party clients. See
 [docs/architecture.md](docs/architecture.md) for the components and
 [docs/tutorial/](docs/tutorial/README.md) for a hands-on tour, including a first change
@@ -59,9 +60,14 @@ Then run `make openapi` and commit `openapi/openapi.json`,
 `apps/web/src/lib/api/schema.ts` and `examples/book-a-pro/src/schema.d.ts`; CI fails if they
 drift.
 
-**Two languages.** Any text a user sees exists in French and Arabic:
-`apps/web/src/lib/i18n/{fr,ar}.ts`, `apps/mobile/lib/l10n/app_{fr,ar}.arb`, and the `_fr`/`_ar`
-fields and notification templates in the API. Layouts must work right to left.
+**Four languages.** Any text a user sees exists in French (the reference), Arabic, English
+and Spanish: `apps/web/src/lib/i18n/{fr,ar,en,es}.ts`, `apps/mobile/lib/l10n/app_{fr,ar,en,es}.arb`,
+and the `_fr`/`_ar`/`_en`/`_es` fields and notification templates in the API. Layouts must
+work right to left. Text that people write (bios, reviews, messages) keeps its own direction:
+`dir="auto"` on the web, `contentDirection()` in the app.
+
+**Cities are data.** Never hard-code a city: the API's `/cities` lists them, each with its
+country and time zone, and `DEFAULT_CITY` names the one to start from.
 
 **Web app.** The browser never sees API tokens: server code (`+page.server.ts`, form
 actions) calls the API through `locals.api`. Pages work without JavaScript.
@@ -89,7 +95,7 @@ Demo data is fictional (`@demo.maalem.ma`).
 - **A model field:** edit `<app>/models.py`, `uv run python manage.py makemigrations`, expose
   it in a schema if clients need it, test it.
 - **A web page:** `apps/web/src/routes/<path>/+page.server.ts` (load data and form actions
-  through `locals.api`) and `+page.svelte`; texts in `i18n/fr.ts` and `i18n/ar.ts`.
+  through `locals.api`) and `+page.svelte`; texts in `i18n/{fr,ar,en,es}.ts`.
 - **A mobile screen:** `apps/mobile/lib/ui/screens/`, its route in `lib/routing/router.dart`, API
   calls in `lib/api/maalem_api.dart`, texts in `lib/l10n/app_{fr,ar}.arb`, a widget test.
 - **A setting:** see Configuration above.
@@ -116,13 +122,13 @@ small feature (test, schema, view, generated types, page, translations).
 - Dart: `dart format` (width 120), `flutter analyze` clean.
 - Commits: [Conventional Commits](https://www.conventionalcommits.org/), imperative, scoped
   (`feat(api): …`, `fix(web): …`, `docs: …`).
-- Branches: from `dev`, pull requests into `dev`. `main` only receives releases from `dev`.
+- Branches: `main` is the only long-lived branch. Branch from it, open pull requests into it.
 
 ## Before you open a pull request
 
 1. `make lint typecheck test` passes.
 2. `make openapi` was run if the API changed, and the generated files are committed.
-3. User-visible text exists in French and Arabic.
+3. User-visible text exists in all four languages, and the layout works in Arabic.
 4. `CHANGELOG.md` has a line under "Unreleased" for anything users or deployers notice.
 5. The description follows [the pull request template](.github/PULL_REQUEST_TEMPLATE.md):
    before and after, what changed, how it was tested.

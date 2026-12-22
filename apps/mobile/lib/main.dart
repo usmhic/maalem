@@ -6,6 +6,7 @@ import 'api/maalem_api.dart';
 import 'api/token_store.dart';
 import 'app.dart';
 import 'config.dart';
+import 'format.dart';
 import 'state/language.dart';
 import 'state/session.dart';
 
@@ -13,7 +14,7 @@ import 'state/session.dart';
 /// the first screen while the session is restored.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Future.wait([initializeDateFormatting('fr_MA'), initializeDateFormatting('ar_MA')]);
+  await Future.wait(Fmt.locales.map(initializeDateFormatting));
 
   final api = MaalemApi(ApiClient(baseUrl: AppConfig.apiUrl, tokens: SecureTokenStore()));
   final language = await LanguageController.load();

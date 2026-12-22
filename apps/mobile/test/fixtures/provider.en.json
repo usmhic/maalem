@@ -1,0 +1,174 @@
+{
+  "slug": "youssef-plomberie",
+  "display_name": "Youssef Plomberie",
+  "headline": "Plombier depuis 12 ans, intervention rapide à Tanger",
+  "avatar_url": null,
+  "city": {
+    "slug": "tanger",
+    "name": "Tangier",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  "categories": [
+    {
+      "slug": "plomberie",
+      "name": "Plumbing",
+      "description": "Leaks, fixtures, water heaters, pipes",
+      "icon": "plumbing"
+    }
+  ],
+  "rating_avg": 5.0,
+  "rating_count": 1,
+  "completed_jobs": 1,
+  "years_experience": 12,
+  "is_verified": true,
+  "accepts_consultations": true,
+  "consultation_price": 5000,
+  "starting_price": 25000,
+  "bio": "Plombier depuis 12 ans, intervention rapide à Tanger. Devis gratuit sur place ou après consultation.",
+  "languages": [
+    "ar",
+    "fr"
+  ],
+  "districts": [
+    {
+      "slug": "california",
+      "name": "California"
+    },
+    {
+      "slug": "centre-ville",
+      "name": "City centre"
+    },
+    {
+      "slug": "iberia",
+      "name": "Iberia"
+    },
+    {
+      "slug": "malabata",
+      "name": "Malabata"
+    }
+  ],
+  "consultation_mode": "on_site",
+  "consultation_duration_minutes": 30,
+  "services": [
+    {
+      "id": 1,
+      "category": {
+        "slug": "plomberie",
+        "name": "Plumbing",
+        "description": "Leaks, fixtures, water heaters, pipes",
+        "icon": "plumbing"
+      },
+      "title": "Réparation de fuite",
+      "description": "",
+      "pricing_unit": "fixed",
+      "price_amount": 25000,
+      "estimated_duration_minutes": 60,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "category": {
+        "slug": "plomberie",
+        "name": "Plumbing",
+        "description": "Leaks, fixtures, water heaters, pipes",
+        "icon": "plumbing"
+      },
+      "title": "Installation chauffe-eau",
+      "description": "",
+      "pricing_unit": "fixed",
+      "price_amount": 45000,
+      "estimated_duration_minutes": 120,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "category": {
+        "slug": "plomberie",
+        "name": "Plumbing",
+        "description": "Leaks, fixtures, water heaters, pipes",
+        "icon": "plumbing"
+      },
+      "title": "Débouchage canalisation",
+      "description": "",
+      "pricing_unit": "fixed",
+      "price_amount": 30000,
+      "estimated_duration_minutes": 60,
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "category": {
+        "slug": "plomberie",
+        "name": "Plumbing",
+        "description": "Leaks, fixtures, water heaters, pipes",
+        "icon": "plumbing"
+      },
+      "title": "Rénovation salle de bain",
+      "description": "",
+      "pricing_unit": "on_quote",
+      "price_amount": null,
+      "estimated_duration_minutes": 240,
+      "is_active": true
+    }
+  ],
+  "portfolio": [],
+  "availability": [
+    {
+      "weekday": 0,
+      "start_time": "09:00:00",
+      "end_time": "13:00:00"
+    },
+    {
+      "weekday": 0,
+      "start_time": "15:00:00",
+      "end_time": "19:00:00"
+    },
+    {
+      "weekday": 1,
+      "start_time": "09:00:00",
+      "end_time": "13:00:00"
+    },
+    {
+      "weekday": 1,
+      "start_time": "15:00:00",
+      "end_time": "19:00:00"
+    },
+    {
+      "weekday": 2,
+      "start_time": "09:00:00",
+      "end_time": "13:00:00"
+    },
+    {
+      "weekday": 2,
+      "start_time": "15:00:00",
+      "end_time": "19:00:00"
+    },
+    {
+      "weekday": 3,
+      "start_time": "09:00:00",
+      "end_time": "13:00:00"
+    },
+    {
+      "weekday": 3,
+      "start_time": "15:00:00",
+      "end_time": "19:00:00"
+    },
+    {
+      "weekday": 4,
+      "start_time": "09:00:00",
+      "end_time": "13:00:00"
+    },
+    {
+      "weekday": 5,
+      "start_time": "09:00:00",
+      "end_time": "13:00:00"
+    },
+    {
+      "weekday": 5,
+      "start_time": "15:00:00",
+      "end_time": "19:00:00"
+    }
+  ],
+  "member_since": "2026-12-22T22:03:40.950Z"
+}

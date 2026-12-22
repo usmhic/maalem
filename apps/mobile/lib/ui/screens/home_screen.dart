@@ -18,7 +18,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<(List<Category>, Paged<ProviderCard>)> _data;
+  late Future<(List<Category>, List<Place>, Paged<ProviderCard>)> _data;
   final _search = TextEditingController();
 
   @override
@@ -27,10 +27,10 @@ class _HomeScreenState extends State<HomeScreen> {
     _data = _load();
   }
 
-  Future<(List<Category>, Paged<ProviderCard>)> _load() async {
+  Future<(List<Category>, List<Place>, Paged<ProviderCard>)> _load() async {
     final api = context.api;
-    final results = await Future.wait([api.categories(), api.providers()]);
-    return (results[0] as List<Category>, results[1] as Paged<ProviderCard>);
+    final results = await Future.wait<Object>([api.categories(), api.cities(), api.providers()]);
+    return (results[0] as List<Category>, results[1] as List<Place>, results[2] as Paged<ProviderCard>);
   }
 
   @override
@@ -68,13 +68,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   _data = _load();
                 }),
                 builder: (context, data) {
-                  final (categories, providers) = data;
+                  final (categories, cities, providers) = data;
                   return Readable(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          Section(
+                            title: l.homeCities,
+                            child: Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                for (final c in cities)
+                                  ActionChip(
+                                    label: Text(c.name),
+                                    onPressed: () => context.push('/pros?city=${c.slug}'),
+                                  ),
+                              ],
+                            ),
+                          ),
                           Section(
                             title: l.homeCategories,
                             child: _CategoryGrid(categories: categories),
@@ -122,7 +136,7 @@ class _Hero extends StatelessWidget {
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
-          colors: [Brand.teal900, Brand.teal700],
+          colors: [Brand.blue900, Brand.blue700],
         ),
       ),
       child: SafeArea(
@@ -155,7 +169,7 @@ class _Hero extends StatelessWidget {
                       ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.2),
                 ),
                 const SizedBox(height: 8),
-                Text(l.homeSubtitle, style: const TextStyle(color: Brand.teal100)),
+                Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
                 const SizedBox(height: 16),
                 TextField(
                   controller: controller,
@@ -208,18 +222,24 @@ class _CategoryGrid extends StatelessWidget {
                 child: InkWell(
                   onTap: () => context.push('/pros?category=${c.slug}'),
                   child: Padding(
-                    padding: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(categoryIcons[c.icon] ?? '🛠️', style: const TextStyle(fontSize: 28)),
+                        Text(categoryIcons[c.icon] ?? '🛠️', style: const TextStyle(fontSize: 28, height: 1.15)),
                         const SizedBox(height: 6),
                         Text(
                           c.name,
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+                          // A tight line height keeps two lines of Arabic inside the tile.
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                            letterSpacing: -0.1,
+                          ),
                         ),
                       ],
                     ),
@@ -253,7 +273,7 @@ class _HowItWorks extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CircleAvatar(backgroundColor: Brand.teal100, foregroundColor: Brand.teal900, child: Icon(icon)),
+                  CircleAvatar(backgroundColor: Brand.blue100, foregroundColor: Brand.blue900, child: Icon(icon)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

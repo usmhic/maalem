@@ -220,7 +220,11 @@ class _Bubble extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(message.body, style: TextStyle(color: mine ? scheme.onPrimary : scheme.onSurface)),
+              Text(
+                message.body,
+                textDirection: contentDirection(message.body),
+                style: TextStyle(color: mine ? scheme.onPrimary : scheme.onSurface),
+              ),
               const SizedBox(height: 2),
               Text(
                 Fmt.time(message.createdAt, context.lang),

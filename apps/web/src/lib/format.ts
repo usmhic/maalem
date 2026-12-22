@@ -1,7 +1,8 @@
 import type { Lang } from './i18n';
 
 const TIME_ZONE = 'Africa/Casablanca';
-const locale = (lang: Lang) => (lang === 'ar' ? 'ar-MA' : 'fr-MA');
+const LOCALES: Record<Lang, string> = { fr: 'fr-MA', ar: 'ar-MA', en: 'en-GB', es: 'es-ES' };
+const locale = (lang: Lang) => LOCALES[lang];
 
 /** Amounts are integer centimes of MAD. */
 export function mad(centimes: number | null | undefined, lang: Lang): string {
@@ -50,7 +51,7 @@ export function dayLabel(isoDate: string, lang: Lang): string {
 	}).format(new Date(`${isoDate}T00:00:00Z`));
 }
 
-/** "2026-12-20T10:00" typed in a datetime-local input (Tangier time) -> ISO string with offset. */
+/** "2026-12-20T10:00" typed in a datetime-local input (Moroccan time, Africa/Casablanca) -> ISO string with offset. */
 export function localInputToIso(value: string): string {
 	if (!value) return value;
 	const probe = new Date(`${value}:00Z`);

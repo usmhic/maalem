@@ -26,11 +26,14 @@ from maalem.providers.pro_api import router as pro_router
 from maalem.reviews.api import router as reviews_router
 
 DESCRIPTION = """
-API of **Maalem**, the marketplace of independent professionals in Tangier.
+API of **Maalem**, the open-source marketplace to find, book and pay local service
+professionals, across Morocco. Cities come from `GET /cities`, each with its country and
+time zone.
 
 * Authentication: `POST /auth/login` returns a short-lived bearer *access token*
   and a rotating *refresh token*. Send `Authorization: Bearer <access token>`.
-* Language: send `Accept-Language: fr` or `ar`; names and notifications follow it.
+* Language: send `Accept-Language: fr`, `ar`, `en` or `es`; names and notifications follow
+  it, and French is the fallback.
 * Money: every amount is an **integer number of centimes of Moroccan dirham (MAD)**.
 * Errors share one shape: `{"code": "...", "detail": "...", "errors": [...]}`.
   Clients should switch on `code`, which is stable, and localise the message.

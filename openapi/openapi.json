@@ -745,6 +745,10 @@
       "CityOut": {
         "description": "A city the platform serves.",
         "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -761,6 +765,7 @@
         "required": [
           "slug",
           "name",
+          "country",
           "timezone"
         ],
         "title": "CityOut",
@@ -1609,7 +1614,9 @@
               {
                 "enum": [
                   "fr",
-                  "ar"
+                  "ar",
+                  "en",
+                  "es"
                 ],
                 "type": "string"
               },
@@ -2835,9 +2842,16 @@
             "type": "array"
           },
           "city": {
-            "default": "tanger",
-            "title": "City",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City slug; the default city when left out",
+            "title": "City"
           },
           "consultation_duration_minutes": {
             "default": 30,
@@ -3272,7 +3286,9 @@
             "default": "fr",
             "enum": [
               "fr",
-              "ar"
+              "ar",
+              "en",
+              "es"
             ],
             "title": "Preferred Language",
             "type": "string"
@@ -4014,7 +4030,7 @@
     }
   },
   "info": {
-    "description": "\nAPI of **Maalem**, the marketplace of independent professionals in Tangier.\n\n* Authentication: `POST /auth/login` returns a short-lived bearer *access token*\n  and a rotating *refresh token*. Send `Authorization: Bearer <access token>`.\n* Language: send `Accept-Language: fr` or `ar`; names and notifications follow it.\n* Money: every amount is an **integer number of centimes of Moroccan dirham (MAD)**.\n* Errors share one shape: `{\"code\": \"...\", \"detail\": \"...\", \"errors\": [...]}`.\n  Clients should switch on `code`, which is stable, and localise the message.\n",
+    "description": "\nAPI of **Maalem**, the open-source marketplace to find, book and pay local service\nprofessionals, across Morocco. Cities come from `GET /cities`, each with its country and\ntime zone.\n\n* Authentication: `POST /auth/login` returns a short-lived bearer *access token*\n  and a rotating *refresh token*. Send `Authorization: Bearer <access token>`.\n* Language: send `Accept-Language: fr`, `ar`, `en` or `es`; names and notifications follow\n  it, and French is the fallback.\n* Money: every amount is an **integer number of centimes of Moroccan dirham (MAD)**.\n* Errors share one shape: `{\"code\": \"...\", \"detail\": \"...\", \"errors\": [...]}`.\n  Clients should switch on `code`, which is stable, and localise the message.\n",
     "title": "Maalem API",
     "version": "1.0.0"
   },

@@ -40,7 +40,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navLogout => 'Déconnexion';
 
   @override
-  String get navSwitchLanguage => 'العربية';
+  String get navLanguage => 'Langue';
 
   @override
   String get navMenu => 'Menu';
@@ -179,17 +179,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get kindConsultation => 'Consultation';
 
   @override
-  String get homeTitle => 'Des pros de confiance, près de chez vous à Tanger';
+  String get homeTitle => 'Des pros de confiance, près de chez vous';
 
   @override
   String get homeSubtitle =>
-      'Plombiers, électriciens, peintres, techniciens… Comparez, réservez et payez en toute sécurité.';
+      'Plombiers, électriciens, peintres, techniciens… partout au Maroc. Comparez, réservez et payez en toute sécurité.';
 
   @override
   String get homeSearchPlaceholder => 'Ex. fuite d’eau, climatiseur, peinture…';
 
   @override
   String get homeSearchButton => 'Rechercher';
+
+  @override
+  String get homeCities => 'Maalem dans votre ville';
 
   @override
   String get homeCategories => 'Services populaires';
@@ -223,7 +226,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeBecomeProText =>
-      'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients à Tanger.';
+      'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients dans votre ville.';
 
   @override
   String get homeBecomeProCta => 'Devenir pro sur Maalem';
@@ -233,6 +236,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchCategory => 'Service';
+
+  @override
+  String get searchCity => 'Ville';
+
+  @override
+  String get searchAllCities => 'Tout le Maroc';
 
   @override
   String get searchAllCategories => 'Tous les services';
@@ -774,6 +783,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get proDisplayName => 'Nom affiché (vous ou votre entreprise)';
 
   @override
+  String get proCity => 'Votre ville';
+
+  @override
   String get proHeadline => 'Accroche';
 
   @override
@@ -1231,6 +1243,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorsCategoryNotInProfile => 'Ajoutez d’abord ce métier à votre profil.';
+
+  @override
+  String get errorsUnknownCity => 'Cette ville n’est pas encore disponible.';
+
+  @override
+  String get errorsUnknownDistrict => 'Un des quartiers n’existe pas dans cette ville.';
 
   @override
   String get appName => 'Maalem';

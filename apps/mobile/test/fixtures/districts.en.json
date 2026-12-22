@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "aouama",
+    "name": "Aouama"
+  },
+  {
+    "slug": "beni-makada",
+    "name": "Beni Makada"
+  },
+  {
+    "slug": "bir-chifa",
+    "name": "Bir Chifa"
+  },
+  {
+    "slug": "boukhalef",
+    "name": "Boukhalef"
+  },
+  {
+    "slug": "branes",
+    "name": "Branes"
+  },
+  {
+    "slug": "california",
+    "name": "California"
+  },
+  {
+    "slug": "centre-ville",
+    "name": "City centre"
+  },
+  {
+    "slug": "charf",
+    "name": "Charf"
+  },
+  {
+    "slug": "dradeb",
+    "name": "Dradeb"
+  },
+  {
+    "slug": "gzenaya",
+    "name": "Gzenaya"
+  },
+  {
+    "slug": "iberia",
+    "name": "Iberia"
+  },
+  {
+    "slug": "kasbah",
+    "name": "Kasbah"
+  },
+  {
+    "slug": "malabata",
+    "name": "Malabata"
+  },
+  {
+    "slug": "marshan",
+    "name": "Marshan"
+  },
+  {
+    "slug": "mesnana",
+    "name": "Mesnana"
+  },
+  {
+    "slug": "moghogha",
+    "name": "Moghogha"
+  },
+  {
+    "slug": "msallah",
+    "name": "Msallah"
+  },
+  {
+    "slug": "medina",
+    "name": "Medina"
+  },
+  {
+    "slug": "souani",
+    "name": "Souani"
+  },
+  {
+    "slug": "val-fleuri",
+    "name": "Val Fleuri"
+  }
+]

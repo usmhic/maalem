@@ -22,7 +22,7 @@ def test_register_login_and_me() -> None:
     assert data["user"]["email"] == "mixed.case@example.ma"
     assert data["user"]["phone"] == "+212611223344"
     assert data["user"]["roles"] == ["customer"]
-    assert data["user"]["city"] == "tanger"
+    assert data["user"]["city"] == "casablanca"  # DEFAULT_CITY
 
     login = ok(api.post("/auth/login", {"email": "MIXED.case@example.ma", "password": "Tr3s-solide!"}))
     me = ok(api.get("/me", HTTP_AUTHORIZATION=f"Bearer {login['access_token']}"))
@@ -107,7 +107,25 @@ def test_reference_data_is_localised() -> None:
     fr = ok(Api(language="fr").get("/categories"))
     ar = ok(Api(language="ar").get("/categories"))
     assert fr[0]["name"] == "Plomberie" and ar[0]["name"] == "الترصيص"
+    en = ok(Api(language="en").get("/categories"))
+    es = ok(Api(language="es-ES,es;q=0.9").get("/categories"))
+    assert en[0]["name"] == "Plumbing" and es[0]["name"] == "Fontanería"
+    cities = {c["slug"]: c for c in ok(Api(language="en").get("/cities"))}
+    assert cities["tanger"]["name"] == "Tangier" and cities["marrakech"]["name"] == "Marrakesh"
+    assert ok(Api(language="de").get("/categories"))[0]["name"] == "Plomberie"  # French fallback
     districts = ok(Api().get("/cities/tanger/districts"))
     assert any(d["slug"] == "malabata" for d in districts)
+    ar_cities = ok(Api(language="ar").get("/cities"))
+    assert [c["slug"] for c in ar_cities][:3] == ["casablanca", "rabat", "marrakech"]
+    assert ar_cities[0]["name"] == "الدار البيضاء" and ar_cities[0]["country"] == "MA"
+    assert len(ok(Api().get("/cities/fes/districts"))) == 6
     config = ok(Api().get("/config"))
     assert config["currency"] == "MAD" and config["payment_gateways"][0]["code"] == "sandbox"
+    assert config["default_city"] == "casablanca"
+
+
+def test_preferred_language_accepts_english_and_spanish(customer) -> None:
+    api = Api(customer)
+    assert ok(api.patch("/me", {"preferred_language": "es"}))["preferred_language"] == "es"
+    assert ok(api.patch("/me", {"preferred_language": "en"}))["preferred_language"] == "en"
+    assert error_code(api.patch("/me", {"preferred_language": "de"}), 422) == "validation_error"

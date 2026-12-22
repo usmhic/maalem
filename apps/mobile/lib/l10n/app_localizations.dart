@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 
 // ignore_for_file: type=lint
@@ -87,7 +89,7 @@ abstract class AppLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('fr')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('ar'), Locale('en'), Locale('es'), Locale('fr')];
 
   /// No description provided for @navSearch.
   ///
@@ -149,11 +151,11 @@ abstract class AppLocalizations {
   /// **'Déconnexion'**
   String get navLogout;
 
-  /// No description provided for @navSwitchLanguage.
+  /// No description provided for @navLanguage.
   ///
   /// In fr, this message translates to:
-  /// **'العربية'**
-  String get navSwitchLanguage;
+  /// **'Langue'**
+  String get navLanguage;
 
   /// No description provided for @navMenu.
   ///
@@ -410,13 +412,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Des pros de confiance, près de chez vous à Tanger'**
+  /// **'Des pros de confiance, près de chez vous'**
   String get homeTitle;
 
   /// No description provided for @homeSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Plombiers, électriciens, peintres, techniciens… Comparez, réservez et payez en toute sécurité.'**
+  /// **'Plombiers, électriciens, peintres, techniciens… partout au Maroc. Comparez, réservez et payez en toute sécurité.'**
   String get homeSubtitle;
 
   /// No description provided for @homeSearchPlaceholder.
@@ -430,6 +432,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rechercher'**
   String get homeSearchButton;
+
+  /// No description provided for @homeCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maalem dans votre ville'**
+  String get homeCities;
 
   /// No description provided for @homeCategories.
   ///
@@ -494,7 +502,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeBecomeProText.
   ///
   /// In fr, this message translates to:
-  /// **'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients à Tanger.'**
+  /// **'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients dans votre ville.'**
   String get homeBecomeProText;
 
   /// No description provided for @homeBecomeProCta.
@@ -514,6 +522,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Service'**
   String get searchCategory;
+
+  /// No description provided for @searchCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get searchCity;
+
+  /// No description provided for @searchAllCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le Maroc'**
+  String get searchAllCities;
 
   /// No description provided for @searchAllCategories.
   ///
@@ -1529,6 +1549,12 @@ abstract class AppLocalizations {
   /// **'Nom affiché (vous ou votre entreprise)'**
   String get proDisplayName;
 
+  /// No description provided for @proCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre ville'**
+  String get proCity;
+
   /// No description provided for @proHeadline.
   ///
   /// In fr, this message translates to:
@@ -2435,6 +2461,18 @@ abstract class AppLocalizations {
   /// **'Ajoutez d’abord ce métier à votre profil.'**
   String get errorsCategoryNotInProfile;
 
+  /// No description provided for @errorsUnknownCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette ville n’est pas encore disponible.'**
+  String get errorsUnknownCity;
+
+  /// No description provided for @errorsUnknownDistrict.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un des quartiers n’existe pas dans cette ville.'**
+  String get errorsUnknownDistrict;
+
   /// No description provided for @appName.
   ///
   /// In fr, this message translates to:
@@ -2523,7 +2561,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2534,6 +2572,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
   }

@@ -36,8 +36,8 @@ The quickest way to see your change in the whole stack is `docker compose up --b
 
 ## Branches
 
-- `main` holds released versions and only receives merges from `dev`.
-- `dev` is where work comes together. Branch from it and open your pull request against it.
+- `main` is the only long-lived branch. It is always green, and releases are tags on it.
+- Branch from `main` and open your pull request against it.
 - Name your branch after the change: `feat/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…`,
   `ci/…` or `chore/…`.
 
@@ -62,7 +62,8 @@ not obvious.
 - New behaviour has tests: pytest for the API, Vitest for web logic, widget tests for the
   mobile app.
 - If you changed the API, run `make openapi` and commit the schema and the regenerated types.
-- If you changed a text, add it in French and Arabic, in the web app and the mobile app.
+- If you changed a text, add it in all four languages, in the web app and the mobile app.
+  If you can't translate it, write it in French and say so in the pull request.
 - UI changes work from 360 px wide to desktop, in French and in Arabic (right to left),
   with a keyboard, and include screenshots in the pull request.
 - Changes that users or deployers notice are listed under "Unreleased" in
@@ -75,16 +76,22 @@ Fill in the pull request template: what changed, before and after, and how you t
 
 ## Translations
 
-French is the reference language. Arabic texts live next to the French ones:
-`apps/web/src/lib/i18n/ar.ts`, `apps/mobile/lib/l10n/app_ar.arb`, and the `_ar` fields of
-the API's reference data and notification texts. Corrections from native speakers are
-especially welcome.
+French is the reference language, and Arabic, English and Spanish texts live next to it:
+
+| Where | Files |
+| --- | --- |
+| Web app | `apps/web/src/lib/i18n/{fr,ar,en,es}.ts` (the type checker wants the same keys in each) |
+| Mobile app | `apps/mobile/lib/l10n/app_{fr,ar,en,es}.arb` |
+| API | the `name_*` and `description_*` fields of categories, cities and districts (set by migrations), and `maalem/notifications/templates.py` |
+
+Corrections from native speakers are especially welcome, Darija and Moroccan usage
+included. To add a language, see [docs/architecture.md](docs/architecture.md#languages-and-time).
 
 ## Releases
 
-The maintainer releases by merging `dev` into `main`, moving the "Unreleased" changelog
-entries under the new version and tagging `vX.Y.Z` on `main`. The tag publishes the Docker
-images; `dev` is then brought level with `main`.
+The maintainer releases from `main`: a pull request moves the "Unreleased" changelog
+entries under the new version, and once it is merged, the `vX.Y.Z` tag on `main` publishes
+the Docker images.
 
 ## License
 

@@ -148,7 +148,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Panel(
                     padding: const EdgeInsets.all(12),
-                    color: m.fromStaff ? Brand.teal50 : null,
+                    color: m.fromStaff ? Brand.blue50 : null,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -159,7 +159,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
                                 m.mine ? l.messagesYou : (m.fromStaff ? l.disputesTeam : m.authorName),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  color: m.fromStaff ? Brand.teal700 : null,
+                                  color: m.fromStaff ? Brand.blue700 : null,
                                 ),
                               ),
                             ),

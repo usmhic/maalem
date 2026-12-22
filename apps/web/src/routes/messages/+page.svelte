@@ -16,7 +16,7 @@
 					<a class="card card-link spread" href="/messages/{c.id}">
 						<div class="stack-sm">
 							<strong>{c.counterpart_name}</strong>
-							<span class="small muted">{c.last_message ?? ''}</span>
+							<span class="small muted" dir="auto">{c.last_message ?? ''}</span>
 						</div>
 						<div class="stack-sm" style="justify-items: end">
 							{#if c.unread_count}<span class="badge badge-danger">{c.unread_count}</span>{/if}

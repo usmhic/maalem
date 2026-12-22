@@ -4,7 +4,7 @@
 
 ## After
 
-<!-- What they see now. Screenshots for UI changes (web and mobile, French and Arabic when the layout changes). -->
+<!-- What they see now. Screenshots for UI changes (web and mobile, in Arabic as well when the layout changes). -->
 
 ## What changed
 

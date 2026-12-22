@@ -8,6 +8,7 @@
       "city": {
         "slug": "tanger",
         "name": "Tanger",
+        "country": "MA",
         "timezone": "Africa/Casablanca"
       },
       "categories": [
@@ -35,6 +36,7 @@
       "city": {
         "slug": "tanger",
         "name": "Tanger",
+        "country": "MA",
         "timezone": "Africa/Casablanca"
       },
       "categories": [
@@ -63,11 +65,12 @@
     {
       "slug": "salma-nettoyage",
       "display_name": "Salma Nettoyage",
-      "headline": "Ménage soigné pour appartements et bureaux",
+      "headline": "Ménage soigné pour appartements, riads et bureaux",
       "avatar_url": null,
       "city": {
-        "slug": "tanger",
-        "name": "Tanger",
+        "slug": "marrakech",
+        "name": "Marrakech",
+        "country": "MA",
         "timezone": "Africa/Casablanca"
       },
       "categories": [
@@ -95,6 +98,7 @@
       "city": {
         "slug": "tanger",
         "name": "Tanger",
+        "country": "MA",
         "timezone": "Africa/Casablanca"
       },
       "categories": [
@@ -119,7 +123,125 @@
       "accepts_consultations": true,
       "consultation_price": 10000,
       "starting_price": 3500
+    },
+    {
+      "slug": "rachid-froid-clim",
+      "display_name": "Rachid Froid & Clim",
+      "headline": "Climatisation et électroménager à Casablanca",
+      "avatar_url": null,
+      "city": {
+        "slug": "casablanca",
+        "name": "Casablanca",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "climatisation",
+          "name": "Climatisation",
+          "description": "Installation, entretien et recharge",
+          "icon": "ac"
+        },
+        {
+          "slug": "electromenager",
+          "name": "Électroménager",
+          "description": "Réparation de machines, frigos, fours",
+          "icon": "appliance"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 10,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 8000,
+      "starting_price": 30000
+    },
+    {
+      "slug": "nadia-jardins",
+      "display_name": "Nadia Jardins",
+      "headline": "Entretien de jardins et terrasses à Rabat",
+      "avatar_url": null,
+      "city": {
+        "slug": "rabat",
+        "name": "Rabat",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "jardinage",
+          "name": "Jardinage",
+          "description": "Entretien d'espaces verts, taille",
+          "icon": "gardening"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 7,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 0,
+      "starting_price": 8000
+    },
+    {
+      "slug": "driss-zellige",
+      "display_name": "Driss Zellige",
+      "headline": "Zellige et carrelage traditionnels de Fès",
+      "avatar_url": null,
+      "city": {
+        "slug": "fes",
+        "name": "Fès",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "maconnerie",
+          "name": "Maçonnerie & carrelage",
+          "description": "Petits travaux, zellige, carrelage",
+          "icon": "masonry"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 20,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 10000,
+      "starting_price": 45000
+    },
+    {
+      "slug": "ayoub-menuiserie",
+      "display_name": "Ayoub Menuiserie",
+      "headline": "Portes, placards et meubles sur mesure à Agadir",
+      "avatar_url": null,
+      "city": {
+        "slug": "agadir",
+        "name": "Agadir",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "menuiserie",
+          "name": "Menuiserie",
+          "description": "Portes, placards, meubles sur mesure",
+          "icon": "carpentry"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 9,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 5000,
+      "starting_price": 15000
     }
   ],
-  "count": 4
+  "count": 8
 }

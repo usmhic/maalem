@@ -8,9 +8,12 @@ keep going:
 ## Pick a first contribution
 
 - Issues labelled **good first issue** on GitHub are small and explained.
-- Translations: Arabic texts live next to the French ones
-  (`apps/web/src/lib/i18n/ar.ts`, `apps/mobile/lib/l10n/app_ar.arb`), and native speakers'
-  corrections are always welcome.
+- Translations: Arabic, English and Spanish texts live next to the French ones
+  (`apps/web/src/lib/i18n/`, `apps/mobile/lib/l10n/`), and native speakers' corrections are
+  always welcome.
+- Open a city: add one with its districts, in a migration like
+  `apps/api/maalem/geo/migrations/0006_morocco_cities.py`, and see it appear on the home
+  page ([how cities work](../architecture.md#cities-and-countries)).
 - The [challenges at the end of chapter 2](02-follow-a-booking.md#challenges) each point at
   code worth a test or a clearer error message.
 - Found something confusing in this tutorial? Fixing it is a great first pull request.

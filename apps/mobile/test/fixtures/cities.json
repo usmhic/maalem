@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "casablanca",
+    "name": "Casablanca",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "rabat",
+    "name": "Rabat",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "marrakech",
+    "name": "Marrakech",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "tanger",
+    "name": "Tanger",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "fes",
+    "name": "Fès",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "agadir",
+    "name": "Agadir",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  }
+]

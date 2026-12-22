@@ -8,11 +8,15 @@ from maalem.core.models import LocalizedNameMixin
 class City(LocalizedNameMixin):
     """A city where Maalem operates. Only active cities are visible to users.
 
-    The launch city is Tangier; adding a city is a data change (admin or migration),
-    not a code change.
+    Maalem starts with the main cities of Morocco. Adding a city, in Morocco or in
+    another country, is a data change (admin or migration), not a code change: each
+    city carries its country and time zone.
     """
 
     slug = models.SlugField(unique=True)
+    country = models.CharField(
+        max_length=2, default="MA", help_text="ISO 3166-1 alpha-2 country code, e.g. MA."
+    )
     timezone = models.CharField(max_length=64, default="Africa/Casablanca")
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)

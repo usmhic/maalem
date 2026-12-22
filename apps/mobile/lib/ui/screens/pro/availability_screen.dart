@@ -114,9 +114,9 @@ class _AvailabilityScreenState extends State<AvailabilityScreen> {
       multiline: false,
     );
     if (reason == null || !mounted) return;
-    // Whole days in Tangier time: from the first day's midnight to the day after the last.
-    final start = Fmt.isoInTangier(DateTime(range.start.year, range.start.month, range.start.day));
-    final end = Fmt.isoInTangier(DateTime(range.end.year, range.end.month, range.end.day + 1));
+    // Whole days in Moroccan time: from the first day's midnight to the day after the last.
+    final start = Fmt.isoInMorocco(DateTime(range.start.year, range.start.month, range.start.day));
+    final end = Fmt.isoInMorocco(DateTime(range.end.year, range.end.month, range.end.day + 1));
     if (await runAction(context, () => context.api.addTimeOff(start, end, reason))) await _reload();
   }
 

@@ -1,0 +1,247 @@
+{
+  "items": [
+    {
+      "slug": "youssef-plomberie",
+      "display_name": "Youssef Plomberie",
+      "headline": "Plombier depuis 12 ans, intervention rapide à Tanger",
+      "avatar_url": null,
+      "city": {
+        "slug": "tanger",
+        "name": "Tánger",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "plomberie",
+          "name": "Fontanería",
+          "description": "Fugas, sanitarios, calentadores, tuberías",
+          "icon": "plumbing"
+        }
+      ],
+      "rating_avg": 5.0,
+      "rating_count": 1,
+      "completed_jobs": 1,
+      "years_experience": 12,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 5000,
+      "starting_price": 25000
+    },
+    {
+      "slug": "karim-electricite",
+      "display_name": "Karim Électricité",
+      "headline": "Électricien certifié · dépannage et installation",
+      "avatar_url": null,
+      "city": {
+        "slug": "tanger",
+        "name": "Tánger",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "electricite",
+          "name": "Electricidad",
+          "description": "Averías, cuadros eléctricos, enchufes, iluminación",
+          "icon": "electrical"
+        },
+        {
+          "slug": "climatisation",
+          "name": "Climatización",
+          "description": "Instalación, mantenimiento y recarga",
+          "icon": "ac"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 8,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 0,
+      "starting_price": 8000
+    },
+    {
+      "slug": "salma-nettoyage",
+      "display_name": "Salma Nettoyage",
+      "headline": "Ménage soigné pour appartements, riads et bureaux",
+      "avatar_url": null,
+      "city": {
+        "slug": "marrakech",
+        "name": "Marrakech",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "nettoyage",
+          "name": "Limpieza",
+          "description": "Limpieza del hogar, fin de obra, alfombras",
+          "icon": "cleaning"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 5,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 0,
+      "starting_price": 1500
+    },
+    {
+      "slug": "atelier-hamid-peinture",
+      "display_name": "Atelier Hamid Peinture",
+      "headline": "Peinture, enduits et décoration",
+      "avatar_url": null,
+      "city": {
+        "slug": "tanger",
+        "name": "Tánger",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "peinture",
+          "name": "Pintura",
+          "description": "Pintura interior y exterior",
+          "icon": "painting"
+        },
+        {
+          "slug": "bricolage",
+          "name": "Pequeños arreglos",
+          "description": "Montaje de muebles, fijaciones",
+          "icon": "handyman"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 15,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 10000,
+      "starting_price": 3500
+    },
+    {
+      "slug": "rachid-froid-clim",
+      "display_name": "Rachid Froid & Clim",
+      "headline": "Climatisation et électroménager à Casablanca",
+      "avatar_url": null,
+      "city": {
+        "slug": "casablanca",
+        "name": "Casablanca",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "climatisation",
+          "name": "Climatización",
+          "description": "Instalación, mantenimiento y recarga",
+          "icon": "ac"
+        },
+        {
+          "slug": "electromenager",
+          "name": "Electrodomésticos",
+          "description": "Reparación de lavadoras, neveras y hornos",
+          "icon": "appliance"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 10,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 8000,
+      "starting_price": 30000
+    },
+    {
+      "slug": "nadia-jardins",
+      "display_name": "Nadia Jardins",
+      "headline": "Entretien de jardins et terrasses à Rabat",
+      "avatar_url": null,
+      "city": {
+        "slug": "rabat",
+        "name": "Rabat",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "jardinage",
+          "name": "Jardinería",
+          "description": "Mantenimiento de jardines, poda",
+          "icon": "gardening"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 7,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 0,
+      "starting_price": 8000
+    },
+    {
+      "slug": "driss-zellige",
+      "display_name": "Driss Zellige",
+      "headline": "Zellige et carrelage traditionnels de Fès",
+      "avatar_url": null,
+      "city": {
+        "slug": "fes",
+        "name": "Fez",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "maconnerie",
+          "name": "Albañilería y alicatado",
+          "description": "Pequeñas obras, zellige, alicatado",
+          "icon": "masonry"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 20,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 10000,
+      "starting_price": 45000
+    },
+    {
+      "slug": "ayoub-menuiserie",
+      "display_name": "Ayoub Menuiserie",
+      "headline": "Portes, placards et meubles sur mesure à Agadir",
+      "avatar_url": null,
+      "city": {
+        "slug": "agadir",
+        "name": "Agadir",
+        "country": "MA",
+        "timezone": "Africa/Casablanca"
+      },
+      "categories": [
+        {
+          "slug": "menuiserie",
+          "name": "Carpintería",
+          "description": "Puertas, armarios, muebles a medida",
+          "icon": "carpentry"
+        }
+      ],
+      "rating_avg": 0.0,
+      "rating_count": 0,
+      "completed_jobs": 0,
+      "years_experience": 9,
+      "is_verified": true,
+      "accepts_consultations": true,
+      "consultation_price": 5000,
+      "starting_price": 15000
+    }
+  ],
+  "count": 8
+}

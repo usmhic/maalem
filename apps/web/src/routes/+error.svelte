@@ -36,7 +36,7 @@
 	.status {
 		font-size: 4rem;
 		font-weight: 800;
-		color: var(--teal-700);
+		color: var(--blue-700);
 		margin: 0;
 	}
 </style>

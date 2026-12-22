@@ -11,6 +11,8 @@ class Language(models.TextChoices):
 
     FRENCH = "fr", "Français"
     ARABIC = "ar", "العربية"
+    ENGLISH = "en", "English"
+    SPANISH = "es", "Español"
 
 
 class UserManager(BaseUserManager["User"]):

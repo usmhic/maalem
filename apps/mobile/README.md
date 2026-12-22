@@ -2,8 +2,9 @@
 
 The Flutter app for Android and iOS. Customers find professionals, book and pay,
 follow their bookings and message the professional; professionals answer
-requests, manage their services, hours, profile and earnings. French and Arabic
-(right to left), like the web app.
+requests, manage their services, hours, profile and earnings. In French, Arabic
+(right to left), English and Spanish, like the web app, with the same blue theme and
+bundled fonts ([assets/fonts](assets/fonts/README.md)).
 
 It talks to the same API as the web app (`apps/api`) and uses the same URLs for
 its screens, so a notification's link opens the matching screen.
@@ -77,13 +78,13 @@ lib/
   state/      session, language and the scope that shares them
   routing/    routes (the web app's URLs) and the tab shell
   ui/         screens, widgets and translations helpers
-  l10n/       app_fr.arb, app_ar.arb (texts shared with the web app) and generated code
-  format.dart money, dates in Tangier time, category icons
-  theme.dart  colours and component styles
+  l10n/       app_{fr,ar,en,es}.arb (texts shared with the web app) and generated code
+  format.dart money, dates in Moroccan time, category icons
+  theme.dart  colours, fonts and component styles
 ```
 
-Texts come from the web app's dictionaries; add a key to both `app_fr.arb` and
-`app_ar.arb`, then `flutter gen-l10n` (or any build) regenerates the code.
+Texts come from the web app's dictionaries; add a key to all four `app_*.arb` files
+(French is the template), then `flutter gen-l10n` (or any build) regenerates the code.
 
 ## Release builds
 

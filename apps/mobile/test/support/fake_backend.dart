@@ -10,6 +10,14 @@ import 'package:maalem/api/token_store.dart';
 /// A JSON response recorded from the demo API (see `tool/capture_fixtures.py`).
 Object? fixture(String name) => jsonDecode(File('test/fixtures/$name.json').readAsStringSync());
 
+/// The recording of [name] in the request's language (`name.en.json`) when there is one,
+/// else the French recording. Reference data such as service names is translated.
+Object? localizedFixture(String name, http.Request request) {
+  final lang = request.headers['accept-language'] ?? 'fr';
+  final file = File('test/fixtures/$name.$lang.json');
+  return file.existsSync() ? jsonDecode(file.readAsStringSync()) : fixture(name);
+}
+
 typedef Handler = Object? Function(http.Request request);
 
 /// An in-memory API: routes `METHOD /path` (under `/api/v1`, without the query) to handlers.
@@ -21,10 +29,11 @@ class FakeBackend {
     final me = signedInAsProvider ? 'me_provider' : 'me_customer';
     routes.addAll({
       'GET /config': (_) => fixture('config'),
-      'GET /categories': (_) => fixture('categories'),
-      'GET /cities/tanger/districts': (_) => fixture('districts'),
-      'GET /providers': (_) => fixture('providers'),
-      'GET /providers/youssef-plomberie': (_) => fixture('provider'),
+      'GET /categories': (r) => localizedFixture('categories', r),
+      'GET /cities': (r) => localizedFixture('cities', r),
+      'GET /cities/tanger/districts': (r) => localizedFixture('districts', r),
+      'GET /providers': (r) => localizedFixture('providers', r),
+      'GET /providers/youssef-plomberie': (r) => localizedFixture('provider', r),
       'GET /providers/youssef-plomberie/reviews': (_) => fixture('provider_reviews'),
       'GET /me': (_) => fixture(me),
       'GET /bookings': (r) => fixture(r.url.queryParameters['scope'] == 'past' ? 'bookings_past' : 'bookings_active'),

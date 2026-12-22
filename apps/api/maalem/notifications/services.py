@@ -1,4 +1,4 @@
-"""Creating notifications from templates in French and Arabic, and delivering them in the
+"""Creating notifications from templates in French, Arabic, English and Spanish, and delivering them in the
 background.
 """
 

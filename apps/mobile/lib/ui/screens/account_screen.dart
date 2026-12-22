@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/models.dart';
+import '../../state/language.dart';
 import '../../state/scope.dart';
 import '../l10n.dart';
 import '../widgets/common.dart';
@@ -223,11 +224,11 @@ class _LanguagePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l;
     return SegmentedButton<String>(
+      showSelectedIcon: false,
       segments: [
-        ButtonSegment(value: 'fr', label: Text(l.languageNamesFr)),
-        ButtonSegment(value: 'ar', label: Text(l.languageNamesAr)),
+        for (final code in LanguageController.supported)
+          ButtonSegment(value: code, label: Text(LanguageController.names[code]!)),
       ],
       selected: {context.language.code},
       onSelectionChanged: (s) => _set(context, s.first),

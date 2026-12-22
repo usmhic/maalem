@@ -27,17 +27,15 @@ Future<void> _loadFont(String family, List<String> files) async {
 Future<void> _loadFonts() async {
   final root = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter';
   final material = '$root/bin/cache/artifacts/material_fonts';
-  final arabic = [
-    '$root/engine/src/flutter/txt/third_party/fonts/NotoNaskhArabic-Regular.ttf',
-    '/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf',
-    '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
-  ].where((f) => File(f).existsSync()).take(1);
   final emoji = ['/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'].where((f) => File(f).existsSync());
-  await _loadFont('Roboto', [
-    for (final w in ['Regular', 'Medium', 'Bold']) '$material/Roboto-$w.ttf',
+  // The app's own fonts, as listed in pubspec.yaml.
+  await _loadFont('Inter', [
+    for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) 'assets/fonts/Inter-$w.ttf',
   ]);
-  // The theme lists these as fallbacks for Arabic text and emoji.
-  await _loadFont('Noto Naskh Arabic', [...arabic]);
+  await _loadFont('IBMPlexSansArabic', [
+    for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) 'assets/fonts/IBMPlexSansArabic-$w.ttf',
+  ]);
+  // The theme falls back to the platform's emoji font for category icons.
   await _loadFont('Noto Color Emoji', [...emoji]);
   await _loadFont('MaterialIcons', ['$material/MaterialIcons-Regular.otf']);
 }
@@ -81,7 +79,8 @@ void main() {
 
   testWidgets('booking to pay', (tester) async {
     final app = await start(tester, signedIn: true);
-    await app.go(tester, '/bookings/MLM-8GHDYF');
+    final ref = (fixture('booking_awaiting_payment')! as Map<String, Object?>)['reference'];
+    await app.go(tester, '/bookings/$ref');
     await _shot(tester, '04-booking-payment');
   });
 
@@ -101,5 +100,22 @@ void main() {
   testWidgets('home in Arabic', (tester) async {
     await start(tester, language: 'ar');
     await _shot(tester, '07-home-ar');
+  });
+
+  testWidgets('home in English', (tester) async {
+    await start(tester, language: 'en');
+    await _shot(tester, '08-home-en');
+  });
+
+  testWidgets('provider in Spanish', (tester) async {
+    final app = await start(tester, language: 'es');
+    await app.go(tester, '/pros/youssef-plomberie');
+    await _shot(tester, '09-provider-es');
+  });
+
+  testWidgets('provider in Arabic', (tester) async {
+    final app = await start(tester, language: 'ar');
+    await app.go(tester, '/pros/youssef-plomberie');
+    await _shot(tester, '10-provider-ar');
   });
 }

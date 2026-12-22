@@ -1,7 +1,12 @@
 <script lang="ts">
+	import '@fontsource-variable/inter/opsz.css';
+	import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+	import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+	import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+	import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 	import '../app.css';
 	import { page } from '$app/state';
-	import { translator } from '#lib/i18n/index.ts';
+	import { LANGUAGES, dir, translator } from '#lib/i18n/index.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -55,11 +60,33 @@
 				<a href="/login">{t('nav.login')}</a>
 				<a class="btn" href="/register">{t('nav.register')}</a>
 			{/if}
-			<form method="post" action="/lang">
-				<input type="hidden" name="lang" value={data.lang === 'ar' ? 'fr' : 'ar'} />
-				<input type="hidden" name="next" value={page.url.pathname + page.url.search} />
-				<button class="btn btn-secondary lang">{t('nav.switchLanguage')}</button>
-			</form>
+			<details class="lang">
+				<summary class="btn btn-secondary" aria-label={t('nav.language')}>
+					<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+						<path
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"
+						/>
+					</svg>
+					{LANGUAGES.find((language) => language.code === data.lang)?.name}
+				</summary>
+				<form method="post" action="/lang" class="lang-menu">
+					<input type="hidden" name="next" value={page.url.pathname + page.url.search} />
+					{#each LANGUAGES as language (language.code)}
+						<button
+							name="lang"
+							value={language.code}
+							lang={language.code}
+							dir={dir(language.code)}
+							aria-current={language.code === data.lang ? 'true' : undefined}
+						>
+							{language.name}
+						</button>
+					{/each}
+				</form>
+			</details>
 		</nav>
 	</div>
 </header>
@@ -71,7 +98,10 @@
 <footer class="footer">
 	<div class="page">
 		<p><strong>Maalem</strong> · {t('footer.tagline')}</p>
-		<p class="muted small">{t('footer.cities')} · {t('footer.openSource')} (AGPL-3.0)</p>
+		<p class="muted small">
+			{t('footer.cities')} ·
+			<a href="https://github.com/usmhic/maalem">{t('footer.openSource')} (AGPL-3.0)</a>
+		</p>
 	</div>
 </footer>
 
@@ -93,7 +123,7 @@
 		z-index: 5;
 		background: rgb(255 255 255 / 92%);
 		backdrop-filter: blur(8px);
-		border-block-end: 1px solid var(--sand-200);
+		border-block-end: 1px solid var(--gray-200);
 	}
 	.inner {
 		inline-size: var(--page);
@@ -141,8 +171,55 @@
 		align-items: center;
 	}
 	.lang {
+		position: relative;
+	}
+	.lang summary {
+		list-style: none;
 		min-block-size: 36px;
 		padding-block: 0.3rem;
+		gap: 0.4rem;
+		cursor: pointer;
+	}
+	.lang summary::-webkit-details-marker {
+		display: none;
+	}
+	.lang-menu {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		margin-block-start: 0.375rem;
+		padding: 0.375rem;
+		background: #fff;
+		border: 1px solid var(--gray-200);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
+	}
+	.lang-menu button {
+		font: inherit;
+		text-align: start;
+		background: none;
+		border: 0;
+		border-radius: calc(var(--radius) - 4px);
+		padding: 0.45rem 0.75rem;
+		color: var(--ink-700);
+		cursor: pointer;
+	}
+	.lang-menu button:hover,
+	.lang-menu button:focus-visible {
+		background: var(--blue-50);
+		color: var(--blue-700);
+	}
+	.lang-menu button[aria-current='true'] {
+		font-weight: 650;
+		color: var(--blue-700);
+	}
+	@media (min-width: 960px) {
+		.lang-menu {
+			position: absolute;
+			inset-inline-end: 0;
+			min-inline-size: 10rem;
+			z-index: 6;
+		}
 	}
 	@media (min-width: 960px) {
 		.menu-toggle {
@@ -159,7 +236,7 @@
 		}
 	}
 	.footer {
-		border-block-start: 1px solid var(--sand-200);
+		border-block-start: 1px solid var(--gray-200);
 		background: #fff;
 		margin-block-start: 2rem;
 	}

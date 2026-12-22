@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { translator } from '#lib/i18n/index.ts';
+	import { LANGUAGES, translator } from '#lib/i18n/index.ts';
 	import { date, mad } from '#lib/format.ts';
 	import FormError from '#lib/components/FormError.svelte';
 	import type { PageProps } from './$types';
@@ -41,8 +41,9 @@
 		<div class="field">
 			<label for="lang">{t('account.language')}</label>
 			<select id="lang" name="preferred_language" value={data.me.preferred_language}>
-				<option value="fr">Français</option>
-				<option value="ar">العربية</option>
+				{#each LANGUAGES as language (language.code)}
+					<option value={language.code}>{language.name}</option>
+				{/each}
 			</select>
 		</div>
 		<button class="btn">{t('common.save')}</button>

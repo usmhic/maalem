@@ -42,6 +42,24 @@ def test_become_professional_and_get_approved(make_user, staff) -> None:
     assert ok(Api().get("/providers"))["count"] == 1
 
 
+def test_professionals_work_in_any_city(make_user, staff) -> None:
+    api = Api(make_user("Salma"))
+    marrakech = {**PROFILE, "display_name": "Salma Ménage", "city": "marrakech", "districts": ["gueliz"]}
+    assert (
+        error_code(api.post("/pro/profile", {**marrakech, "districts": ["malabata"]}), 400)
+        == "unknown_district"
+    )
+    profile = ok(api.post("/pro/profile", marrakech), 201)
+    assert profile["city"]["slug"] == "marrakech" and profile["city"]["country"] == "MA"
+    ok(Api(staff).post(f"/staff/providers/{profile['slug']}/approve"))
+    assert ok(Api().get("/providers", {"city": "marrakech"}))["count"] == 1
+    assert ok(Api().get("/providers", {"city": "tanger"}))["count"] == 0
+    assert (
+        error_code(Api(make_user("Lost")).post("/pro/profile", {**PROFILE, "city": "atlantis"}), 400)
+        == "unknown_city"
+    )
+
+
 def test_profile_rules(make_user) -> None:
     api = Api(make_user("Pro"))
     too_expensive = {**PROFILE, "consultation_price": 50000}

@@ -79,7 +79,11 @@ class _ProviderScreenState extends State<ProviderScreen> {
               children: [
                 _Header(provider: p, onMessage: () => _message(p)),
                 const SizedBox(height: 20),
-                if (p.bio.isNotEmpty) Section(title: l.providerAbout, child: Text(p.bio)),
+                if (p.bio.isNotEmpty)
+                  Section(
+                    title: l.providerAbout,
+                    child: Text(p.bio, textDirection: contentDirection(p.bio)),
+                  ),
                 Section(
                   title: l.providerServices,
                   child: Column(
@@ -97,7 +101,7 @@ class _ProviderScreenState extends State<ProviderScreen> {
                   Section(
                     title: l.kindConsultation,
                     child: Panel(
-                      color: Brand.teal50,
+                      color: Brand.blue50,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -134,12 +138,12 @@ class _ProviderScreenState extends State<ProviderScreen> {
                             child: AspectRatio(
                               aspectRatio: 1,
                               child: item.imageUrl == null
-                                  ? const ColoredBox(color: Brand.sand200)
+                                  ? const ColoredBox(color: Brand.gray200)
                                   : Image.network(
                                       item.imageUrl!,
                                       fit: BoxFit.cover,
                                       semanticLabel: item.caption,
-                                      errorBuilder: (_, _, _) => const ColoredBox(color: Brand.sand200),
+                                      errorBuilder: (_, _, _) => const ColoredBox(color: Brand.gray200),
                                     ),
                             ),
                           );
@@ -199,7 +203,7 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(p.displayName, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                  if (p.headline.isNotEmpty) Text(p.headline),
+                  if (p.headline.isNotEmpty) Text(p.headline, textDirection: contentDirection(p.headline)),
                   const SizedBox(height: 4),
                   Wrap(
                     spacing: 8,
@@ -210,8 +214,8 @@ class _Header extends StatelessWidget {
                         Pill(
                           label: l.commonVerified,
                           icon: Icons.verified_rounded,
-                          background: Brand.teal100,
-                          foreground: Brand.teal700,
+                          background: Brand.blue100,
+                          foreground: Brand.blue700,
                         ),
                       if (p.ratingCount > 0)
                         Row(
@@ -271,7 +275,11 @@ class _ServiceCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(
+                  s.title,
+                  textDirection: contentDirection(s.title),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
                 if (s.description.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),

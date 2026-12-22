@@ -25,7 +25,22 @@
 	<h1>{t('pro.onboardingTitle')}</h1>
 	<p class="muted">{t('pro.onboardingIntro')}</p>
 	<FormError {form} {t} />
+	<form method="get" class="card city-picker" data-sveltekit-noscroll>
+		<div class="field">
+			<label for="city">{t('pro.city')}</label>
+			<select
+				id="city"
+				name="city"
+				value={data.city}
+				onchange={(event) => event.currentTarget.form?.requestSubmit()}
+			>
+				{#each data.cities as c (c.slug)}<option value={c.slug}>{c.name}</option>{/each}
+			</select>
+		</div>
+		<noscript><button class="btn btn-secondary">{t('common.confirm')}</button></noscript>
+	</form>
 	<form method="post" class="card stack">
+		<input type="hidden" name="city" value={data.city} />
 		<ProfileFields
 			{t}
 			{values}
@@ -40,5 +55,13 @@
 <style>
 	.narrow {
 		max-inline-size: 48rem;
+	}
+	.city-picker {
+		display: flex;
+		align-items: end;
+		gap: 0.75rem;
+	}
+	.city-picker .field {
+		flex: 1;
 	}
 </style>

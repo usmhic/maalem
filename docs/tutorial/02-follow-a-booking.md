@@ -42,7 +42,7 @@ curl -s $API/providers/youssef-plomberie | jq '{districts: [.districts[].slug], 
 ```
 
 Youssef fixes leaks (service `1`, a fixed price), installs water heaters, unblocks drains,
-and renovates bathrooms "on quote". Now his free slots for a leak repair:
+and renovates bathrooms "on quote". Now Youssef's free slots for a leak repair:
 
 ```sh
 SERVICE=1
@@ -51,7 +51,7 @@ echo $SLOT
 ```
 
 **Under the hood.** [providers/availability.py](../../apps/api/maalem/providers/availability.py)
-starts from Youssef's weekly hours, removes his bookings and time off, and never offers a
+starts from Youssef's weekly hours, removes the existing bookings and time off, and never offers a
 slot less than two hours from now (`BOOKING_MIN_LEAD_MINUTES`) or more than 60 days ahead.
 Times are stored in UTC and shown in `Africa/Casablanca`.
 
@@ -108,7 +108,7 @@ curl -s $API/bookings -H "Authorization: Bearer $OMAR" -H 'Content-Type: applica
 **Under the hood.** `create_booking()` in
 [bookings/services.py](../../apps/api/maalem/bookings/services.py) locks Youssef's profile row
 before checking the slot, so two requests at the same instant cannot both win. Every error
-has a stable `code` that the web and mobile apps translate into French or Arabic.
+has a stable `code` that the web and mobile apps translate into the user's language.
 
 ## 5. Youssef's phone buzzes
 
@@ -117,15 +117,15 @@ Youssef.
 
 **Under the hood.** The API did not send that email itself. It saved a `Notification` and
 queued a task in PostgreSQL; the **worker** container picked the task up and sent the email
-(and would send a push notification to his phone). Read `notify()` in
-[notifications/services.py](../../apps/api/maalem/notifications/services.py) and the French
-and Arabic texts in [notifications/templates.py](../../apps/api/maalem/notifications/templates.py).
+(and would send a push notification to Youssef's phone). Read `notify()` in
+[notifications/services.py](../../apps/api/maalem/notifications/services.py) and the French,
+Arabic, English and Spanish texts in [notifications/templates.py](../../apps/api/maalem/notifications/templates.py).
 
 🧩 **Why not send the email straight from the request?**
 
 <details><summary>Answer</summary>
 
-A slow or broken mail server would make Amina wait, or fail her booking. The queue keeps
+A slow or broken mail server would make Amina wait, or fail the booking. The queue keeps
 requests fast and retries the slow part elsewhere. It lives in PostgreSQL rather than in
 RabbitMQ or Redis so there is nothing extra to run or back up; see
 [scaling.md](../scaling.md#supporting-services-considered).
@@ -191,15 +191,15 @@ curl -s $API/pro/bookings/$REF -H "Authorization: Bearer $YOUSSEF" | jq '{action
 refuses moves the state machine does not allow and records a `BookingEvent`. The diagram is
 in [architecture.md](../architecture.md#booking-and-payment-flow).
 
-Youssef's 225 dirhams are **held**: they become available once he marks the job done and
+Youssef's 225 dirhams are **held**: they become available once the job is marked done and
 Amina confirms it, or when the dispute window has passed. The **scheduler** container
 checks for that every five minutes (`run_maintenance`).
 
 ## 9. Now see it as people do
 
 - Sign in on <http://localhost:8080> as `amina@demo.maalem.ma` and open **Réservations**:
-  your booking is there, with the same history. Switch to Arabic from the menu and watch the
-  whole page turn right to left.
+  your booking is there, with the same history. Pick العربية in the language menu and watch
+  the whole page turn right to left.
 - Sign in in another browser as `youssef.plombier@demo.maalem.ma` and open the professional
   dashboard.
 - Run the mobile app against your stack: in `apps/mobile`, copy `.env.example` to `.env`,
@@ -218,7 +218,7 @@ with the `curl` commands above: it is the same conversation.
 
 Try these on your own. Each one teaches a part of the system.
 
-1. **Change his mind.** Book another slot as Amina and have Youssef decline it
+1. **A change of mind.** Book another slot as Amina and have Youssef decline it
    (`POST /pro/bookings/{reference}/decline` with `{"reason": "..."}`). Which notification
    does Amina get, and why is there no email for it? (Hint: `EMAIL_KINDS`.)
 2. **Too early?** Book a slot a few days ahead, have Youssef accept it and Amina pay, then try

@@ -40,18 +40,22 @@ class ReviewTile extends StatelessWidget {
               ],
             ),
             if (r.title.isNotEmpty) Text(r.title, style: TextStyle(color: muted, fontSize: 13)),
-            if (r.comment.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(r.comment)),
+            if (r.comment.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(r.comment, textDirection: contentDirection(r.comment)),
+              ),
             if (r.providerReply.isNotEmpty)
               Container(
                 margin: const EdgeInsets.only(top: 8),
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: Brand.teal50, borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: Brand.blue50, borderRadius: BorderRadius.circular(10)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       l.providerReplyFrom,
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Brand.teal900),
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Brand.blue900),
                     ),
                     Text(r.providerReply, style: const TextStyle(color: Brand.ink900)),
                   ],

@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "plomberie",
+    "name": "Plumbing",
+    "description": "Leaks, fixtures, water heaters, pipes",
+    "icon": "plumbing"
+  },
+  {
+    "slug": "electricite",
+    "name": "Electrical",
+    "description": "Faults, panels, sockets, lighting",
+    "icon": "electrical"
+  },
+  {
+    "slug": "climatisation",
+    "name": "Air conditioning",
+    "description": "Installation, servicing and regassing",
+    "icon": "ac"
+  },
+  {
+    "slug": "electromenager",
+    "name": "Appliances",
+    "description": "Washing machines, fridges, ovens",
+    "icon": "appliance"
+  },
+  {
+    "slug": "peinture",
+    "name": "Painting",
+    "description": "Interior and exterior painting",
+    "icon": "painting"
+  },
+  {
+    "slug": "menuiserie",
+    "name": "Carpentry",
+    "description": "Doors, cupboards, made-to-measure furniture",
+    "icon": "carpentry"
+  },
+  {
+    "slug": "maconnerie",
+    "name": "Masonry & tiling",
+    "description": "Small works, zellige, tiling",
+    "icon": "masonry"
+  },
+  {
+    "slug": "aluminium",
+    "name": "Aluminium & glazing",
+    "description": "Windows, verandas, glass",
+    "icon": "aluminium"
+  },
+  {
+    "slug": "serrurerie",
+    "name": "Locksmith",
+    "description": "Door opening, locks",
+    "icon": "locksmith"
+  },
+  {
+    "slug": "etancheite",
+    "name": "Waterproofing",
+    "description": "Roof terraces, leaks",
+    "icon": "waterproofing"
+  },
+  {
+    "slug": "nettoyage",
+    "name": "Cleaning",
+    "description": "Housework, after-works cleaning, carpets",
+    "icon": "cleaning"
+  },
+  {
+    "slug": "jardinage",
+    "name": "Gardening",
+    "description": "Garden upkeep, pruning",
+    "icon": "gardening"
+  },
+  {
+    "slug": "bricolage",
+    "name": "Handyman",
+    "description": "Furniture assembly, fixings",
+    "icon": "handyman"
+  },
+  {
+    "slug": "demenagement",
+    "name": "Moving",
+    "description": "Transport and handling",
+    "icon": "moving"
+  }
+]

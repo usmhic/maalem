@@ -7,9 +7,11 @@ describe('format', () => {
 		expect(mad(25000, 'fr')).toMatch(/250/);
 		expect(mad(25050, 'fr')).toMatch(/250,50/);
 		expect(mad(null, 'fr')).toBe('—');
+		expect(mad(25000, 'en')).toMatch(/250/);
+		expect(mad(25050, 'es')).toMatch(/250,50/);
 	});
 
-	it('converts Tangier local time to an ISO string with offset', () => {
+	it('converts Moroccan local time to an ISO string with offset', () => {
 		expect(localInputToIso('2026-12-20T10:00')).toMatch(/^2026-12-20T10:00:00[+-]\d{2}:\d{2}$/);
 	});
 });
@@ -18,7 +20,10 @@ describe('i18n', () => {
 	it('negotiates the language', () => {
 		expect(negotiateLanguage(undefined, 'ar-MA,fr;q=0.8')).toBe('ar');
 		expect(negotiateLanguage('fr', 'ar')).toBe('fr');
-		expect(negotiateLanguage(undefined, 'en-US')).toBe('fr');
+		expect(negotiateLanguage(undefined, 'en-US')).toBe('en');
+		expect(negotiateLanguage(undefined, 'es-ES,es;q=0.9')).toBe('es');
+		expect(negotiateLanguage(undefined, 'de-DE')).toBe('fr');
+		expect(negotiateLanguage('en', 'ar')).toBe('en');
 	});
 
 	it('translates with parameters and falls back', () => {
@@ -36,6 +41,9 @@ describe('i18n', () => {
 					? keys(v as object, `${prefix}${k}.`)
 					: [`${prefix}${k}`]
 			);
-		expect(keys(translator('ar').dict).sort()).toEqual(keys(translator('fr').dict).sort());
+		const french = keys(translator('fr').dict).sort();
+		for (const lang of ['ar', 'en', 'es'] as const) {
+			expect(keys(translator(lang).dict).sort()).toEqual(french);
+		}
 	});
 });

@@ -2,9 +2,9 @@ import type { Dictionary } from './index';
 
 const ar: Dictionary = {
 	meta: {
-		title: 'معلم · حرفيون ومهنيون موثوقون في طنجة',
+		title: 'معلم · ابحث واحجز وادفع لمهنيين موثوقين بالقرب منك',
 		description:
-			'ابحث واحجز وادفع لمهنيين مستقلين في طنجة: الترصيص، الكهرباء، الصباغة، التكييف والمزيد.'
+			'معلم منصة حرة ومفتوحة المصدر للبحث عن مهنيي الخدمات وحجزهم والدفع لهم في كل أنحاء المغرب: الترصيص، الكهرباء، الصباغة، التكييف والمزيد.'
 	},
 	nav: {
 		search: 'ابحث عن مهني',
@@ -17,10 +17,12 @@ const ar: Dictionary = {
 		login: 'تسجيل الدخول',
 		register: 'إنشاء حساب',
 		logout: 'تسجيل الخروج',
-		switchLanguage: 'Français',
+		language: 'اللغة',
 		menu: 'القائمة'
 	},
 	common: {
+		// Punctuation before a value: French puts a space before the colon.
+		colon: ':',
 		save: 'حفظ',
 		cancel: 'إلغاء',
 		back: 'رجوع',
@@ -63,10 +65,11 @@ const ar: Dictionary = {
 	},
 	kind: { service: 'خدمة', consultation: 'استشارة' },
 	home: {
-		title: 'مهنيون موثوقون بالقرب منك في طنجة',
-		subtitle: 'رصاصون، كهربائيون، صباغون، تقنيون… قارن واحجز وادفع بأمان.',
+		title: 'مهنيون موثوقون بالقرب منك',
+		subtitle: 'رصاصون، كهربائيون، صباغون، تقنيون… في كل أنحاء المغرب. قارن واحجز وادفع بأمان.',
 		searchPlaceholder: 'مثال: تسرب الماء، مكيف، صباغة…',
 		searchButton: 'بحث',
+		cities: 'معلم في مدينتك',
 		categories: 'الخدمات الأكثر طلبا',
 		topPros: 'مهنيون موصى بهم',
 		how: 'كيف تعمل المنصة',
@@ -77,12 +80,14 @@ const ar: Dictionary = {
 		step3: 'ادفع بأمان',
 		step3Text: 'يظهر الثمن الإجمالي قبل الدفع، ولا يتوصل المهني بأجره إلا بعد إنجاز العمل.',
 		becomePro: 'هل أنت حرفي أو تقني؟',
-		becomeProText: 'أنشئ ملفك مجانا، حدد أثمنتك واستقبل طلبات الزبناء في طنجة.',
+		becomeProText: 'أنشئ ملفك مجانا، حدد أثمنتك واستقبل طلبات الزبناء في مدينتك.',
 		becomeProCta: 'انضم كمهني إلى معلم'
 	},
 	search: {
 		title: 'ابحث عن مهني',
 		category: 'الخدمة',
+		city: 'المدينة',
+		allCities: 'كل المغرب',
 		allCategories: 'جميع الخدمات',
 		district: 'الحي',
 		allDistricts: 'كل المدينة',
@@ -264,6 +269,7 @@ const ar: Dictionary = {
 		onboardingTitle: 'انضم كمهني إلى معلم',
 		onboardingIntro: 'قدّم نشاطك. يتحقق فريقنا من كل ملف قبل نشره.',
 		displayName: 'الاسم المعروض (أنت أو مقاولتك)',
+		city: 'مدينتك',
 		headline: 'عنوان مختصر',
 		bio: 'تقديم',
 		categories: 'مهنك',
@@ -444,12 +450,14 @@ const ar: Dictionary = {
 		image_too_large: 'الصورة كبيرة جدا (5 ميغا كحد أقصى).',
 		too_many_requests: 'محاولات كثيرة. انتظر قليلا.',
 		invalid_availability: 'فترات غير صحيحة أو متداخلة.',
-		category_not_in_profile: 'أضف هذه المهنة إلى ملفك أولا.'
+		category_not_in_profile: 'أضف هذه المهنة إلى ملفك أولا.',
+		unknown_city: 'هذه المدينة غير متوفرة بعد.',
+		unknown_district: 'أحد الأحياء لا ينتمي إلى هذه المدينة.'
 	},
 	footer: {
-		tagline: 'منصة المهنيين المستقلين في طنجة.',
+		tagline: 'منصة للبحث عن مهنيي الخدمات بالقرب منك وحجزهم والدفع لهم.',
 		openSource: 'برنامج حر',
-		cities: 'متوفر حاليا في طنجة، وقريبا في مدن مغربية أخرى.'
+		cities: 'في كل أنحاء المغرب، مدينة بعد مدينة، ومصممة للتوسع أبعد من ذلك.'
 	}
 };
 

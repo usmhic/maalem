@@ -13,11 +13,23 @@ class TimeStampedModel(models.Model):
         abstract = True
 
 
+def localized(obj: object, field: str) -> str:
+    """Value of ``<field>_<language>`` for the current request's language, falling back to French."""
+    from .i18n import current_language
+
+    value = getattr(obj, f"{field}_{current_language()}", "")
+    return str(value or getattr(obj, f"{field}_fr"))
+
+
 class LocalizedNameMixin(models.Model):
-    """French and Arabic names stored side by side; the API picks one per request language."""
+    """Names in French (required), Arabic, English and Spanish, stored side by side; the API
+    picks one per request language and falls back to French when a translation is missing.
+    """
 
     name_fr = models.CharField(max_length=120)
     name_ar = models.CharField(max_length=120)
+    name_en = models.CharField(max_length=120, blank=True, default="")
+    name_es = models.CharField(max_length=120, blank=True, default="")
 
     class Meta:
         abstract = True
@@ -27,6 +39,5 @@ class LocalizedNameMixin(models.Model):
 
     @property
     def name(self) -> str:
-        from .i18n import current_language
-
-        return self.name_ar if current_language() == "ar" and self.name_ar else self.name_fr
+        """Name in the current request's language."""
+        return localized(self, "name")

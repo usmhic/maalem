@@ -1,7 +1,7 @@
 # Scaling and hosting
 
 How Maalem grows from one small server to a setup that can serve every city in Morocco,
-where each part should run, and what it costs. The short version: **keep the modular
+and later other countries, where each part should run, and what it costs. The short version: **keep the modular
 monolith, keep PostgreSQL as the single source of truth, and add machines before adding
 technologies.**
 
@@ -9,6 +9,7 @@ technologies.**
 - [Stage 1: one server](#stage-1-one-server)
 - [Stage 2: split state from compute](#stage-2-split-state-from-compute)
 - [Stage 3: several cities](#stage-3-several-cities)
+- [Beyond Morocco](#beyond-morocco)
 - [Where each service runs](#where-each-service-runs)
 - [Personal data and where it lives](#personal-data-and-where-it-lives)
 - [Supporting services considered](#supporting-services-considered)
@@ -54,7 +55,7 @@ load, and that is cheap reads behind a cache. A single modern server handles the
 
 ## Stage 1: one server
 
-**For:** launch in Tangier, up to a few thousand bookings a day.
+**For:** launch across Morocco's main cities, up to a few thousand bookings a day.
 
 ```mermaid
 flowchart TB
@@ -149,6 +150,39 @@ database (primary, standby and replica) and the number of app servers.
   indexes for fuzzy text before reaching for a search engine.
 
 Cities are rows in the `geo` app, not separate deployments: one platform serves them all.
+The launch data has Casablanca, Rabat, Marrakech, Tangier, Fès and Agadir with their main
+districts; adding a city is a migration or a few clicks in the admin
+([architecture.md](architecture.md#cities-and-countries)).
+
+## Beyond Morocco
+
+Maalem is built so that a second country is mostly configuration and data, not a rewrite.
+
+**Already in place**
+
+- Every city records its country (ISO code) and its own time zone, and availability is
+  computed in the professional's city time zone.
+- The interface speaks French, Arabic, English and Spanish, picks the browser's or phone's
+  language, and the API answers in the language of `Accept-Language`.
+- Payment gateways are pluggable (`PAYMENT_GATEWAYS`), and fees come from policies edited in
+  the admin.
+- Cities and the default city are data and settings (`DEFAULT_CITY`), never code.
+
+**Still Moroccan today**, and what to change when a first city abroad is planned:
+
+| Part | Today | For another country |
+| --- | --- | --- |
+| Currency | One platform currency, MAD (`CURRENCY`) | Run one deployment per country (simplest), or move the currency onto the country and keep amounts per currency |
+| Card payments | CMI, used by Moroccan banks | Add a gateway for that country behind the same interface (for example Stripe or Adyen in Europe) |
+| Payouts | 24-digit Moroccan RIB | A bank account check per country (IBAN in Europe) |
+| Phone numbers | Moroccan format in examples and demo data | Store E.164 numbers (already the case) and validate per country |
+| Personal data | Hosting chosen for Moroccan law 09-08 | Check the destination's rules before moving data; a deployment per country keeps each country's data where its law expects |
+
+**Recommendation:** grow city by city inside Morocco on one platform; open the first
+country abroad as its own deployment of the same code, with its own database, currency and
+gateway. That keeps money and personal data separate by law and needs no change to the
+data model. Move to one multi-country platform only when people need one account across
+countries.
 
 ## Where each service runs
 

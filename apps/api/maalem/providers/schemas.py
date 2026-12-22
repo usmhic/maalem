@@ -180,7 +180,7 @@ class ProviderProfileIn(Schema):
     display_name: str = Field(min_length=2, max_length=120)
     headline: str = Field("", max_length=160)
     bio: str = Field("", max_length=3000)
-    city: str = "tanger"
+    city: str | None = Field(None, description="City slug; the default city when left out")
     categories: list[str] = Field(min_length=1, max_length=8)
     districts: list[str] = Field(default_factory=list)
     years_experience: int = Field(0, ge=0, le=70)

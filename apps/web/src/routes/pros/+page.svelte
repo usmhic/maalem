@@ -24,12 +24,32 @@
 			</select>
 		</div>
 		<div class="field">
-			<label for="district">{t('search.district')}</label>
-			<select id="district" name="district" value={f.district ?? ''}>
-				<option value="">{t('search.allDistricts')}</option>
-				{#each data.districts as d (d.slug)}<option value={d.slug}>{d.name}</option>{/each}
+			<label for="city">{t('search.city')}</label>
+			<select
+				id="city"
+				name="city"
+				value={f.city ?? ''}
+				onchange={(event) => {
+					// The districts belong to the city: reload them for the new one.
+					const form = event.currentTarget.form;
+					const district = form?.elements.namedItem('district');
+					if (district instanceof HTMLSelectElement) district.value = '';
+					form?.requestSubmit();
+				}}
+			>
+				<option value="">{t('search.allCities')}</option>
+				{#each data.cities as c (c.slug)}<option value={c.slug}>{c.name}</option>{/each}
 			</select>
 		</div>
+		{#if data.districts.length}
+			<div class="field">
+				<label for="district">{t('search.district')}</label>
+				<select id="district" name="district" value={f.district ?? ''}>
+					<option value="">{t('search.allDistricts')}</option>
+					{#each data.districts as d (d.slug)}<option value={d.slug}>{d.name}</option>{/each}
+				</select>
+			</div>
+		{/if}
 		<div class="field">
 			<label for="sort">{t('search.sort')}</label>
 			<select id="sort" name="sort" value={f.sort}>
