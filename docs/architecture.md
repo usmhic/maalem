@@ -122,3 +122,8 @@ are stored in UTC and shown in `Africa/Casablanca`.
 - **Payments confirmed only by the gateway's signed callback**, never by the browser.
 - **Pluggable gateways, push and storage**: CMI and sandbox gateways, a logging push
   backend to replace with FCM, APNs or UnifiedPush, and any S3-compatible bucket for uploads.
+
+## Growing
+
+How this design scales from one server to many cities, where each service should be hosted,
+what it costs, and which technologies we chose not to add yet: [scaling.md](scaling.md).
