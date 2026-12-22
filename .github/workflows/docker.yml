@@ -7,7 +7,7 @@ name: Docker images
 #   tag vX.Y.Z    -> X.Y.Z, X.Y, latest, sha-<commit>  (linux/amd64 and linux/arm64)
 #   push to main  -> main, sha-<commit>                (linux/amd64)
 #
-# Pull requests and dev publish nothing; the CI workflow builds and tests the
+# Pull requests publish nothing; the CI workflow builds and tests the
 # images there. Layers are cached in GitHub Actions, shared with CI.
 on:
   push:

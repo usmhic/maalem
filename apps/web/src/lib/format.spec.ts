@@ -11,7 +11,7 @@ describe('format', () => {
 		expect(mad(25050, 'es')).toMatch(/250,50/);
 	});
 
-	it('converts Tangier local time to an ISO string with offset', () => {
+	it('converts Moroccan local time to an ISO string with offset', () => {
 		expect(localInputToIso('2026-12-20T10:00')).toMatch(/^2026-12-20T10:00:00[+-]\d{2}:\d{2}$/);
 	});
 });

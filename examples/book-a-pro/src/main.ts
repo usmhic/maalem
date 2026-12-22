@@ -1,5 +1,5 @@
 /**
- * Book a plumber in Tangier through the Maalem API, the way a third-party app would:
+ * Book a plumber through the Maalem API, the way a third-party app would:
  * sign in, search, read the professional's prices and free slots, get a price
  * estimate, then send the booking request.
  *

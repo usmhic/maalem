@@ -109,6 +109,16 @@ python3 tool/capture_fixtures.py http://localhost:8000
 flutter test tool/screenshots --update-goldens
 ```
 
+The web screenshots in `docs/images/web` come from the Docker stack with fresh demo data
+(`docker compose up`, then `seed_demo`), taken by Playwright's own image so nothing needs
+installing, from the repository root:
+
+```sh
+docker run --rm --network host -v "$PWD:/work" -w /work/tools/screenshots \
+  mcr.microsoft.com/playwright:v1.66.0-noble \
+  sh -c 'npm install --no-save playwright@1.66.0 && node web.mjs'
+```
+
 ## Generated files
 
 Some files are generated and checked in. CI fails when they are out of date.
@@ -135,11 +145,12 @@ schema with the code.
 
 ## Adding a text
 
-The web app's dictionaries are `apps/web/src/lib/i18n/fr.ts` and `ar.ts`; the type checker
-requires the same keys in both. The mobile app's are `apps/mobile/lib/l10n/app_fr.arb` and
-`app_ar.arb`. The API stores French and Arabic versions of reference data (categories,
-districts) and notification texts (`maalem/notifications/templates.py`), and answers in
-the language of `Accept-Language`.
+Every text exists in French (the reference), Arabic, English and Spanish. The web app's
+dictionaries are `apps/web/src/lib/i18n/{fr,ar,en,es}.ts`; the type checker and a unit test
+require the same keys in each. The mobile app's are `apps/mobile/lib/l10n/app_{fr,ar,en,es}.arb`.
+The API stores the four versions of reference data (categories, cities, districts) and of
+notification texts (`maalem/notifications/templates.py`), and answers in the language of
+`Accept-Language`, falling back to French.
 
 ## Debugging
 

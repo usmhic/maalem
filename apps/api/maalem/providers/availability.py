@@ -1,7 +1,7 @@
 """Time-slot computation.
 
 Working hours are weekly rules in the provider's city timezone (Africa/Casablanca
-for Tangier, which follows Morocco's Ramadan clock changes through ``zoneinfo``).
+for Moroccan cities, which follows Morocco's Ramadan clock changes through ``zoneinfo``).
 A slot is free when it lies inside a working-hours window, respects the minimum
 booking lead time and overlaps neither a time-off period nor a booking that holds
 the provider's time.

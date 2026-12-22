@@ -15,11 +15,18 @@ First public version.
   time off, search, bookings with quotes, payments through CMI or a sandbox gateway, fee
   policies, earnings and payouts, reviews, messages, notifications, disputes and a back
   office. OpenAPI schema in `openapi/openapi.json`.
-- Web app (SvelteKit) for customers, professionals and staff, in French and Arabic.
+- Web app (SvelteKit) for customers, professionals and staff.
 - Mobile app (Flutter) for Android and iOS, with the customer and professional features of
-  the web app, in French and Arabic.
-- Demo data: `manage.py seed_demo` creates accounts, professionals, bookings in every
-  stage, payments, messages and a review.
+  the web app.
+- Four languages on every client and in the API: French, Arabic (right to left), English and
+  Spanish, with a language menu on the web and a picker in the app.
+- Six Moroccan cities with their districts: Casablanca, Rabat, Marrakech, Tangier, Fès and
+  Agadir. Customers search by city and professionals sign up in theirs; every city records
+  its country and time zone, and `DEFAULT_CITY` sets the city to start from.
+- A blue theme shared by the web and mobile apps, set in Inter and IBM Plex Sans Arabic
+  (bundled with the app, under the SIL Open Font License).
+- Demo data: `manage.py seed_demo` creates accounts, professionals in six cities, bookings
+  in every stage, payments, messages and a review.
 - Docker Compose stack with PostgreSQL, Redis, the API, its task worker and scheduler, the
   web app and Caddy (automatic HTTPS when a domain is set).
 - Example client `examples/book-a-pro`, a typed TypeScript script that books a professional.
@@ -36,7 +43,9 @@ First public version.
 - Optional Docker Compose services: Mailpit (`--profile mail`) to read every email sent, and
   daily database dumps (`--profile backup`).
 - Optional error tracking for the API with Sentry or GlitchTip (`SENTRY_DSN`).
-- A scaling and hosting guide (`docs/scaling.md`), a hands-on tutorial (`docs/tutorial.md`),
-  and `AGENTS.md` for AI coding agents.
+- A scaling and hosting guide (`docs/scaling.md`), including what a first country beyond
+  Morocco needs, a hands-on tutorial (`docs/tutorial/`), and `AGENTS.md` for AI coding agents.
+- Screenshots of the web and mobile apps in all four languages, and the script that takes
+  the web ones (`tools/screenshots`).
 
 [Unreleased]: https://github.com/usmhic/maalem/commits/main

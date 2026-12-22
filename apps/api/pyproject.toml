@@ -1,7 +1,7 @@
 [project]
 name = "maalem-api"
 version = "0.1.0"
-description = "Backend API for Maalem, the local services marketplace for Tangier."
+description = "Backend API for Maalem, the marketplace to find, book and pay local service professionals."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.14"

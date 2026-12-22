@@ -27,7 +27,7 @@ Gunicorn. Django apps under `maalem/`:
 | App | Responsibility |
 | --- | --- |
 | `core` | Shared helpers: auth (JWT), errors, money, phone numbers, references, pagination, management commands |
-| `geo` | Cities and districts (Tangier at launch) |
+| `geo` | Cities (with country and time zone) and their districts |
 | `accounts` | Users, sign-up, sign-in, refresh tokens, profile |
 | `catalog` | Service categories |
 | `providers` | Professional profiles, services, portfolio, weekly hours, time off, availability |
@@ -107,10 +107,38 @@ payments. See `apps/api/maalem/payments/fees.py`.
 
 ## Languages and time
 
-French is the default language and Arabic the second. The API returns names and
-notifications in the language of `Accept-Language`, and errors carry a stable `code` that
-the clients translate. The clients mirror their layouts in Arabic. Times
-are stored in UTC and shown in `Africa/Casablanca`.
+Maalem speaks **French** (the reference and the fallback), **Arabic**, **English** and
+**Spanish**.
+
+- The API returns names (categories, cities, districts) and notifications in the language of
+  `Accept-Language`, and errors carry a stable `code` that the clients translate.
+- The web app picks the `lang` cookie, else the browser's language; the language menu sets
+  the cookie and the account page saves the choice. The mobile app follows the phone's
+  language until the user picks one.
+- Arabic is laid out right to left, with IBM Plex Sans Arabic and taller lines; Latin text
+  uses Inter. Text people write (bios, reviews, messages) keeps the direction of its own
+  letters, so a French bio reads correctly inside the Arabic layout.
+- Times are stored in UTC and shown in the city's time zone (`Africa/Casablanca` for every
+  Moroccan city).
+
+To add a language: add its code to `SUPPORTED_LANGUAGES` (`maalem/core/i18n.py`),
+`LANGUAGES` (settings) and the user's language choices, add `name_<code>` fields with a
+migration, add the texts to `notifications/templates.py`, a dictionary in
+`apps/web/src/lib/i18n/` and an `app_<code>.arb` in the mobile app. Tests check that every
+dictionary has the same keys.
+
+## Cities and countries
+
+A city (`geo.City`) has a slug, names in each language, an ISO country code, a time zone,
+coordinates and an `is_active` switch; its districts (`geo.District`) are where customers
+want the job done and which professionals choose to serve. Clients never hard-code a
+city: they read `GET /cities` and `GET /cities/{slug}/districts`, and `/config` names the
+default city (`DEFAULT_CITY`, Casablanca unless set).
+
+To open a city, add it with its districts in a data migration (see
+`apps/api/maalem/geo/migrations/0006_morocco_cities.py`) or in the admin, then mark it
+active. Searches, bookings and availability work in it at once. What a city in another
+country still needs is in [scaling.md](scaling.md#beyond-morocco).
 
 ## Key decisions
 

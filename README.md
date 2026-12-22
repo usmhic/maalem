@@ -1,22 +1,27 @@
 # Maalem
 
-A local services marketplace for Tangier: customers find independent professionals
-(plumbers, electricians, cleaners, painters…), book them and pay online; professionals
-manage their requests, hours and earnings. In French and Arabic, on the web, Android and iOS.
+**Marketplace to find, book, and pay local service professionals.**
+
+Customers find independent professionals (plumbers, electricians, cleaners, painters…) in
+their city, book them and pay online; professionals manage their requests, hours and
+earnings. Built for all of Morocco, with six cities at launch and room to grow abroad, in
+French, Arabic, English and Spanish, on the web, Android and iOS. Free and open source.
 
 [![CI](https://github.com/usmhic/maalem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/usmhic/maalem/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
-| Web | Mobile | Arabic |
+| Web | Mobile | Arabic, right to left |
 | --- | --- | --- |
-| ![Search for a professional on the web](docs/images/web/02-search.png) | ![Home screen of the mobile app](docs/images/mobile/01-home.png) | ![Home page in Arabic, right to left](docs/images/web/09-home-ar.png) |
-| ![A booking awaiting the professional's visit](docs/images/web/06-booking.png) | ![Paying for a booking in the mobile app](docs/images/mobile/04-booking-payment.png) | ![Professional dashboard in Arabic](docs/images/web/11-pro-dashboard-ar.png) |
+| ![Home page: search by service and city, and the six cities served](docs/images/web/01-home.png) | ![Home screen of the mobile app with the cities served](docs/images/mobile/01-home.png) | ![Home page in Arabic](docs/images/web/09-home-ar.png) |
+| ![Searching professionals in Marrakesh, in English](docs/images/web/13-search-city-en.png) | ![A professional's page in the app, in Spanish](docs/images/mobile/09-provider-es.png) | ![Professional dashboard in Arabic](docs/images/web/11-pro-dashboard-ar.png) |
 
-More screenshots: [web](docs/images/web) and [mobile](docs/images/mobile).
+More screenshots: [web](docs/images/web) (15) and [mobile](docs/images/mobile) (10), taken
+from the demo data by [tools/screenshots](tools/screenshots/web.mjs) and
+[the app's screenshot test](apps/mobile/tool/screenshots/screenshots_test.dart).
 
 ## Features
 
-- **Customers** search professionals by service, district, price and rating, see their
+- **Customers** search professionals by service, city, district, price and rating, see their
   services, reviews and free slots, book a visit or a consultation, pay online, message the
   professional, follow the booking, leave a review and open a dispute.
 - **Professionals** go through onboarding, publish fixed, hourly, per m² or on-quote services,
@@ -26,7 +31,13 @@ More screenshots: [web](docs/images/web) and [mobile](docs/images/mobile).
   and the Django admin.
 - **Payments** through the CMI gateway used by Moroccan banks, or a sandbox gateway for
   development and staging. Fees and commissions come from policies editable in the admin.
-- **Two languages**: French and Arabic, with right-to-left layouts, on every client.
+- **All of Morocco**: Casablanca, Rabat, Marrakech, Tangier, Fès and Agadir at launch, each
+  with its districts. Cities are data with their own country and time zone, so a new city,
+  or a first one abroad, needs no code ([how](docs/scaling.md#beyond-morocco)).
+- **Four languages**: French, Arabic (right to left), English and Spanish, on every client
+  and in the API's names and notifications.
+- **One design**: a blue, accessible theme (text contrast of at least 4.5:1) shared by the
+  web and mobile apps, set in Inter and IBM Plex Sans Arabic.
 - **One API** (OpenAPI 3) shared by the web app, the mobile app and third-party clients.
 
 ## Quick start with Docker
@@ -52,7 +63,8 @@ Every demo account uses the password `maalem-demo`:
 | Account | Role |
 | --- | --- |
 | `amina@demo.maalem.ma`, `omar@demo.maalem.ma` | Customers |
-| `youssef.plombier@demo.maalem.ma`, `karim.elec@demo.maalem.ma`, `salma.clean@demo.maalem.ma`, `hamid.peinture@demo.maalem.ma` | Professionals |
+| `youssef.plombier@demo.maalem.ma`, `karim.elec@demo.maalem.ma`, `hamid.peinture@demo.maalem.ma` | Professionals in Tangier |
+| `rachid.froid@`, `nadia.jardins@`, `salma.clean@`, `driss.zellige@`, `ayoub.menuiserie@demo.maalem.ma` | Professionals in Casablanca, Rabat, Marrakech, Fès and Agadir |
 | `staff@demo.maalem.ma` | Staff (back office and `/admin/`) |
 
 The demo uses the sandbox payment gateway, whose checkout page lets you approve or refuse
@@ -118,6 +130,7 @@ examples/
 openapi/         openapi.json, exported from the API; the clients' types are generated from it
 deploy/          Caddyfile for the reverse proxy in docker-compose.yml
 docs/            Tutorial, architecture, scaling, configuration, deployment, development and API guides
+tools/           Maintenance scripts (web screenshots)
 .github/         CI and release workflows, Dependabot, issue and pull request templates
 AGENTS.md        Commands, rules and code map for AI coding agents (CLAUDE.md points to it)
 ```
@@ -133,8 +146,8 @@ from [.env.example](.env.example). Every variable is listed in
 ## Documentation
 
 - [Tutorial](docs/tutorial/README.md): run the platform, follow one booking, make your first change
-- [Architecture](docs/architecture.md): components, booking and payment flow, key decisions
-- [Scaling and hosting](docs/scaling.md): growth stages, where each service runs, costs, optional services
+- [Architecture](docs/architecture.md): components, booking and payment flow, languages, cities, key decisions
+- [Scaling and hosting](docs/scaling.md): growth stages, where each service runs, costs, going beyond Morocco
 - [Configuration](docs/configuration.md): every environment variable
 - [Deployment](docs/deployment.md): Docker images, Compose on a server, backups, upgrades
 - [Development](docs/development.md): setup, checks, tests, generated files
@@ -153,3 +166,12 @@ Please report vulnerabilities privately as
 
 Maalem is free software under the [GNU Affero General Public License v3.0 or later](LICENSE).
 If you run a modified version as a service, you must offer its source code to its users.
+
+## Built with
+
+[Django](https://www.djangoproject.com/) and [Django Ninja](https://django-ninja.dev/),
+[PostgreSQL](https://www.postgresql.org/), [SvelteKit](https://svelte.dev/docs/kit),
+[Flutter](https://flutter.dev/), [Caddy](https://caddyserver.com/) and
+[Mailpit](https://mailpit.axllent.org/), with the [Inter](https://rsms.me/inter/) and
+[IBM Plex Sans Arabic](https://github.com/IBM/plex) typefaces (SIL Open Font License).
+Thank you to everyone who maintains them.
