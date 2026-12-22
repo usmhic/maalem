@@ -1,10 +1,10 @@
 """Demo data for local development and staging. Refuses to run in production.
 
 Creates a staff account, two customers and approved professionals with services
-and weekly hours, spread over several Moroccan cities. Unless ``--no-activity`` is given, it also creates bookings in
-several states (a request waiting for an answer, one waiting for payment, a
-confirmed job and a finished, paid and reviewed one), with messages, so every
-screen of the apps has something to show. Every demo account uses the password
+and weekly hours, spread over several Moroccan cities. Unless ``--no-activity`` is
+given, it also creates bookings in several states (a request waiting for an
+answer, one waiting for payment, a confirmed job and a finished, paid and reviewed
+one), with messages, so every screen of the apps has something to show. Every demo account uses the password
 given with ``--password`` (default: ``maalem-demo``). Running it again changes nothing.
 """
 
