@@ -76,10 +76,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Section(
-                            title: l.homeCategories,
-                            child: _CategoryGrid(categories: categories),
-                          ),
-                          Section(
                             title: l.homeCities,
                             child: Wrap(
                               spacing: 8,
@@ -92,6 +88,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                               ],
                             ),
+                          ),
+                          Section(
+                            title: l.homeCategories,
+                            child: _CategoryGrid(categories: categories),
                           ),
                           Section(
                             title: l.homeTopPros,
@@ -222,7 +222,7 @@ class _CategoryGrid extends StatelessWidget {
                 child: InkWell(
                   onTap: () => context.push('/pros?category=${c.slug}'),
                   child: Padding(
-                    padding: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -234,7 +234,12 @@ class _CategoryGrid extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           // A tight line height keeps two lines of Arabic inside the tile.
-                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, height: 1.35),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                            letterSpacing: -0.1,
+                          ),
                         ),
                       ],
                     ),

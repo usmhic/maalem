@@ -28,7 +28,7 @@
 			</div>
 		</div>
 	</div>
-	{#if provider.headline}<p class="small">{provider.headline}</p>{/if}
+	{#if provider.headline}<p class="small" dir="auto">{provider.headline}</p>{/if}
 	<div class="chips">
 		{#each provider.categories as category (category.slug)}
 			<span class="badge">{ICONS[category.icon] ?? '🔧'} {category.name}</span>
@@ -42,7 +42,7 @@
 	</div>
 	{#if provider.accepts_consultations}
 		<span class="small muted">
-			{t('kind.consultation')} :
+			{t('kind.consultation')}{t('common.colon')}
 			{provider.consultation_price ? mad(provider.consultation_price, t.lang) : t('common.free')}
 		</span>
 	{/if}

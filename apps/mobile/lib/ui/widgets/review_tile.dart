@@ -40,7 +40,11 @@ class ReviewTile extends StatelessWidget {
               ],
             ),
             if (r.title.isNotEmpty) Text(r.title, style: TextStyle(color: muted, fontSize: 13)),
-            if (r.comment.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(r.comment)),
+            if (r.comment.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(r.comment, textDirection: contentDirection(r.comment)),
+              ),
             if (r.providerReply.isNotEmpty)
               Container(
                 margin: const EdgeInsets.only(top: 8),

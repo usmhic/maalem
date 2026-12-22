@@ -78,7 +78,7 @@
 
 		<section class="card stack-sm">
 			<h2>{t('bookings.description')}</h2>
-			<p style="white-space: pre-line">{b.description}</p>
+			<p style="white-space: pre-line" dir="auto">{b.description}</p>
 			{#if b.provider_note}
 				<h3>{t('bookings.providerNote')}</h3>
 				<p style="white-space: pre-line">{b.provider_note}</p>
@@ -104,7 +104,7 @@
 							<strong>{t('bookings.quoteFrom', { title: quote.title })}</strong>
 							<span class="badge">{quote.status}</span>
 						</div>
-						{#if quote.description}<p class="small">{quote.description}</p>{/if}
+						{#if quote.description}<p class="small" dir="auto">{quote.description}</p>{/if}
 						<dl class="summary small">
 							<dt>{t('book.price')}</dt>
 							<dd>{mad(quote.amount, data.lang)}</dd>

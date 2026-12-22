@@ -55,6 +55,7 @@ class ProviderTile extends StatelessWidget {
                     if (p.headline.isNotEmpty)
                       Text(
                         p.headline,
+                        textDirection: contentDirection(p.headline),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: muted),

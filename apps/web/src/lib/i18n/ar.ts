@@ -21,6 +21,8 @@ const ar: Dictionary = {
 		menu: 'القائمة'
 	},
 	common: {
+		// Punctuation before a value: French puts a space before the colon.
+		colon: ':',
 		save: 'حفظ',
 		cancel: 'إلغاء',
 		back: 'رجوع',

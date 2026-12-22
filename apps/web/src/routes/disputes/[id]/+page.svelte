@@ -22,7 +22,7 @@
 	</section>
 	{#if d.status === 'resolved'}
 		<section class="alert">
-			<strong>{t('disputes.resolution')} :</strong>
+			<strong>{t('disputes.resolution')}{t('common.colon')}</strong>
 			{t(`disputes.${d.resolution}`)}
 			{#if d.refund_amount}({mad(d.refund_amount, data.lang)}){/if}
 			{#if d.resolution_note}<p>{d.resolution_note}</p>{/if}

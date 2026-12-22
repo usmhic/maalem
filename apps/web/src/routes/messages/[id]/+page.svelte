@@ -18,7 +18,7 @@
 	<ol class="list messages" aria-live="polite">
 		{#each data.messages as m (m.id)}
 			<li class="bubble" class:mine={m.mine}>
-				<p>{m.body}</p>
+				<p dir="auto">{m.body}</p>
 				<span class="small muted num">{dateTime(m.created_at, data.lang)}</span>
 			</li>
 		{/each}

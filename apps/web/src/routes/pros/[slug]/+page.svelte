@@ -30,7 +30,7 @@
 				{/if}
 				<div class="stack-sm">
 					<h1>{p.display_name}</h1>
-					{#if p.headline}<p class="muted">{p.headline}</p>{/if}
+					{#if p.headline}<p class="muted" dir="auto">{p.headline}</p>{/if}
 					<div class="row">
 						<Stars value={p.rating_avg} count={p.rating_count} newLabel={t('common.newPro')} />
 						{#if p.is_verified}<span class="badge badge-success">
@@ -54,9 +54,10 @@
 		{#if p.bio}
 			<section class="card">
 				<h2>{t('provider.about')}</h2>
-				<p style="white-space: pre-line">{p.bio}</p>
+				<p style="white-space: pre-line" dir="auto">{p.bio}</p>
 				{#if p.languages.length}<p class="small muted">
-						{t('provider.languages')} : {p.languages.join(', ').toUpperCase()}
+						{t('provider.languages')}{t('common.colon')}
+						{p.languages.map((code) => t(`languageNames.${code}`)).join(', ')}
 					</p>{/if}
 			</section>
 		{/if}
@@ -67,8 +68,8 @@
 				{#each p.services as s (s.id)}
 					<li class="service spread">
 						<div>
-							<strong>{s.title}</strong>
-							{#if s.description}<p class="small muted">{s.description}</p>{/if}
+							<strong dir="auto">{s.title}</strong>
+							{#if s.description}<p class="small muted" dir="auto">{s.description}</p>{/if}
 							<span class="small muted">
 								≈ {t('common.minutes', { n: s.estimated_duration_minutes })}
 							</span>
@@ -114,11 +115,11 @@
 					</div>
 					<Stars value={review.rating} />
 					<span class="small muted">{review.service_title}</span>
-					{#if review.comment}<p>{review.comment}</p>{/if}
+					{#if review.comment}<p dir="auto">{review.comment}</p>{/if}
 					{#if review.provider_reply}
 						<blockquote class="small">
-							<strong>{t('provider.replyFrom')} :</strong>
-							{review.provider_reply}
+							<strong>{t('provider.replyFrom')}{t('common.colon')}</strong>
+							<span dir="auto">{review.provider_reply}</span>
 						</blockquote>
 					{/if}
 				</article>
@@ -178,7 +179,7 @@
 				</tbody>
 			</table>
 			<p class="small">
-				<strong>{t('provider.districts')} :</strong>
+				<strong>{t('provider.districts')}{t('common.colon')}</strong>
 				{p.districts.length ? p.districts.map((d) => d.name).join(', ') : t('provider.wholeCity')}
 			</p>
 		</section>

@@ -79,7 +79,11 @@ class _ProviderScreenState extends State<ProviderScreen> {
               children: [
                 _Header(provider: p, onMessage: () => _message(p)),
                 const SizedBox(height: 20),
-                if (p.bio.isNotEmpty) Section(title: l.providerAbout, child: Text(p.bio)),
+                if (p.bio.isNotEmpty)
+                  Section(
+                    title: l.providerAbout,
+                    child: Text(p.bio, textDirection: contentDirection(p.bio)),
+                  ),
                 Section(
                   title: l.providerServices,
                   child: Column(
@@ -199,7 +203,7 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(p.displayName, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-                  if (p.headline.isNotEmpty) Text(p.headline),
+                  if (p.headline.isNotEmpty) Text(p.headline, textDirection: contentDirection(p.headline)),
                   const SizedBox(height: 4),
                   Wrap(
                     spacing: 8,
@@ -271,7 +275,11 @@ class _ServiceCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(
+                  s.title,
+                  textDirection: contentDirection(s.title),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
                 if (s.description.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),

@@ -23,11 +23,11 @@
 						<span class="small muted num">{date(r.created_at, data.lang)}</span>
 					</div>
 					<a class="small" href="/bookings/{r.booking_reference}">{r.booking_title}</a>
-					{#if r.comment}<p>{r.comment}</p>{/if}
+					{#if r.comment}<p dir="auto">{r.comment}</p>{/if}
 					{#if r.provider_reply}
 						<blockquote class="reply small">
 							<strong>{t('provider.replyFrom')}</strong>
-							<p>{r.provider_reply}</p>
+							<p dir="auto">{r.provider_reply}</p>
 							{#if r.replied_at}<span class="muted">
 									{t('proArea.repliedOn', { date: date(r.replied_at, data.lang) })}
 								</span>{/if}

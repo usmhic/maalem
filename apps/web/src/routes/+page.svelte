@@ -108,6 +108,8 @@
 	.search select {
 		flex: 0 1 12rem;
 		border: 0;
+		color: var(--ink-900);
+		background-color: #fff;
 	}
 	.search .btn {
 		background: #fff;

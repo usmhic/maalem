@@ -1,7 +1,13 @@
+import 'package:intl/intl.dart' show Bidi;
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme.dart';
 import '../l10n.dart';
+
+/// The direction of text that people wrote themselves (a bio, a review, a message), taken from
+/// its own letters: a French bio reads left to right even when the app is in Arabic.
+TextDirection contentDirection(String text) =>
+    Bidi.detectRtlDirectionality(text) ? TextDirection.rtl : TextDirection.ltr;
 
 /// Shows a spinner, an error with a retry button, or [builder]'s content.
 class AsyncBody<T> extends StatelessWidget {
