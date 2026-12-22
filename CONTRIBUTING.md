@@ -6,6 +6,23 @@ before you spend time on it.
 
 By taking part you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
+## New here?
+
+Start with the [tutorial](docs/tutorial/README.md): in an afternoon you run the platform,
+follow one booking from search to payment, and make your first change through the API, the
+web app and the tests.
+
+## Using AI tools
+
+You are welcome to. [AGENTS.md](AGENTS.md) gives coding agents (and people) the commands,
+rules and map they need; Claude Code reads it through [CLAUDE.md](CLAUDE.md) and GitHub
+Copilot through [.github/copilot-instructions.md](.github/copilot-instructions.md).
+
+- You are responsible for what you submit: review it, run the checks, and make sure you
+  understand every line.
+- Say in the pull request when an AI tool wrote a substantial part of the change.
+- Never paste secrets, real personal data or private information into a prompt.
+
 ## Set up
 
 Follow [docs/development.md](docs/development.md). In short:

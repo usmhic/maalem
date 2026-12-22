@@ -19,6 +19,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "pyjwt>=2.15.1",
     "redis>=8.2.1",
+    "sentry-sdk[django]>=3.1",
     "tzdata>=2026.6",
     "whitenoise>=6.12.0",
 ]
