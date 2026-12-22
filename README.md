@@ -66,22 +66,30 @@ a payment. To run the stack on a server with a domain name and HTTPS, see
 | Python and [uv](https://docs.astral.sh/uv/) | 3.14, uv 0.11+ | API |
 | PostgreSQL | 17 | API (Redis is optional) |
 | Node.js and pnpm | 24 (`.nvmrc`), pnpm 11 | Web app, example |
-| Flutter | 3.50 (Dart 3.14) | Mobile app |
+| Flutter | 3.50 (Dart 3.14), JDK 21 for Android | Mobile app |
 
 ```sh
 make install      # every app's dependencies
 docker run -d --name maalem-postgres -p 5432:5432 \
   -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:17-alpine   # or your own PostgreSQL
+```
 
+Then, each in its own terminal from the repository root:
+
+```sh
 cd apps/api && cp .env.example .env
 uv run python manage.py migrate && uv run python manage.py seed_demo
 uv run python manage.py runserver          # API on http://localhost:8000/api/v1/docs
+```
 
+```sh
 cd apps/web && cp .env.example .env
 pnpm dev                                   # web app on http://localhost:5173
+```
 
-cd apps/mobile
-flutter run --dart-define=API_URL=http://10.0.2.2:8000   # Android emulator
+```sh
+cd apps/mobile && cp .env.example .env     # API_URL for the Android emulator
+flutter run --dart-define-from-file=.env
 ```
 
 The same checks as CI, from the repository root:
@@ -111,9 +119,10 @@ docs/            Architecture, configuration, deployment, development and API gu
 
 ## Configuration
 
-The API reads its settings from environment variables, the web app needs `API_URL` and
-`ORIGIN`, and the mobile app takes `API_URL` at build time. Docker Compose reads a root
-`.env` file; start from [.env.example](.env.example). Every variable is listed in
+Settings come from environment variables. Each app has a commented `.env.example` to copy
+to `.env` for local development ([API](apps/api/.env.example), [web](apps/web/.env.example),
+[mobile](apps/mobile/.env.example)), and Docker Compose reads a root `.env` that starts
+from [.env.example](.env.example). Every variable is listed in
 [docs/configuration.md](docs/configuration.md).
 
 ## Documentation

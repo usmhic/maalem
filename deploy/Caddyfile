@@ -2,7 +2,7 @@
 # API, the payment pages, the admin and uploaded files.
 #
 # SITE_ADDRESS is ":80" by default (plain HTTP on the published port). Set it to
-# a domain name, such as "maalem.example.ma", and Caddy gets a TLS certificate
+# a domain name, such as "maalem.example.com", and Caddy gets a TLS certificate
 # for it automatically (ports 80 and 443 must reach this machine).
 {$SITE_ADDRESS::80} {
 	encode zstd gzip

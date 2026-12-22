@@ -20,6 +20,13 @@ its screens, so a notification's link opens the matching screen.
 
 ```sh
 flutter pub get
+cp .env.example .env                       # then edit API_URL if needed
+flutter run --dart-define-from-file=.env
+```
+
+Or set each value on the command line:
+
+```sh
 flutter run --dart-define=API_URL=http://10.0.2.2:8000     # Android emulator
 flutter run --dart-define=API_URL=http://localhost:8000    # iOS simulator
 ```
@@ -81,8 +88,8 @@ Texts come from the web app's dictionaries; add a key to both `app_fr.arb` and
 ## Release builds
 
 ```sh
-flutter build appbundle --dart-define=API_URL=https://api.example.ma --dart-define=WEB_URL=https://example.ma
-flutter build ipa --dart-define=API_URL=https://api.example.ma --dart-define=WEB_URL=https://example.ma
+flutter build appbundle --dart-define=API_URL=https://maalem.example.com --dart-define=WEB_URL=https://maalem.example.com
+flutter build ipa --dart-define=API_URL=https://maalem.example.com --dart-define=WEB_URL=https://maalem.example.com
 ```
 
 Android release signing reads `android/key.properties` (never commit it):
