@@ -1,3 +1,4 @@
+// Professional's earnings, payouts and payout requests.
 import { perform, unwrap } from '#lib/server/api.ts';
 import type { Actions, PageServerLoad } from './$types';
 

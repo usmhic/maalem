@@ -1,3 +1,4 @@
+// Search page: professionals filtered by category, district, price, rating and more.
 import { unwrap } from '#lib/server/api.ts';
 import type { PageServerLoad } from './$types';
 

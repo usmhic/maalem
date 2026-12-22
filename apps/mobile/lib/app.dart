@@ -9,6 +9,7 @@ import 'state/session.dart';
 import 'theme.dart';
 import 'ui/l10n.dart';
 
+/// Root widget: theme, French and Arabic localisation (right to left in Arabic) and routes.
 class MaalemApp extends StatefulWidget {
   const MaalemApp({super.key, required this.api, required this.session, required this.language, this.router});
 

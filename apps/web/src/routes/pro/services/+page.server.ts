@@ -1,3 +1,4 @@
+// Professional's services: adding, editing and removing them.
 import { formValues, perform, toCentimes, unwrap } from '#lib/server/api.ts';
 import type { components } from '#lib/api/schema.ts';
 import type { Actions, PageServerLoad } from './$types';

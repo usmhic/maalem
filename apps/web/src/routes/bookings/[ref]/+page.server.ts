@@ -1,3 +1,4 @@
+// One booking, and every action on it: paying, cancelling, confirming, reviewing, disputing, answering quotes, and the professional's accept, decline, start, complete and quote.
 import { redirect } from '@sveltejs/kit';
 import {
 	failWith,

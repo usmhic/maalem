@@ -1,3 +1,4 @@
+// Home page: service categories and featured professionals.
 import { unwrap } from '#lib/server/api.ts';
 import type { PageServerLoad } from './$types';
 

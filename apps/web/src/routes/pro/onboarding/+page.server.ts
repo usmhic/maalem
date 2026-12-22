@@ -1,3 +1,4 @@
+// Becoming a professional: creates the profile, which staff then review.
 import { redirect } from '@sveltejs/kit';
 import { failWith } from '#lib/server/api.ts';
 import { profileBody, profileOptions } from '#lib/server/pro.ts';

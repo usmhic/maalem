@@ -1,3 +1,4 @@
+// Environment variables the server reads at runtime (see docs/configuration.md).
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({

@@ -11,6 +11,8 @@ import '../l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/review_tile.dart';
 
+/// A professional's public profile: services and prices, portfolio, reviews, and buttons to
+/// book or send a message.
 class ProviderScreen extends StatefulWidget {
   const ProviderScreen({super.key, required this.slug});
 

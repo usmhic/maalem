@@ -1,3 +1,4 @@
+// Professional dashboard: figures, profile checklist and the latest requests.
 import { unwrap } from '#lib/server/api.ts';
 import type { PageServerLoad } from './$types';
 

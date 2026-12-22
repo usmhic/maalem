@@ -1,3 +1,4 @@
+// Sign-in page; on success the tokens are kept in HTTP-only cookies.
 import { redirect } from '@sveltejs/kit';
 import { failWith, formValues } from '#lib/server/api.ts';
 import { storeTokens } from '#lib/server/session.ts';
