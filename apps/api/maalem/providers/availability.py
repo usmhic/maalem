@@ -22,6 +22,7 @@ Interval = tuple[datetime, datetime]
 
 
 def provider_timezone(provider: ProviderProfile) -> ZoneInfo:
+    """Time zone of the professional's city."""
     return ZoneInfo(provider.city.timezone)
 
 
@@ -49,6 +50,7 @@ def _windows(provider: ProviderProfile) -> dict[int, list[tuple[time, time]]]:
 
 
 def earliest_start(now: datetime | None = None) -> datetime:
+    """Earliest time a new booking can start, BOOKING_MIN_LEAD_MINUTES from now."""
     return (now or timezone.now()) + timedelta(minutes=settings.BOOKING_MIN_LEAD_MINUTES)
 
 
@@ -59,6 +61,9 @@ def available_slots(
     duration_minutes: int,
     now: datetime | None = None,
 ) -> list[tuple[date, list[datetime]]]:
+    """Free start times for a job of ``duration_minutes``, day by day over ``days`` days from
+    ``start_date``, within the professional's hours and outside their bookings and time off.
+    """
     tz = provider_timezone(provider)
     duration = timedelta(minutes=duration_minutes)
     step = timedelta(minutes=settings.SLOT_STEP_MINUTES)
@@ -86,6 +91,9 @@ def available_slots(
 def is_slot_available(
     provider: ProviderProfile, start: datetime, end: datetime, now: datetime | None = None
 ) -> bool:
+    """Whether a professional can take a job from ``start`` to ``end``: inside the booking window,
+    on one day, within their hours, and clear of their bookings and time off.
+    """
     if start < earliest_start(now):
         return False
     if start > (now or timezone.now()) + timedelta(days=settings.BOOKING_MAX_ADVANCE_DAYS):

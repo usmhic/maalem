@@ -24,8 +24,12 @@ First public version.
   web app and Caddy (automatic HTTPS when a domain is set).
 - Example client `examples/book-a-pro`, a typed TypeScript script that books a professional.
 - CI for the API, web app, mobile app (Android build, iOS build on `main`), the example and
-  the whole Docker stack; Docker images published to GitHub Container Registry on version tags.
+  the whole Docker stack; Docker images (`maalem-api`, `maalem-web`) published to GitHub
+  Container Registry for every release (amd64 and arm64) and every push to `main`, with layer
+  caching shared across workflows.
 - Documentation: architecture, configuration, deployment, development and API guides.
+- Every API endpoint is described in the OpenAPI schema, and the code is documented module
+  by module.
 - A commented `.env.example` for Docker Compose and for each app, the mobile one for
   `flutter run --dart-define-from-file=.env`.
 - One app icon and favicon for every client, drawn from `docs/images/mark.svg`.

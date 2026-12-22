@@ -14,10 +14,14 @@ PAGE_SIZE = 20
 
 
 class PageIn(Schema):
+    """Query parameter for the page number, starting at 1."""
+
     page: int = Field(1, ge=1)
 
 
 class Page[T](Schema):
+    """A page of results with the total number of results."""
+
     items: list[T]
     count: int
 
@@ -25,5 +29,6 @@ class Page[T](Schema):
 def paginate_queryset(
     qs: QuerySet[Any], page: int, serialize: Callable[[Any], Any], page_size: int = PAGE_SIZE
 ) -> dict[str, Any]:
+    """Serialize one page of a queryset and count all of its results."""
     offset = (page - 1) * page_size
     return {"items": [serialize(obj) for obj in qs[offset : offset + page_size]], "count": qs.count()}

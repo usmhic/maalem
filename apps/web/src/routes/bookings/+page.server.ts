@@ -1,3 +1,4 @@
+// The customer's bookings, filtered by status.
 import { requireUser, unwrap } from '#lib/server/api.ts';
 import type { PageServerLoad } from './$types';
 

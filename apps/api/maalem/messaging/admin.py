@@ -1,3 +1,5 @@
+"""Django admin pages for messages."""
+
 from django.contrib import admin
 
 from .models import Conversation

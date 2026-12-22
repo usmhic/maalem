@@ -1,3 +1,5 @@
+"""Customer reviews of completed bookings and professionals' replies."""
+
 from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
@@ -19,6 +21,7 @@ if TYPE_CHECKING:
 
 
 def refresh_provider_rating(provider_id: int) -> None:
+    """Recompute a professional's average rating and review count from their published reviews."""
     stats = Review.objects.filter(provider_id=provider_id, is_published=True).aggregate(
         avg=Avg("rating"), count=Count("id")
     )
@@ -27,6 +30,9 @@ def refresh_provider_rating(provider_id: int) -> None:
 
 
 def create_review(booking: Booking, user: User, rating: int, comment: str = "") -> Review:
+    """Review a completed booking as its customer, once per booking, and update the professional's
+    rating.
+    """
     if booking.customer_id != user.pk:
         raise Forbidden()
     if booking.status != BookingStatus.COMPLETED:
@@ -54,6 +60,7 @@ def create_review(booking: Booking, user: User, rating: int, comment: str = "") 
 
 
 def reply_to_review(review: Review, user: User, reply: str) -> Review:
+    """Publish or replace the professional's reply to a review of them."""
     if review.provider.user_id != user.pk:
         raise Forbidden()
     review.provider_reply = reply

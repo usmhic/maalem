@@ -1,3 +1,5 @@
+"""Request and response schemas of the API for bookings, quotes, estimates and checkout."""
+
 from datetime import datetime
 from typing import Literal
 

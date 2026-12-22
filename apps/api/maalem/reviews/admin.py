@@ -1,3 +1,5 @@
+"""Django admin pages for reviews."""
+
 from django.contrib import admin
 
 from .models import Review

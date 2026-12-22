@@ -1,3 +1,5 @@
+"""Conversations between customers and professionals."""
+
 from django.conf import settings
 from django.db import models
 
@@ -5,6 +7,8 @@ from maalem.core.models import TimeStampedModel
 
 
 class Conversation(TimeStampedModel):
+    """The thread between one customer and one professional, with each side's last read time."""
+
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="conversations"
     )
@@ -23,6 +27,8 @@ class Conversation(TimeStampedModel):
 
 
 class Message(models.Model):
+    """A message in a conversation."""
+
     conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE, related_name="messages")
     sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     body = models.TextField(max_length=2000)

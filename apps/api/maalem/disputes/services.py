@@ -34,10 +34,15 @@ def _data(dispute: Dispute) -> dict[str, object]:
 
 
 def can_view(dispute: Dispute, user: User) -> bool:
+    """Whether ``user`` can see a dispute: staff, or the booking's customer or professional."""
     return user.is_staff or dispute.booking.is_participant(user)
 
 
 def open_dispute(booking: Booking, user: User, reason: str, description: str) -> Dispute:
+    """Open a dispute on a confirmed, in-progress or recently completed booking, as one of its
+    participants. Completed bookings can only be disputed while the professional's earning is
+    still held.
+    """
     with transaction.atomic():
         booking = (
             Booking.objects.select_for_update(of=("self",))
@@ -70,6 +75,7 @@ def open_dispute(booking: Booking, user: User, reason: str, description: str) ->
 
 
 def add_message(dispute: Dispute, user: User, body: str) -> DisputeMessage:
+    """Add a message to an open dispute. The first staff message moves it under review."""
     if not can_view(dispute, user):
         raise Forbidden()
     if dispute.status == DisputeStatus.RESOLVED:
@@ -88,6 +94,9 @@ def add_message(dispute: Dispute, user: User, body: str) -> DisputeMessage:
 def resolve_dispute(
     dispute: Dispute, staff: User, resolution: str, refund_amount: int = 0, note: str = ""
 ) -> Dispute:
+    """Resolve a dispute as staff with a full refund, a partial refund or a release of the
+    payment, and settle the professional's earning to match.
+    """
     if not staff.is_staff:
         raise Forbidden()
     with transaction.atomic():

@@ -1,3 +1,5 @@
+"""Interface every payment gateway implements."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -12,6 +14,8 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True)
 class CallbackResult:
+    """What a gateway callback says about a payment, and the reply the gateway expects."""
+
     payment_reference: str
     verified: bool
     success: bool
@@ -23,11 +27,15 @@ class CallbackResult:
 
 @dataclass(frozen=True)
 class RefundResult:
+    """Outcome of a refund request to a gateway."""
+
     status: str  # one of RefundStatus values
     gateway_reference: str = ""
 
 
 class PaymentGateway(ABC):
+    """A payment gateway: renders the checkout, verifies callbacks and refunds payments."""
+
     code: str
     label: str
 
@@ -45,5 +53,6 @@ class PaymentGateway(ABC):
 
 
 def amount_to_decimal_string(amount: int) -> str:
+    """Format centimes as a decimal amount, like ``150.00``."""
     dirhams, centimes = divmod(amount, 100)
     return f"{dirhams}.{centimes:02d}"

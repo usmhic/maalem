@@ -1,3 +1,4 @@
+// One dispute and its messages; the form adds a message.
 import { failWith, formValues, requireUser, unwrap } from '#lib/server/api.ts';
 import type { Actions, PageServerLoad } from './$types';
 

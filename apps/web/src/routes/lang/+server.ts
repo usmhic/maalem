@@ -1,3 +1,4 @@
+// Switches the interface language (French or Arabic) and remembers it in a cookie.
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 

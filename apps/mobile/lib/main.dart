@@ -9,6 +9,8 @@ import 'config.dart';
 import 'state/language.dart';
 import 'state/session.dart';
 
+/// Starts the app: loads date formats, the saved language and the saved session, then shows
+/// the first screen while the session is restored.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait([initializeDateFormatting('fr_MA'), initializeDateFormatting('ar_MA')]);

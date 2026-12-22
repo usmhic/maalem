@@ -1,3 +1,5 @@
+"""Disputes on bookings, for their customer and professional."""
+
 from datetime import datetime
 
 from django.db.models import Q
@@ -49,6 +51,7 @@ class DisputeOut(Schema):
 
 
 def dispute_dict(dispute: Dispute, user) -> dict[str, object]:
+    """Serialize a dispute for ``user``, with its messages."""
     booking = dispute.booking
     return {
         "id": dispute.pk,
@@ -78,6 +81,7 @@ def dispute_dict(dispute: Dispute, user) -> dict[str, object]:
 
 
 def get_dispute_for(user, dispute_id: int) -> Dispute:
+    """A dispute ``user`` can see. Raises NotFound otherwise."""
     dispute = (
         Dispute.objects.select_related("booking__provider__user", "booking__customer")
         .filter(pk=dispute_id)
@@ -90,6 +94,7 @@ def get_dispute_for(user, dispute_id: int) -> Dispute:
 
 @router.post("/bookings/{reference}/dispute", response={201: DisputeOut}, summary="Open a dispute")
 def open_dispute(request: HttpRequest, reference: str, payload: DisputeIn):
+    """Open a dispute on a booking, as its customer or professional. Staff then review it."""
     user = current_user(request)
     dispute = services.open_dispute(
         get_booking_for(user, reference), user, payload.reason, payload.description
@@ -99,6 +104,7 @@ def open_dispute(request: HttpRequest, reference: str, payload: DisputeIn):
 
 @router.get("/disputes", response=list[DisputeOut], summary="My disputes")
 def list_disputes(request: HttpRequest):
+    """Disputes on the signed-in user's bookings."""
     user = current_user(request)
     qs = Dispute.objects.select_related("booking").filter(
         Q(booking__customer=user) | Q(booking__provider__user=user)
@@ -108,12 +114,14 @@ def list_disputes(request: HttpRequest):
 
 @router.get("/disputes/{dispute_id}", response=DisputeOut, summary="Dispute details")
 def get_dispute(request: HttpRequest, dispute_id: int):
+    """A dispute on one of the signed-in user's bookings, with its messages."""
     user = current_user(request)
     return dispute_dict(get_dispute_for(user, dispute_id), user)
 
 
 @router.post("/disputes/{dispute_id}/messages", response=DisputeOut, summary="Add a message or evidence")
 def post_message(request: HttpRequest, dispute_id: int, payload: DisputeMessageIn):
+    """Add a message or evidence to an open dispute."""
     user = current_user(request)
     dispute = get_dispute_for(user, dispute_id)
     services.add_message(dispute, user, payload.body)

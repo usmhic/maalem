@@ -1,3 +1,5 @@
+"""URLs of uploaded files."""
+
 from io import BytesIO
 
 from django.conf import settings
@@ -12,6 +14,7 @@ MAX_DIMENSION = 1600
 
 
 def absolute_media_url(file: FieldFile | None) -> str | None:
+    """Absolute URL of an uploaded file, whether it is stored on disk or in a bucket, or None."""
     if not file:
         return None
     url: str = file.url

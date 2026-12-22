@@ -137,6 +137,7 @@ def _quote_dict(quote: Quote, booking: Booking) -> dict[str, Any]:
 
 
 def available_actions(booking: Booking, role: str, now=None) -> list[str]:
+    """Actions the user can take on a booking now, given their role and its status."""
     now = now or timezone.now()
     status = booking.status
     earning = getattr(booking, "earning", None)
@@ -182,6 +183,9 @@ def available_actions(booking: Booking, role: str, now=None) -> list[str]:
 
 
 def booking_detail(booking: Booking, user: User) -> dict[str, Any]:
+    """Full view of a booking for one of its participants, with fees, payment, quotes and available
+    actions.
+    """
     from maalem.messaging.models import Conversation
 
     role = _role(booking, user)
@@ -242,6 +246,9 @@ def _base_queryset() -> QuerySet[Booking]:
 
 
 def get_booking_for(user: User, reference: str) -> Booking:
+    """A booking by reference that ``user`` takes part in (or any booking for staff). Raises
+    NotFound otherwise.
+    """
     booking = _base_queryset().filter(reference=reference.upper()).first()
     if booking is None or not (booking.is_participant(user) or user.is_staff):
         raise NotFound("Unknown booking.")
@@ -286,6 +293,9 @@ def _build_request(user: User, payload: BookingDraftIn, *, full: bool) -> servic
 
 @router.post("/estimate", response=EstimateOut, summary="Price preview with fees, before booking")
 def estimate(request: HttpRequest, payload: BookingDraftIn):
+    """Preview the price and fees of a booking request without creating it. Services priced on quote
+    have no price yet.
+    """
     req = _build_request(current_user(request), payload, full=False)
     priced = services.price_request(req)
     fees = (
@@ -309,6 +319,9 @@ def estimate(request: HttpRequest, payload: BookingDraftIn):
 
 @router.post("", response={201: BookingDetailOut}, summary="Request a booking or consultation")
 def create(request: HttpRequest, payload: BookingCreateIn):
+    """Request a service visit or a consultation from a professional at a free time. The
+    professional then accepts or declines it.
+    """
     user = current_user(request)
     if payload.kind == BookingKind.CONSULTATION:
         provider = get_public_provider(payload.provider)
@@ -341,6 +354,7 @@ def _filter(qs: QuerySet[Booking], filters: BookingListFilters) -> QuerySet[Book
 
 @router.get("", response=Page[BookingListOut], summary="My bookings (as a customer)")
 def list_mine(request: HttpRequest, filters: Query[BookingListFilters]):
+    """The signed-in customer's bookings, filtered by status. Paginated."""
     user = current_user(request)
     qs = _filter(_base_queryset().filter(customer=user), filters)
     return paginate_queryset(qs, max(filters.page, 1), lambda b: _list_item(b, user))
@@ -348,12 +362,16 @@ def list_mine(request: HttpRequest, filters: Query[BookingListFilters]):
 
 @router.get("/{reference}", response=BookingDetailOut, summary="Booking details")
 def detail(request: HttpRequest, reference: str):
+    """A booking the signed-in user takes part in."""
     user = current_user(request)
     return booking_detail(get_booking_for(user, reference), user)
 
 
 @router.post("/{reference}/cancel", response=BookingDetailOut, summary="Cancel (customer or professional)")
 def cancel(request: HttpRequest, reference: str, payload: ReasonIn):
+    """Cancel a booking as its customer or professional. A paid booking is refunded according to the
+    fee policy.
+    """
     user = current_user(request)
     booking = services.cancel_booking(get_booking_for(user, reference), user, payload.reason[:255])
     return booking_detail(_refresh(booking), user)
@@ -361,6 +379,9 @@ def cancel(request: HttpRequest, reference: str, payload: ReasonIn):
 
 @router.post("/{reference}/pay", response=CheckoutOut, summary="Start the payment")
 def pay(request: HttpRequest, reference: str, payload: PayIn):
+    """Start paying an accepted booking and get the checkout URL to open. Poll the payment
+    afterwards for its result.
+    """
     user = current_user(request)
     payment = payments.start_payment(get_booking_for(user, reference), user, payload.gateway)
     return {
@@ -377,6 +398,9 @@ def pay(request: HttpRequest, reference: str, payload: PayIn):
     summary="Confirm the job is done (releases the payment to the professional)",
 )
 def confirm_completion(request: HttpRequest, reference: str):
+    """Confirm, as the customer, that a completed job was done. This releases the payment to the
+    professional before the dispute window ends.
+    """
     user = current_user(request)
     booking = services.confirm_completion(get_booking_for(user, reference), user)
     return booking_detail(_refresh(booking), user)
@@ -398,6 +422,7 @@ def _quote_for_customer(user: User, quote_id: int) -> Quote:
 
 @quotes_router.post("/{quote_id}/accept", response=BookingDetailOut, summary="Accept a quote and book")
 def accept_quote(request: HttpRequest, quote_id: int, payload: QuoteAcceptIn):
+    """Accept a quote and book the job at a free time. The new booking waits for payment."""
     user = current_user(request)
     if timezone.is_naive(payload.scheduled_start):
         raise ApiError("timezone_required", "scheduled_start must include a timezone offset.")
@@ -407,6 +432,7 @@ def accept_quote(request: HttpRequest, quote_id: int, payload: QuoteAcceptIn):
 
 @quotes_router.post("/{quote_id}/decline", response=QuoteOut, summary="Decline a quote")
 def decline_quote(request: HttpRequest, quote_id: int):
+    """Decline a quote."""
     user = current_user(request)
     quote = services.decline_quote(_quote_for_customer(user, quote_id), user)
     return _quote_dict(quote, quote.consultation)
@@ -425,6 +451,7 @@ def _pro_booking(request: HttpRequest, reference: str) -> tuple[ProviderProfile,
 
 @pro_router.get("", response=Page[BookingListOut], summary="Requests and bookings I received")
 def pro_list(request: HttpRequest, filters: Query[BookingListFilters]):
+    """Requests and bookings the signed-in professional received, filtered by status. Paginated."""
     profile = require_provider(request)
     user = current_user(request)
     qs = _filter(_base_queryset().filter(provider=profile), filters)
@@ -433,12 +460,14 @@ def pro_list(request: HttpRequest, filters: Query[BookingListFilters]):
 
 @pro_router.get("/{reference}", response=BookingDetailOut, summary="Booking details (professional)")
 def pro_detail(request: HttpRequest, reference: str):
+    """A booking of the signed-in professional."""
     _, booking = _pro_booking(request, reference)
     return booking_detail(booking, current_user(request))
 
 
 @pro_router.post("/{reference}/accept", response=BookingDetailOut, summary="Accept a request")
 def pro_accept(request: HttpRequest, reference: str, payload: AcceptIn):
+    """Accept a pending request. Services priced on quote need an amount."""
     _, booking = _pro_booking(request, reference)
     user = current_user(request)
     booking = services.accept_booking(booking, user, payload.amount, payload.note)
@@ -447,6 +476,7 @@ def pro_accept(request: HttpRequest, reference: str, payload: AcceptIn):
 
 @pro_router.post("/{reference}/decline", response=BookingDetailOut, summary="Decline a request")
 def pro_decline(request: HttpRequest, reference: str, payload: ReasonIn):
+    """Decline a pending request, optionally with a reason."""
     _, booking = _pro_booking(request, reference)
     user = current_user(request)
     booking = services.decline_booking(booking, user, payload.reason[:255])
@@ -455,6 +485,7 @@ def pro_decline(request: HttpRequest, reference: str, payload: ReasonIn):
 
 @pro_router.post("/{reference}/start", response=BookingDetailOut, summary="Start the job")
 def pro_start(request: HttpRequest, reference: str):
+    """Mark a confirmed booking as started, at most three hours before it is scheduled."""
     _, booking = _pro_booking(request, reference)
     user = current_user(request)
     return booking_detail(_refresh(services.start_booking(booking, user)), user)
@@ -462,6 +493,7 @@ def pro_start(request: HttpRequest, reference: str):
 
 @pro_router.post("/{reference}/complete", response=BookingDetailOut, summary="Mark the job as done")
 def pro_complete(request: HttpRequest, reference: str, payload: CompleteIn):
+    """Mark a job as done. The customer can then confirm it or open a dispute."""
     _, booking = _pro_booking(request, reference)
     user = current_user(request)
     return booking_detail(_refresh(services.complete_booking(booking, user, payload.note)), user)
@@ -469,6 +501,7 @@ def pro_complete(request: HttpRequest, reference: str, payload: CompleteIn):
 
 @pro_router.post("/{reference}/quotes", response={201: QuoteOut}, summary="Send a quote after a consultation")
 def pro_quote(request: HttpRequest, reference: str, payload: QuoteIn):
+    """Send the customer a quote after a confirmed consultation."""
     profile, booking = _pro_booking(request, reference)
     service = None
     if payload.service_id is not None:

@@ -6,6 +6,7 @@ import '../../format.dart';
 import '../l10n.dart';
 import 'common.dart';
 
+/// One booking in a list: title, other party, date, status and total.
 class BookingTile extends StatelessWidget {
   const BookingTile({super.key, required this.booking, this.asProvider = false});
 

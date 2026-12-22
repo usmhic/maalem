@@ -1,3 +1,4 @@
+// The user's notifications, and marking them all read.
 import { requireUser, unwrap } from '#lib/server/api.ts';
 import type { Actions, PageServerLoad } from './$types';
 

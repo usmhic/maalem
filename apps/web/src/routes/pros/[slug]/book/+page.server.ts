@@ -1,3 +1,4 @@
+// Booking a professional: free slots, price estimate and the booking request.
 import { error, redirect } from '@sveltejs/kit';
 import { failWith, formValues, unwrap } from '#lib/server/api.ts';
 import type { Actions, PageServerLoad } from './$types';

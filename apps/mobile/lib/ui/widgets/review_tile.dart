@@ -6,6 +6,7 @@ import '../../theme.dart';
 import '../l10n.dart';
 import 'common.dart';
 
+/// One review: stars, author, date, comment and the professional's reply.
 class ReviewTile extends StatelessWidget {
   const ReviewTile({super.key, required this.review, this.trailing});
 

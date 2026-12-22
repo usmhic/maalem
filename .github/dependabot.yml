@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: uv
     directory: /apps/api
+    target-branch: dev
     schedule:
       interval: weekly
     groups:
@@ -9,6 +10,7 @@ updates:
         patterns: ["*"]
   - package-ecosystem: npm
     directories: [/apps/web, /examples/book-a-pro]
+    target-branch: dev
     schedule:
       interval: weekly
     groups:
@@ -16,6 +18,7 @@ updates:
         patterns: ["*"]
   - package-ecosystem: pub
     directory: /apps/mobile
+    target-branch: dev
     schedule:
       interval: weekly
     groups:
@@ -23,13 +26,16 @@ updates:
         patterns: ["*"]
   - package-ecosystem: docker
     directories: [/apps/api, /apps/web]
+    target-branch: dev
     schedule:
       interval: weekly
   - package-ecosystem: docker-compose
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly

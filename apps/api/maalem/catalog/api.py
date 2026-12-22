@@ -1,3 +1,5 @@
+"""Public reference data: client configuration, cities, districts and service categories."""
+
 from django.conf import settings
 from django.http import HttpRequest
 from ninja import Router, Schema
@@ -29,6 +31,9 @@ class ConfigOut(Schema):
 
 @router.get("/config", response=ConfigOut, summary="Public client configuration")
 def config(request: HttpRequest):
+    """Settings clients need at start-up: currency, languages, default city, payment methods and
+    booking limits.
+    """
     return {
         "currency": settings.CURRENCY,
         "languages": [code for code, _ in settings.LANGUAGES],
@@ -42,11 +47,13 @@ def config(request: HttpRequest):
 
 @router.get("/cities", response=list[CityOut], summary="Cities where Maalem operates")
 def cities(request: HttpRequest):
+    """Cities where Maalem operates."""
     return City.objects.filter(is_active=True)
 
 
 @router.get("/cities/{slug}/districts", response=list[DistrictOut], summary="Districts of a city")
 def districts(request: HttpRequest, slug: str):
+    """Districts of a city, used to choose where a job takes place."""
     city = City.objects.filter(slug=slug, is_active=True).first()
     if city is None:
         raise NotFound("Unknown city.")
@@ -55,4 +62,5 @@ def districts(request: HttpRequest, slug: str):
 
 @router.get("/categories", response=list[CategoryOut], summary="Service categories")
 def categories(request: HttpRequest):
+    """Service categories, named in the request's language."""
     return ServiceCategory.objects.filter(is_active=True)

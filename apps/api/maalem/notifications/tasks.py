@@ -1,3 +1,5 @@
+"""Background tasks of notifications."""
+
 import logging
 
 from django.conf import settings
@@ -9,6 +11,7 @@ logger = logging.getLogger(__name__)
 
 @task
 def deliver_notification(notification_id: int, send_email: bool) -> None:
+    """Send a notification by email (when asked) and to the user's registered devices."""
     from .models import Notification
     from .push import push_backend
 

@@ -1,3 +1,4 @@
+// Data every page needs: the signed-in user, the language and the unread notification count.
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => {

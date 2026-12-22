@@ -1,3 +1,4 @@
+// Requests and bookings the professional received, filtered by status.
 import { unwrap } from '#lib/server/api.ts';
 import type { PageServerLoad } from './$types';
 
