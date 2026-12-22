@@ -13,6 +13,6 @@ abstract final class AppConfig {
   /// Public URL of the web app, used for links that only exist on the web.
   static const String webUrl = String.fromEnvironment('WEB_URL', defaultValue: 'http://localhost:5173');
 
-  /// Every date and time is shown in Tangier time, whatever the device's zone.
+  /// Every date and time is shown in Moroccan time, whatever the device's zone.
   static const String timeZone = 'Africa/Casablanca';
 }

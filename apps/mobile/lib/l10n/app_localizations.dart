@@ -412,13 +412,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Des pros de confiance, près de chez vous à Tanger'**
+  /// **'Des pros de confiance, près de chez vous'**
   String get homeTitle;
 
   /// No description provided for @homeSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Plombiers, électriciens, peintres, techniciens… Comparez, réservez et payez en toute sécurité.'**
+  /// **'Plombiers, électriciens, peintres, techniciens… partout au Maroc. Comparez, réservez et payez en toute sécurité.'**
   String get homeSubtitle;
 
   /// No description provided for @homeSearchPlaceholder.
@@ -432,6 +432,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rechercher'**
   String get homeSearchButton;
+
+  /// No description provided for @homeCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maalem dans votre ville'**
+  String get homeCities;
 
   /// No description provided for @homeCategories.
   ///
@@ -496,7 +502,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeBecomeProText.
   ///
   /// In fr, this message translates to:
-  /// **'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients à Tanger.'**
+  /// **'Créez votre profil gratuitement, fixez vos prix et recevez des demandes de clients dans votre ville.'**
   String get homeBecomeProText;
 
   /// No description provided for @homeBecomeProCta.
@@ -516,6 +522,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Service'**
   String get searchCategory;
+
+  /// No description provided for @searchCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get searchCity;
+
+  /// No description provided for @searchAllCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le Maroc'**
+  String get searchAllCities;
 
   /// No description provided for @searchAllCategories.
   ///
@@ -1531,6 +1549,12 @@ abstract class AppLocalizations {
   /// **'Nom affiché (vous ou votre entreprise)'**
   String get proDisplayName;
 
+  /// No description provided for @proCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre ville'**
+  String get proCity;
+
   /// No description provided for @proHeadline.
   ///
   /// In fr, this message translates to:
@@ -2436,6 +2460,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ajoutez d’abord ce métier à votre profil.'**
   String get errorsCategoryNotInProfile;
+
+  /// No description provided for @errorsUnknownCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette ville n’est pas encore disponible.'**
+  String get errorsUnknownCity;
+
+  /// No description provided for @errorsUnknownDistrict.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un des quartiers n’existe pas dans cette ville.'**
+  String get errorsUnknownDistrict;
 
   /// No description provided for @appName.
   ///

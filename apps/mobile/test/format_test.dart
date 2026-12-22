@@ -34,8 +34,8 @@ void main() {
     expect(Fmt.madInput(25050), '250.50');
   });
 
-  test('times are shown and sent in Tangier time', () {
-    final iso = Fmt.isoInTangier(DateTime(2026, 12, 18, 10, 30));
+  test('times are shown and sent in Moroccan time', () {
+    final iso = Fmt.isoInMorocco(DateTime(2026, 12, 18, 10, 30));
     expect(iso, matches(RegExp(r'^2026-12-18T10:30:00[+-]\d\d:\d\d$')));
     // Whatever the offset that day, the instant reads back as the same wall-clock time.
     expect(Fmt.time(DateTime.parse(iso), 'fr'), '10:30');

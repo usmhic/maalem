@@ -30,6 +30,7 @@ class FakeBackend {
     routes.addAll({
       'GET /config': (_) => fixture('config'),
       'GET /categories': (r) => localizedFixture('categories', r),
+      'GET /cities': (r) => localizedFixture('cities', r),
       'GET /cities/tanger/districts': (r) => localizedFixture('districts', r),
       'GET /providers': (r) => localizedFixture('providers', r),
       'GET /providers/youssef-plomberie': (r) => localizedFixture('provider', r),

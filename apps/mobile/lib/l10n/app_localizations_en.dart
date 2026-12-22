@@ -179,16 +179,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kindConsultation => 'Consultation';
 
   @override
-  String get homeTitle => 'Trusted pros, close to you in Tangier';
+  String get homeTitle => 'Trusted pros, close to you';
 
   @override
-  String get homeSubtitle => 'Plumbers, electricians, painters, technicians… Compare, book and pay with peace of mind.';
+  String get homeSubtitle =>
+      'Plumbers, electricians, painters, technicians… across Morocco. Compare, book and pay with peace of mind.';
 
   @override
   String get homeSearchPlaceholder => 'E.g. water leak, air conditioner, painting…';
 
   @override
   String get homeSearchButton => 'Search';
+
+  @override
+  String get homeCities => 'Maalem in your city';
 
   @override
   String get homeCategories => 'Popular services';
@@ -222,7 +226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeBecomeProText =>
-      'Create your profile for free, set your prices and get requests from customers in Tangier.';
+      'Create your profile for free, set your prices and get requests from customers in your city.';
 
   @override
   String get homeBecomeProCta => 'Become a pro on Maalem';
@@ -232,6 +236,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchCategory => 'Service';
+
+  @override
+  String get searchCity => 'City';
+
+  @override
+  String get searchAllCities => 'All of Morocco';
 
   @override
   String get searchAllCategories => 'All services';
@@ -770,6 +780,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proDisplayName => 'Display name (you or your business)';
 
   @override
+  String get proCity => 'Your city';
+
+  @override
   String get proHeadline => 'Headline';
 
   @override
@@ -1227,6 +1240,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorsCategoryNotInProfile => 'Add this trade to your profile first.';
+
+  @override
+  String get errorsUnknownCity => 'This city isn’t available yet.';
+
+  @override
+  String get errorsUnknownDistrict => 'One of the neighbourhoods isn’t in this city.';
 
   @override
   String get appName => 'Maalem';

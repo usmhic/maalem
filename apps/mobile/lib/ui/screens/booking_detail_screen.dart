@@ -134,7 +134,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> with WidgetsB
     final when = await _pickDateTime();
     if (when == null || !mounted) return;
     try {
-      final booking = await context.api.acceptQuote(q.id, Fmt.isoInTangier(when));
+      final booking = await context.api.acceptQuote(q.id, Fmt.isoInMorocco(when));
       if (mounted) unawaited(context.push('/bookings/${booking.reference}'));
       _reload();
     } on Exception catch (e) {

@@ -79,7 +79,8 @@ void main() {
 
   testWidgets('booking to pay', (tester) async {
     final app = await start(tester, signedIn: true);
-    await app.go(tester, '/bookings/MLM-8GHDYF');
+    final ref = (fixture('booking_awaiting_payment')! as Map<String, Object?>)['reference'];
+    await app.go(tester, '/bookings/$ref');
     await _shot(tester, '04-booking-payment');
   });
 

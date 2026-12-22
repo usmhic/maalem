@@ -45,6 +45,7 @@ def main(base: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     save("config", call(base, "/config"))
     save("categories", call(base, "/categories"))
+    save("cities", call(base, "/cities"))
     save("districts", call(base, "/cities/tanger/districts"))
     save("providers", call(base, "/providers"))
     slug = "youssef-plomberie"
@@ -52,6 +53,7 @@ def main(base: str) -> None:
     save("provider_reviews", call(base, f"/providers/{slug}/reviews"))
     for lang in ("ar", "en", "es"):
         save(f"categories.{lang}", call(base, "/categories", lang=lang))
+        save(f"cities.{lang}", call(base, "/cities", lang=lang))
         save(f"districts.{lang}", call(base, "/cities/tanger/districts", lang=lang))
         save(f"providers.{lang}", call(base, "/providers", lang=lang))
         save(f"provider.{lang}", call(base, f"/providers/{slug}", lang=lang))

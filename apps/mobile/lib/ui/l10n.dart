@@ -42,6 +42,8 @@ String errorMessage(AppLocalizations l, Object error) {
     'too_many_requests' => l.errorsTooManyRequests,
     'invalid_availability' => l.errorsInvalidAvailability,
     'category_not_in_profile' => l.errorsCategoryNotInProfile,
+    'unknown_city' => l.errorsUnknownCity,
+    'unknown_district' => l.errorsUnknownDistrict,
     _ => error.detail.isNotEmpty && error.status < 500 ? error.detail : l.errorsGeneric,
   };
 }

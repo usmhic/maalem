@@ -80,6 +80,7 @@ GoRouter buildRouter(Session session) {
         path: '/pros',
         builder: (_, state) => SearchScreen(
           initialQuery: state.uri.queryParameters['q'],
+          initialCity: state.uri.queryParameters['city'],
           initialCategory: state.uri.queryParameters['category'],
         ),
       ),

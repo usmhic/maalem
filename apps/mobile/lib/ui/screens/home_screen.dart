@@ -18,7 +18,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<(List<Category>, Paged<ProviderCard>)> _data;
+  late Future<(List<Category>, List<Place>, Paged<ProviderCard>)> _data;
   final _search = TextEditingController();
 
   @override
@@ -27,10 +27,10 @@ class _HomeScreenState extends State<HomeScreen> {
     _data = _load();
   }
 
-  Future<(List<Category>, Paged<ProviderCard>)> _load() async {
+  Future<(List<Category>, List<Place>, Paged<ProviderCard>)> _load() async {
     final api = context.api;
-    final results = await Future.wait([api.categories(), api.providers()]);
-    return (results[0] as List<Category>, results[1] as Paged<ProviderCard>);
+    final results = await Future.wait<Object>([api.categories(), api.cities(), api.providers()]);
+    return (results[0] as List<Category>, results[1] as List<Place>, results[2] as Paged<ProviderCard>);
   }
 
   @override
@@ -68,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   _data = _load();
                 }),
                 builder: (context, data) {
-                  final (categories, providers) = data;
+                  final (categories, cities, providers) = data;
                   return Readable(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
@@ -78,6 +78,20 @@ class _HomeScreenState extends State<HomeScreen> {
                           Section(
                             title: l.homeCategories,
                             child: _CategoryGrid(categories: categories),
+                          ),
+                          Section(
+                            title: l.homeCities,
+                            child: Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                for (final c in cities)
+                                  ActionChip(
+                                    label: Text(c.name),
+                                    onPressed: () => context.push('/pros?city=${c.slug}'),
+                                  ),
+                              ],
+                            ),
                           ),
                           Section(
                             title: l.homeTopPros,

@@ -5,7 +5,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'config.dart';
 
 /// Formatting shared by every screen. Amounts are integer centimes of MAD, and
-/// dates are always shown in Tangier time (Africa/Casablanca).
+/// dates are always shown in Moroccan time (Africa/Casablanca).
 abstract final class Fmt {
   static tz.Location? _zone;
 
@@ -24,7 +24,7 @@ abstract final class Fmt {
 
   static String _locale(String lang) => _locales[lang] ?? 'fr_MA';
 
-  /// An instant converted to Tangier wall-clock time.
+  /// An instant converted to Moroccan wall-clock time.
   static tz.TZDateTime local(DateTime value) => tz.TZDateTime.from(value, zone);
 
   static String mad(int? centimes, String lang) {
@@ -69,8 +69,8 @@ abstract final class Fmt {
     return centimes % 100 == 0 ? '${centimes ~/ 100}' : (centimes / 100).toStringAsFixed(2);
   }
 
-  /// A Tangier wall-clock date and time -> ISO 8601 with its offset, e.g. `2026-12-18T10:30:00+01:00`.
-  static String isoInTangier(DateTime wallClock) {
+  /// A Moroccan wall-clock date and time -> ISO 8601 with its offset, e.g. `2026-12-18T10:30:00+01:00`.
+  static String isoInMorocco(DateTime wallClock) {
     final t = tz.TZDateTime(zone, wallClock.year, wallClock.month, wallClock.day, wallClock.hour, wallClock.minute);
     String two(int n) => n.toString().padLeft(2, '0');
     final offset = t.timeZoneOffset;

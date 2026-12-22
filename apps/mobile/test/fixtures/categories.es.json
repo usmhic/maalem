@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "plomberie",
+    "name": "Fontanería",
+    "description": "Fugas, sanitarios, calentadores, tuberías",
+    "icon": "plumbing"
+  },
+  {
+    "slug": "electricite",
+    "name": "Electricidad",
+    "description": "Averías, cuadros eléctricos, enchufes, iluminación",
+    "icon": "electrical"
+  },
+  {
+    "slug": "climatisation",
+    "name": "Climatización",
+    "description": "Instalación, mantenimiento y recarga",
+    "icon": "ac"
+  },
+  {
+    "slug": "electromenager",
+    "name": "Electrodomésticos",
+    "description": "Reparación de lavadoras, neveras y hornos",
+    "icon": "appliance"
+  },
+  {
+    "slug": "peinture",
+    "name": "Pintura",
+    "description": "Pintura interior y exterior",
+    "icon": "painting"
+  },
+  {
+    "slug": "menuiserie",
+    "name": "Carpintería",
+    "description": "Puertas, armarios, muebles a medida",
+    "icon": "carpentry"
+  },
+  {
+    "slug": "maconnerie",
+    "name": "Albañilería y alicatado",
+    "description": "Pequeñas obras, zellige, alicatado",
+    "icon": "masonry"
+  },
+  {
+    "slug": "aluminium",
+    "name": "Aluminio y cristalería",
+    "description": "Ventanas, galerías, cristales",
+    "icon": "aluminium"
+  },
+  {
+    "slug": "serrurerie",
+    "name": "Cerrajería",
+    "description": "Apertura de puertas, cerraduras",
+    "icon": "locksmith"
+  },
+  {
+    "slug": "etancheite",
+    "name": "Impermeabilización",
+    "description": "Azoteas, filtraciones",
+    "icon": "waterproofing"
+  },
+  {
+    "slug": "nettoyage",
+    "name": "Limpieza",
+    "description": "Limpieza del hogar, fin de obra, alfombras",
+    "icon": "cleaning"
+  },
+  {
+    "slug": "jardinage",
+    "name": "Jardinería",
+    "description": "Mantenimiento de jardines, poda",
+    "icon": "gardening"
+  },
+  {
+    "slug": "bricolage",
+    "name": "Pequeños arreglos",
+    "description": "Montaje de muebles, fijaciones",
+    "icon": "handyman"
+  },
+  {
+    "slug": "demenagement",
+    "name": "Mudanzas",
+    "description": "Transporte y manipulación",
+    "icon": "moving"
+  }
+]

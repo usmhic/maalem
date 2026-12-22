@@ -179,16 +179,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kindConsultation => 'استشارة';
 
   @override
-  String get homeTitle => 'مهنيون موثوقون بالقرب منك في طنجة';
+  String get homeTitle => 'مهنيون موثوقون بالقرب منك';
 
   @override
-  String get homeSubtitle => 'رصاصون، كهربائيون، صباغون، تقنيون… قارن واحجز وادفع بأمان.';
+  String get homeSubtitle => 'رصاصون، كهربائيون، صباغون، تقنيون… في كل أنحاء المغرب. قارن واحجز وادفع بأمان.';
 
   @override
   String get homeSearchPlaceholder => 'مثال: تسرب الماء، مكيف، صباغة…';
 
   @override
   String get homeSearchButton => 'بحث';
+
+  @override
+  String get homeCities => 'معلم في مدينتك';
 
   @override
   String get homeCategories => 'الخدمات الأكثر طلبا';
@@ -221,7 +224,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeBecomePro => 'هل أنت حرفي أو تقني؟';
 
   @override
-  String get homeBecomeProText => 'أنشئ ملفك مجانا، حدد أثمنتك واستقبل طلبات الزبناء في طنجة.';
+  String get homeBecomeProText => 'أنشئ ملفك مجانا، حدد أثمنتك واستقبل طلبات الزبناء في مدينتك.';
 
   @override
   String get homeBecomeProCta => 'انضم كمهني إلى معلم';
@@ -231,6 +234,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchCategory => 'الخدمة';
+
+  @override
+  String get searchCity => 'المدينة';
+
+  @override
+  String get searchAllCities => 'كل المغرب';
 
   @override
   String get searchAllCategories => 'جميع الخدمات';
@@ -769,6 +778,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proDisplayName => 'الاسم المعروض (أنت أو مقاولتك)';
 
   @override
+  String get proCity => 'مدينتك';
+
+  @override
   String get proHeadline => 'عنوان مختصر';
 
   @override
@@ -1226,6 +1238,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorsCategoryNotInProfile => 'أضف هذه المهنة إلى ملفك أولا.';
+
+  @override
+  String get errorsUnknownCity => 'هذه المدينة غير متوفرة بعد.';
+
+  @override
+  String get errorsUnknownDistrict => 'أحد الأحياء لا ينتمي إلى هذه المدينة.';
 
   @override
   String get appName => 'معلم';

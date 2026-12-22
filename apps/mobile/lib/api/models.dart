@@ -1,7 +1,7 @@
 // Data returned by the Maalem API (see openapi/openapi.json).
 //
 // Amounts are integer centimes of Moroccan dirham (MAD). Date-times are parsed
-// into UTC instants; the UI converts them to Tangier time for display.
+// into UTC instants; the UI converts them to Moroccan time for display.
 
 typedef Json = Map<String, dynamic>;
 
@@ -313,7 +313,7 @@ class SlotDay {
   factory SlotDay.fromJson(Json json) =>
       SlotDay(json['date'] as String, (json['slots'] as List<dynamic>).map((s) => s as String).toList());
 
-  /// "YYYY-MM-DD" in Tangier.
+  /// "YYYY-MM-DD" in Moroccan time.
   final String date;
 
   /// ISO date-times with offset, sent back unchanged when booking.

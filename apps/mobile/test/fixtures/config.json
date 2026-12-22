@@ -2,9 +2,11 @@
   "currency": "MAD",
   "languages": [
     "fr",
-    "ar"
+    "ar",
+    "en",
+    "es"
   ],
-  "default_city": "tanger",
+  "default_city": "casablanca",
   "payment_gateways": [
     {
       "code": "sandbox",

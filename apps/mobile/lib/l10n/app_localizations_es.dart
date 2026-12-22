@@ -179,17 +179,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kindConsultation => 'Consulta';
 
   @override
-  String get homeTitle => 'Profesionales de confianza, cerca de ti en Tánger';
+  String get homeTitle => 'Profesionales de confianza, cerca de ti';
 
   @override
   String get homeSubtitle =>
-      'Fontaneros, electricistas, pintores, técnicos… Compara, reserva y paga con total seguridad.';
+      'Fontaneros, electricistas, pintores, técnicos… en todo Marruecos. Compara, reserva y paga con total seguridad.';
 
   @override
   String get homeSearchPlaceholder => 'Ej. fuga de agua, aire acondicionado, pintura…';
 
   @override
   String get homeSearchButton => 'Buscar';
+
+  @override
+  String get homeCities => 'Maalem en tu ciudad';
 
   @override
   String get homeCategories => 'Servicios populares';
@@ -224,7 +227,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeBecomePro => '¿Eres artesano o técnico?';
 
   @override
-  String get homeBecomeProText => 'Crea tu perfil gratis, fija tus precios y recibe solicitudes de clientes en Tánger.';
+  String get homeBecomeProText =>
+      'Crea tu perfil gratis, fija tus precios y recibe solicitudes de clientes de tu ciudad.';
 
   @override
   String get homeBecomeProCta => 'Hazte profesional en Maalem';
@@ -234,6 +238,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchCategory => 'Servicio';
+
+  @override
+  String get searchCity => 'Ciudad';
+
+  @override
+  String get searchAllCities => 'Todo Marruecos';
 
   @override
   String get searchAllCategories => 'Todos los servicios';
@@ -774,6 +784,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get proDisplayName => 'Nombre visible (tú o tu empresa)';
 
   @override
+  String get proCity => 'Tu ciudad';
+
+  @override
   String get proHeadline => 'Frase de presentación';
 
   @override
@@ -1231,6 +1244,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorsCategoryNotInProfile => 'Añade primero este oficio a tu perfil.';
+
+  @override
+  String get errorsUnknownCity => 'Esta ciudad todavía no está disponible.';
+
+  @override
+  String get errorsUnknownDistrict => 'Uno de los barrios no pertenece a esta ciudad.';
 
   @override
   String get appName => 'Maalem';

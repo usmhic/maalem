@@ -10,7 +10,7 @@ void main() {
   testWidgets('home shows categories and recommended pros to a visitor', (tester) async {
     final app = await pumpApp(tester);
 
-    expect(find.text('Des pros de confiance, près de chez vous à Tanger'), findsOneWidget);
+    expect(find.text('Des pros de confiance, près de chez vous'), findsOneWidget);
     expect(find.text('Plomberie'), findsWidgets);
     await tester.scrollUntilVisible(find.text('Youssef Plomberie'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('Youssef Plomberie'), findsOneWidget);
@@ -25,7 +25,8 @@ void main() {
       return {'access_token': 'access-1', 'refresh_token': 'refresh-1', 'user': fixture('me_customer')};
     };
 
-    await app.go(tester, '/bookings/MLM-8GHDYF');
+    final ref = (fixture('booking_awaiting_payment')! as Map<String, Object?>)['reference'];
+    await app.go(tester, '/bookings/$ref');
     expect(app.router.state.uri.path, '/login');
 
     await tester.enterText(find.byType(TextFormField).at(0), 'amina@demo.maalem.ma');
@@ -34,7 +35,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(app.session.isSignedIn, isTrue);
-    expect(app.router.state.uri.path, '/bookings/MLM-8GHDYF');
+    expect(app.router.state.uri.path, '/bookings/$ref');
     expect(find.textContaining('Payer'), findsOneWidget);
   });
 
@@ -79,20 +80,32 @@ void main() {
   testWidgets('Arabic lays the app out right to left', (tester) async {
     await pumpApp(tester, language: 'ar');
 
-    expect(find.text('مهنيون موثوقون بالقرب منك في طنجة'), findsOneWidget);
-    final direction = Directionality.of(tester.element(find.text('مهنيون موثوقون بالقرب منك في طنجة')));
+    expect(find.text('مهنيون موثوقون بالقرب منك'), findsOneWidget);
+    final direction = Directionality.of(tester.element(find.text('مهنيون موثوقون بالقرب منك')));
     expect(direction, TextDirection.rtl);
   });
 
   testWidgets('English and Spanish read left to right', (tester) async {
     for (final (language, title) in [
-      ('en', 'Trusted pros, close to you in Tangier'),
-      ('es', 'Profesionales de confianza, cerca de ti en Tánger'),
+      ('en', 'Trusted pros, close to you'),
+      ('es', 'Profesionales de confianza, cerca de ti'),
     ]) {
       await pumpApp(tester, language: language);
       expect(find.text(title), findsOneWidget);
       expect(Directionality.of(tester.element(find.text(title))), TextDirection.ltr);
     }
+  });
+
+  testWidgets('the home page lists the cities and searches one', (tester) async {
+    final app = await pumpApp(tester);
+    final chip = find.widgetWithText(ActionChip, 'Marrakech');
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(app.router.state.uri.toString(), '/pros?city=marrakech');
+    final searches = app.backend.requests.where((r) => r.url.path.endsWith('/providers'));
+    expect(searches.last.url.queryParameters['city'], 'marrakech');
   });
 
   testWidgets('signing out returns to the signed-out account tab', (tester) async {

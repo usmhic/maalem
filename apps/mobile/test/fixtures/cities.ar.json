@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "casablanca",
+    "name": "الدار البيضاء",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "rabat",
+    "name": "الرباط",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "marrakech",
+    "name": "مراكش",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "tanger",
+    "name": "طنجة",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "fes",
+    "name": "فاس",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "slug": "agadir",
+    "name": "أكادير",
+    "country": "MA",
+    "timezone": "Africa/Casablanca"
+  }
+]

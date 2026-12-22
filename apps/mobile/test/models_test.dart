@@ -18,7 +18,7 @@ void main() {
 
   test('providers', () {
     final page = Paged.fromJson(obj('providers'), ProviderCard.fromJson);
-    expect(page.count, 4);
+    expect(page.count, 8);
     expect(page.items.first.city.slug, 'tanger');
 
     final provider = ProviderDetail.fromJson(obj('provider'));

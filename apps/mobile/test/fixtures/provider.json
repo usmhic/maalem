@@ -6,6 +6,7 @@
   "city": {
     "slug": "tanger",
     "name": "Tanger",
+    "country": "MA",
     "timezone": "Africa/Casablanca"
   },
   "categories": [
@@ -169,5 +170,5 @@
       "end_time": "19:00:00"
     }
   ],
-  "member_since": "2026-12-17T20:44:40.149Z"
+  "member_since": "2026-12-22T22:03:40.950Z"
 }
