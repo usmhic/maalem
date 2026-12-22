@@ -26,6 +26,8 @@ First public version.
 - CI for the API, web app, mobile app (Android build, iOS build on `main`), the example and
   the whole Docker stack; Docker images published to GitHub Container Registry on version tags.
 - Documentation: architecture, configuration, deployment, development and API guides.
+- A commented `.env.example` for Docker Compose and for each app, the mobile one for
+  `flutter run --dart-define-from-file=.env`.
 - One app icon and favicon for every client, drawn from `docs/images/mark.svg`.
 
-[Unreleased]: https://github.com/usmhic/maalem/commits/dev
+[Unreleased]: https://github.com/usmhic/maalem/commits/main

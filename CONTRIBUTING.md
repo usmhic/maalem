@@ -19,8 +19,8 @@ The quickest way to see your change in the whole stack is `docker compose up --b
 
 ## Branches
 
-- `main` holds released versions and only receives merges from `dev`.
-- `dev` is where work comes together. Branch from it and open your pull request against it.
+- `main` is the only long-lived branch and is always green. Branch from it and open your
+  pull request against it.
 - Name your branch after the change: `feat/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…`,
   `ci/…` or `chore/…`.
 
@@ -65,8 +65,8 @@ especially welcome.
 
 ## Releases
 
-The maintainer releases by merging `dev` into `main`, updating the changelog and tagging
-`vX.Y.Z` on `main`. The tag publishes the Docker images.
+The maintainer releases by moving the "Unreleased" changelog entries under a new version
+and tagging `vX.Y.Z` on `main`. The tag publishes the Docker images.
 
 ## License
 

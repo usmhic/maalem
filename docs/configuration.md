@@ -20,7 +20,7 @@ background tasks in the database, and turn on the HTTPS security settings.
 | `DJANGO_SECRET_KEY` | development-only key | staging, production | Django's signing key. Generate with `openssl rand -hex 32`. |
 | `DJANGO_ADMIN_URL` | `admin/` | | Path of the Django admin, with a trailing slash. Use a hard-to-guess path on a public server. |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` | staging, production | Comma-separated host names the API answers to. `localhost` and `127.0.0.1` are always added for health checks. |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | for the admin behind HTTPS | Comma-separated origins allowed to post forms (admin, checkout pages), e.g. `https://maalem.example.ma`. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | for the admin behind HTTPS | Comma-separated origins allowed to post forms (admin, checkout pages), e.g. `https://maalem.example.com`. |
 | `PUBLIC_API_URL` | `http://localhost:8000` | staging, production | Public URL of the API, used in payment redirects and emails. |
 | `PUBLIC_WEB_URL` | `http://localhost:5173` | staging, production | Public URL of the web app, used in links in emails and notifications. |
 | `LOG_LEVEL` | `INFO` | | Root log level. |
@@ -101,13 +101,15 @@ variables: they are fee policies, edited in the Django admin.
 | Variable | Default | Required | Meaning |
 | --- | --- | --- | --- |
 | `API_URL` | `http://localhost:8000` | yes | Base URL of the API, reached from the SvelteKit server (never from the browser). |
-| `ORIGIN` | none | in production | Public origin of the web app, e.g. `https://maalem.example.ma`. adapter-node uses it to check form submissions. |
+| `ORIGIN` | none | in production | Public origin of the web app, e.g. `https://maalem.example.com`. adapter-node uses it to check form submissions. |
 | `PORT`, `HOST` | `3000`, `0.0.0.0` in the image | | Where the server listens. |
 | `BODY_SIZE_LIMIT` | `6M` in the image | | Largest request body, so 5 MB pictures can be uploaded. |
 
 ## Mobile app (`apps/mobile`)
 
-Set at build time with `--dart-define`:
+Compiled into the app at build time, so never put secrets here. Copy
+[apps/mobile/.env.example](../apps/mobile/.env.example) to `apps/mobile/.env` and pass it with
+`--dart-define-from-file=.env`, or set each value with `--dart-define=NAME=value`:
 
 | Name | Default | Meaning |
 | --- | --- | --- |

@@ -35,13 +35,13 @@ and ports 80 and 443 open.
    DJANGO_SECRET_KEY=<openssl rand -hex 32>
    JWT_SECRET=<openssl rand -hex 32>
    POSTGRES_PASSWORD=<openssl rand -hex 32>
-   DOMAIN=maalem.example.ma
-   PUBLIC_URL=https://maalem.example.ma
+   DOMAIN=maalem.example.com
+   PUBLIC_URL=https://maalem.example.com
    HTTP_PORT=80
    HTTPS_PORT=443
    DJANGO_ADMIN_URL=<a-hard-to-guess-path>/
-   EMAIL_URL=smtp+tls://user:password@smtp.example.ma:587
-   DEFAULT_FROM_EMAIL=Maalem <no-reply@maalem.example.ma>
+   EMAIL_URL=smtp+tls://user:password@smtp.example.com:587
+   DEFAULT_FROM_EMAIL=Maalem <no-reply@maalem.example.com>
    ```
 
    For real payments, add `MAALEM_ENV=production`, `PAYMENT_GATEWAYS=cmi`, and the CMI
@@ -137,8 +137,8 @@ Build the Android and iOS apps with the production API:
 
 ```sh
 cd apps/mobile
-flutter build appbundle --release --dart-define=API_URL=https://maalem.example.ma --dart-define=WEB_URL=https://maalem.example.ma
-flutter build ipa --release --dart-define=API_URL=https://maalem.example.ma --dart-define=WEB_URL=https://maalem.example.ma
+flutter build appbundle --release --dart-define=API_URL=https://maalem.example.com --dart-define=WEB_URL=https://maalem.example.com
+flutter build ipa --release --dart-define=API_URL=https://maalem.example.com --dart-define=WEB_URL=https://maalem.example.com
 ```
 
 Signing and store publication are described in [apps/mobile/README.md](../apps/mobile/README.md).

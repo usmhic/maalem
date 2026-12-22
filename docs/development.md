@@ -10,6 +10,7 @@
 | Node.js | 24 (`.nvmrc`) | Web app, example |
 | pnpm | 11 (`packageManager` in `package.json`; `corepack enable` installs it) | Web app, example |
 | Flutter | 3.50 (Dart 3.14) | Mobile app |
+| JDK | 21 (Android Studio ships one) | Android builds |
 | Docker with Compose v2 | recent | Full stack, images |
 | GNU Make | any | Shortcuts below |
 
@@ -46,8 +47,8 @@ pnpm dev                                      # http://localhost:5173
 
 ```sh
 cd apps/mobile
-flutter run --dart-define=API_URL=http://10.0.2.2:8000     # Android emulator
-flutter run --dart-define=API_URL=http://localhost:8000    # iOS simulator
+cp .env.example .env                          # API_URL=http://10.0.2.2:8000 (Android emulator)
+flutter run --dart-define-from-file=.env      # on the iOS simulator, set API_URL=http://localhost:8000
 ```
 
 Every demo account's password is `maalem-demo` (see the [README](../README.md#quick-start-with-docker)).
