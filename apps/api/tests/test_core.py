@@ -86,3 +86,20 @@ def test_cmi_hash_round_trip(settings) -> None:
     assert result.verified and result.success and result.response_body == "ACTION=POSTAUTH"
     tampered = {**signed, "amount": "1.00"}
     assert not CmiGateway().parse_callback(tampered).verified
+
+
+def test_every_notification_is_translated() -> None:
+    from maalem.core.i18n import SUPPORTED_LANGUAGES, normalize_language
+    from maalem.notifications.services import render
+    from maalem.notifications.templates import TEMPLATES, WHAT
+
+    for kind, texts in TEMPLATES.items():
+        assert set(texts) == set(SUPPORTED_LANGUAGES), kind
+    for texts in WHAT.values():
+        assert set(texts) == set(SUPPORTED_LANGUAGES)
+    assert normalize_language("es-MX") == "es" and normalize_language("en") == "en"
+    assert normalize_language("zh") == "fr" and normalize_language(None) == "fr"
+    title, body = render(
+        "booking_requested", "es", {"customer": "Amina", "what": WHAT["service"], "date": "1/2"}
+    )
+    assert title == "Nueva solicitud" and body == "Amina solicita un servicio el 1/2."

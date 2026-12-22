@@ -107,7 +107,19 @@ def test_reference_data_is_localised() -> None:
     fr = ok(Api(language="fr").get("/categories"))
     ar = ok(Api(language="ar").get("/categories"))
     assert fr[0]["name"] == "Plomberie" and ar[0]["name"] == "الترصيص"
+    en = ok(Api(language="en").get("/categories"))
+    es = ok(Api(language="es-ES,es;q=0.9").get("/categories"))
+    assert en[0]["name"] == "Plumbing" and es[0]["name"] == "Fontanería"
+    assert ok(Api(language="en").get("/cities"))[0]["name"] == "Tangier"
+    assert ok(Api(language="de").get("/categories"))[0]["name"] == "Plomberie"  # French fallback
     districts = ok(Api().get("/cities/tanger/districts"))
     assert any(d["slug"] == "malabata" for d in districts)
     config = ok(Api().get("/config"))
     assert config["currency"] == "MAD" and config["payment_gateways"][0]["code"] == "sandbox"
+
+
+def test_preferred_language_accepts_english_and_spanish(customer) -> None:
+    api = Api(customer)
+    assert ok(api.patch("/me", {"preferred_language": "es"}))["preferred_language"] == "es"
+    assert ok(api.patch("/me", {"preferred_language": "en"}))["preferred_language"] == "en"
+    assert error_code(api.patch("/me", {"preferred_language": "de"}), 422) == "validation_error"

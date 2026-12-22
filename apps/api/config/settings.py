@@ -163,7 +163,7 @@ NINJA_NUM_PROXIES = env.int("NUM_PROXIES", default=None)
 
 # --- Internationalisation -----------------------------------------------------
 LANGUAGE_CODE = "fr"
-LANGUAGES = [("fr", "Français"), ("ar", "العربية")]
+LANGUAGES = [("fr", "Français"), ("ar", "العربية"), ("en", "English"), ("es", "Español")]
 TIME_ZONE = "Africa/Casablanca"
 USE_I18N = True
 USE_TZ = True

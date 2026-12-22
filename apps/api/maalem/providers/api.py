@@ -71,6 +71,8 @@ def search_providers(filters: ProviderFilters) -> QuerySet[ProviderProfile]:
             | Q(services__title__icontains=term, services__is_active=True)
             | Q(categories__name_fr__icontains=term)
             | Q(categories__name_ar__icontains=term)
+            | Q(categories__name_en__icontains=term)
+            | Q(categories__name_es__icontains=term)
         )
 
     ids = qs.values("pk")

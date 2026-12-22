@@ -1609,7 +1609,9 @@
               {
                 "enum": [
                   "fr",
-                  "ar"
+                  "ar",
+                  "en",
+                  "es"
                 ],
                 "type": "string"
               },
@@ -3272,7 +3274,9 @@
             "default": "fr",
             "enum": [
               "fr",
-              "ar"
+              "ar",
+              "en",
+              "es"
             ],
             "title": "Preferred Language",
             "type": "string"

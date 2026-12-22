@@ -2191,7 +2191,7 @@ export interface components {
 			/** Phone */
 			phone?: string | null;
 			/** Preferred Language */
-			preferred_language?: ('fr' | 'ar') | null;
+			preferred_language?: ('fr' | 'ar' | 'en' | 'es') | null;
 		};
 		/** MessageIn */
 		MessageIn: {
@@ -2778,7 +2778,7 @@ export interface components {
 			 * @default fr
 			 * @enum {string}
 			 */
-			preferred_language: 'fr' | 'ar';
+			preferred_language: 'fr' | 'ar' | 'en' | 'es';
 		};
 		/** ReplyIn */
 		ReplyIn: {

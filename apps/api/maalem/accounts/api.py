@@ -80,7 +80,7 @@ class RegisterIn(Schema):
     email: str = Field(max_length=254)
     password: str = Field(min_length=8, max_length=128)
     phone: str = ""
-    preferred_language: Literal["fr", "ar"] = "fr"
+    preferred_language: Literal["fr", "ar", "en", "es"] = "fr"
 
     @field_validator("email")
     @classmethod
@@ -105,7 +105,7 @@ class RefreshIn(Schema):
 class MeUpdateIn(Schema):
     full_name: str | None = Field(None, min_length=2, max_length=150)
     phone: str | None = None
-    preferred_language: Literal["fr", "ar"] | None = None
+    preferred_language: Literal["fr", "ar", "en", "es"] | None = None
     city: str | None = None
 
     @field_validator("phone")

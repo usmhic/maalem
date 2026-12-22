@@ -72,7 +72,7 @@ class CmiGateway(PaymentGateway):
             "failUrl": f"{api}/pay/return/{payment.reference}/fail/",
             "callbackUrl": f"{api}/pay/callback/cmi/",
             "shopurl": settings.PUBLIC_WEB_URL,
-            "lang": "ar" if language == "ar" else "fr",
+            "lang": language if language in ("ar", "en") else "fr",
             "rnd": secrets.token_hex(10),
             "hashAlgorithm": "ver3",
             "encoding": "UTF-8",
