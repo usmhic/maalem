@@ -111,10 +111,11 @@ flutter test tool/screenshots --update-goldens
 
 The web screenshots in `docs/images/web` come from the Docker stack with fresh demo data
 (`docker compose up`, then `seed_demo`), taken by Playwright's own image so nothing needs
-installing, from the repository root:
+installing. Set `DEMO_PASSWORD` to the password `seed_demo` printed, then, from the
+repository root:
 
 ```sh
-docker run --rm --network host -v "$PWD:/work" -w /work/tools/screenshots \
+docker run --rm --network host -e DEMO_PASSWORD -v "$PWD:/work" -w /work/tools/screenshots \
   mcr.microsoft.com/playwright:v1.66.0-noble \
   sh -c 'npm install --no-save playwright@1.66.0 && node web.mjs'
 ```
