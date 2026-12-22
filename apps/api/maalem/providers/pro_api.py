@@ -1,5 +1,6 @@
 """Professional dashboard: the caller manages their own profile and business."""
 
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Count, Q
 from django.http import HttpRequest
@@ -77,7 +78,8 @@ def create_profile(request: HttpRequest, payload: ProviderProfileIn):
     user = current_user(request)
     if user.provider_or_none is not None:
         raise ApiError("profile_exists", "You already have a professional profile.", status=409)
-    city = City.objects.filter(slug=payload.city, is_active=True).first()
+    slug = payload.city or (user.city.slug if user.city else settings.DEFAULT_CITY_SLUG)
+    city = City.objects.filter(slug=slug, is_active=True).first()
     if city is None:
         raise ApiError("unknown_city", "This city is not available.")
     categories = _categories(payload.categories)

@@ -745,6 +745,10 @@
       "CityOut": {
         "description": "A city the platform serves.",
         "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -761,6 +765,7 @@
         "required": [
           "slug",
           "name",
+          "country",
           "timezone"
         ],
         "title": "CityOut",
@@ -2837,9 +2842,16 @@
             "type": "array"
           },
           "city": {
-            "default": "tanger",
-            "title": "City",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City slug; the default city when left out",
+            "title": "City"
           },
           "consultation_duration_minutes": {
             "default": 30,

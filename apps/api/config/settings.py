@@ -285,7 +285,8 @@ if SENTRY_DSN:
 # --- Marketplace rules ----------------------------------------------------------
 # Money is stored as integer centimes of Moroccan dirham (MAD).
 CURRENCY = "MAD"
-DEFAULT_CITY_SLUG = "tanger"
+# The city new accounts start in and clients show first; people can change theirs.
+DEFAULT_CITY_SLUG = env.str("DEFAULT_CITY", default="casablanca")
 BOOKING_MIN_LEAD_MINUTES = env.int("BOOKING_MIN_LEAD_MINUTES", default=120)
 BOOKING_MAX_ADVANCE_DAYS = env.int("BOOKING_MAX_ADVANCE_DAYS", default=60)
 BOOKING_RESPONSE_HOURS = env.int("BOOKING_RESPONSE_HOURS", default=24)

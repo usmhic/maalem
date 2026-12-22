@@ -3,6 +3,7 @@
 from datetime import datetime
 from typing import Literal
 
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -163,7 +164,8 @@ def register(request: HttpRequest, payload: RegisterIn):
             full_name=payload.full_name,
             phone=payload.phone,
             preferred_language=payload.preferred_language,
-            city=City.objects.filter(is_active=True).order_by("sort_order").first(),
+            city=City.objects.filter(slug=settings.DEFAULT_CITY_SLUG, is_active=True).first()
+            or City.objects.filter(is_active=True).order_by("sort_order").first(),
         )
         pair = tokens.issue_tokens(user, _user_agent(request))
     return Status(201, _token_response(user, pair))

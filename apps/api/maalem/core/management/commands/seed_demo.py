@@ -1,7 +1,7 @@
 """Demo data for local development and staging. Refuses to run in production.
 
 Creates a staff account, two customers and approved professionals with services
-and weekly hours. Unless ``--no-activity`` is given, it also creates bookings in
+and weekly hours, spread over several Moroccan cities. Unless ``--no-activity`` is given, it also creates bookings in
 several states (a request waiting for an answer, one waiting for payment, a
 confirmed job and a finished, paid and reviewed one), with messages, so every
 screen of the apps has something to show. Every demo account uses the password
@@ -34,6 +34,7 @@ PROS: list[dict[str, Any]] = [
         "name": "Youssef El Amrani",
         "display": "Youssef Plomberie",
         "headline": "Plombier depuis 12 ans, intervention rapide à Tanger",
+        "city": "tanger",
         "categories": ["plomberie"],
         "districts": ["centre-ville", "iberia", "california", "malabata"],
         "years": 12,
@@ -50,6 +51,7 @@ PROS: list[dict[str, Any]] = [
         "name": "Karim Benali",
         "display": "Karim Électricité",
         "headline": "Électricien certifié · dépannage et installation",
+        "city": "tanger",
         "categories": ["electricite", "climatisation"],
         "districts": [],
         "years": 8,
@@ -65,9 +67,10 @@ PROS: list[dict[str, Any]] = [
         "email": "salma.clean@demo.maalem.ma",
         "name": "Salma Ouazzani",
         "display": "Salma Nettoyage",
-        "headline": "Ménage soigné pour appartements et bureaux",
+        "headline": "Ménage soigné pour appartements, riads et bureaux",
+        "city": "marrakech",
         "categories": ["nettoyage"],
-        "districts": ["marshan", "kasbah", "medina", "centre-ville"],
+        "districts": ["medina", "gueliz", "hivernage"],
         "years": 5,
         "consultation": 0,
         "services": [
@@ -80,6 +83,7 @@ PROS: list[dict[str, Any]] = [
         "name": "Hamid Tazi",
         "display": "Atelier Hamid Peinture",
         "headline": "Peinture, enduits et décoration",
+        "city": "tanger",
         "categories": ["peinture", "bricolage"],
         "districts": ["beni-makada", "charf", "souani", "dradeb", "mesnana"],
         "years": 15,
@@ -88,6 +92,67 @@ PROS: list[dict[str, Any]] = [
             ("peinture", "Peinture d'une pièce", "fixed", 120000, 480),
             ("peinture", "Peinture au m²", "per_sqm", 3500, 240),
             ("bricolage", "Montage de meubles", "hourly", 10000, 60),
+        ],
+    },
+    {
+        "email": "rachid.froid@demo.maalem.ma",
+        "name": "Rachid Bennani",
+        "display": "Rachid Froid & Clim",
+        "headline": "Climatisation et électroménager à Casablanca",
+        "city": "casablanca",
+        "categories": ["climatisation", "electromenager"],
+        "districts": ["maarif", "gauthier", "racine", "bourgogne", "centre-ville"],
+        "years": 10,
+        "consultation": 8000,
+        "services": [
+            ("climatisation", "Entretien climatiseur", "fixed", 35000, 90),
+            ("climatisation", "Recharge de gaz", "fixed", 50000, 60),
+            ("electromenager", "Réparation lave-linge", "fixed", 30000, 90),
+        ],
+    },
+    {
+        "email": "nadia.jardins@demo.maalem.ma",
+        "name": "Nadia Alaoui",
+        "display": "Nadia Jardins",
+        "headline": "Entretien de jardins et terrasses à Rabat",
+        "city": "rabat",
+        "categories": ["jardinage"],
+        "districts": ["souissi", "hay-riad", "agdal"],
+        "years": 7,
+        "consultation": 0,
+        "services": [
+            ("jardinage", "Tonte et entretien", "hourly", 8000, 120),
+            ("jardinage", "Taille de haies", "fixed", 40000, 180),
+        ],
+    },
+    {
+        "email": "driss.zellige@demo.maalem.ma",
+        "name": "Driss Fassi",
+        "display": "Driss Zellige",
+        "headline": "Zellige et carrelage traditionnels de Fès",
+        "city": "fes",
+        "categories": ["maconnerie"],
+        "districts": [],
+        "years": 20,
+        "consultation": 10000,
+        "services": [
+            ("maconnerie", "Pose de zellige", "per_sqm", 45000, 240),
+            ("maconnerie", "Rénovation de fontaine", "on_quote", None, 480),
+        ],
+    },
+    {
+        "email": "ayoub.menuiserie@demo.maalem.ma",
+        "name": "Ayoub Amazigh",
+        "display": "Ayoub Menuiserie",
+        "headline": "Portes, placards et meubles sur mesure à Agadir",
+        "city": "agadir",
+        "categories": ["menuiserie"],
+        "districts": ["talborjt", "founty", "dakhla"],
+        "years": 9,
+        "consultation": 5000,
+        "services": [
+            ("menuiserie", "Réglage de portes", "fixed", 15000, 60),
+            ("menuiserie", "Placard sur mesure", "on_quote", None, 480),
         ],
     },
 ]
@@ -111,7 +176,8 @@ class Command(BaseCommand):
     def handle(self, *args, password: str, activity: bool = True, **options):
         if settings.MAALEM_ENV == "production":
             raise CommandError("Demo data must never be loaded in production.")
-        city = City.objects.get(slug="tanger")
+        cities = {city.slug: city for city in City.objects.all()}
+        city = cities["tanger"]  # Where the demo customers live.
 
         def account(email: str, name: str, **extra: object) -> User:
             user, created = User.objects.get_or_create(
@@ -127,7 +193,8 @@ class Command(BaseCommand):
         account("omar@demo.maalem.ma", "Omar Client", phone="+212698765432", preferred_language="ar")
 
         for spec in PROS:
-            user = account(spec["email"], spec["name"], phone="+212600000000")
+            pro_city = cities[spec["city"]]
+            user = account(spec["email"], spec["name"], phone="+212600000000", city=pro_city)
             if hasattr(user, "provider_profile"):
                 continue
             profile = ProviderProfile.objects.create(
@@ -136,7 +203,7 @@ class Command(BaseCommand):
                 display_name=spec["display"],
                 headline=spec["headline"],
                 bio=spec["headline"] + ". Devis gratuit sur place ou après consultation.",
-                city=city,
+                city=pro_city,
                 years_experience=spec["years"],
                 languages=["ar", "fr"],
                 consultation_price=spec["consultation"],
@@ -144,7 +211,7 @@ class Command(BaseCommand):
                 is_verified=True,
             )
             profile.categories.set(ServiceCategory.objects.filter(slug__in=spec["categories"]))
-            profile.districts.set(city.districts.filter(slug__in=spec["districts"]))
+            profile.districts.set(pro_city.districts.filter(slug__in=spec["districts"]))
             for order, (category, title, unit, price, duration) in enumerate(spec["services"]):
                 ProviderService.objects.create(
                     provider=profile,

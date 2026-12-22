@@ -85,6 +85,7 @@ These apply to `staging` and `production` only.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
+| `DEFAULT_CITY` | `casablanca` | Slug of the city new accounts start in and the apps show first. Cities themselves are data: see [Adding a city](architecture.md#cities-and-countries). |
 | `BOOKING_MIN_LEAD_MINUTES` | `120` | How soon a booking can start, from now. |
 | `BOOKING_MAX_ADVANCE_DAYS` | `60` | How far ahead customers can book. |
 | `BOOKING_RESPONSE_HOURS` | `24` | Time a professional has to answer a request before it expires. |

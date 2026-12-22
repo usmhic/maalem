@@ -1867,6 +1867,8 @@ export interface components {
 		 * @description A city the platform serves.
 		 */
 		CityOut: {
+			/** Country */
+			country: string;
 			/** Name */
 			name: string;
 			/** Slug */
@@ -2624,9 +2626,9 @@ export interface components {
 			categories: string[];
 			/**
 			 * City
-			 * @default tanger
+			 * @description City slug; the default city when left out
 			 */
-			city: string;
+			city?: string | null;
 			/**
 			 * Consultation Duration Minutes
 			 * @default 30

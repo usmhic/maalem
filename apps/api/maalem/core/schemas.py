@@ -24,6 +24,7 @@ class CityOut(Schema):
 
     slug: str
     name: str
+    country: str
     timezone: str
 
 
