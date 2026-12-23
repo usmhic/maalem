@@ -5,7 +5,7 @@
 	"description": "Book a professional through the Maalem API with a typed client.",
 	"type": "module",
 	"engines": {
-		"node": ">=24"
+		"node": ">=26"
 	},
 	"packageManager": "pnpm@11.20.0",
 	"scripts": {
@@ -17,7 +17,7 @@
 		"openapi-fetch": "0.17.0"
 	},
 	"devDependencies": {
-		"@types/node": "^24",
+		"@types/node": "^26",
 		"openapi-typescript": "7.13.0",
 		"typescript": "^6.0.3"
 	}

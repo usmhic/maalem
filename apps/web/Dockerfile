@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Production image of the Maalem web app (SvelteKit, adapter-node).
 # Build: docker build -t maalem-web:local apps/web   (or `docker compose build` from the repository root)
-FROM node:24-slim AS base
+FROM node:26-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
 RUN npm install --global --no-fund --no-audit pnpm@11.20.0
 WORKDIR /app
@@ -20,7 +20,7 @@ FROM base AS deps
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --ignore-scripts --store-dir /pnpm/store
 
-FROM node:24-slim
+FROM node:26-slim
 LABEL org.opencontainers.image.title="maalem-web" \
       org.opencontainers.image.description="Maalem web app: SvelteKit server for customers, professionals and staff" \
       org.opencontainers.image.source="https://github.com/usmhic/maalem" \

@@ -54,14 +54,16 @@ x-api: &api
 
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: maalem
       POSTGRES_DB: maalem
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only-password}
     volumes:
-      - postgres:/var/lib/postgresql/data
+      # PostgreSQL 18+ keeps its data under /var/lib/postgresql/<major>/. A new major
+      # version gets a new volume; docs/deployment.md#upgrading-postgresql moves the data.
+      - postgres19:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U maalem -d maalem"]
       interval: 5s
@@ -158,7 +160,7 @@ services:
   # weekday (maalem-Mon.dump ... maalem-Sun.dump), so the last seven days are
   # kept and older dumps are overwritten. Copy them off the server as well.
   backup:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     profiles: [backup]
     restart: unless-stopped
     environment:
@@ -185,7 +187,7 @@ services:
         condition: service_healthy
 
 volumes:
-  postgres:
+  postgres19:
   media:
   backups:
   caddy-data:

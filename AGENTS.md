@@ -15,7 +15,7 @@ through every layer.
 
 ```
 apps/api/      Django 6.1 + Django Ninja, Python 3.14, uv, PostgreSQL     -> pytest, ruff, mypy
-apps/web/      SvelteKit (Svelte 5), adapter-node, Node 24, pnpm 11       -> vitest, eslint, prettier, svelte-check
+apps/web/      SvelteKit (Svelte 5), adapter-node, Node 26, pnpm 11       -> vitest, eslint, prettier, svelte-check
 apps/mobile/   Flutter 3.50, Dart 3.14, Android and iOS                    -> flutter test, flutter analyze, dart format
 examples/      book-a-pro: a typed TypeScript client of the API            -> tsc
 openapi/       openapi.json, generated from the API; clients' types are generated from it
@@ -39,7 +39,7 @@ Per app: `make api-test`, `make web-test`, `make mobile-test`, `make api-lint`, 
 
 ```sh
 docker run -d --name maalem-postgres -p 5432:5432 \
-  -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:17-alpine
+  -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:19-alpine
 cd apps/api && MAALEM_ENV=test uv run pytest -k booking
 ```
 

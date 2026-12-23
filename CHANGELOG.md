@@ -9,6 +9,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 First public version.
 
+### Breaking
+
+- The Docker Compose stack runs PostgreSQL 19 instead of 17, on a new `postgres19` volume.
+  A server already running the stack keeps its data in the old `postgres` volume; move it
+  with a dump and a restore as [docs/deployment.md](docs/deployment.md#upgrading-postgresql)
+  shows.
+- Node.js 26 is required for the web app and the example (`.nvmrc`, `engines`, images).
+
 ### Added
 
 - API (Django 6.1, Django Ninja): accounts, professionals and their services, hours and
