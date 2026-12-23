@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Maalem">
+  <!-- A carpenter's folding rule, opened into the M of Maalem. -->
+  <rect width="64" height="64" rx="15" fill="#233f94"/>
+  <g fill="none" stroke-width="9.2" stroke-linecap="round"><path stroke="#ffc533" d="M15.5 18.5L32 38.5"/><path stroke="#ffc533" d="M32 38.5L48.5 18.5"/><path stroke="#fff" d="M15.5 47L15.5 18.5"/><path stroke="#fff" d="M48.5 18.5L48.5 47"/></g><g fill="#233f94"><circle cx="15.5" cy="18.5" r="1.9"/><circle cx="32" cy="38.5" r="1.9"/><circle cx="48.5" cy="18.5" r="1.9"/></g><path stroke="#233f94" stroke-width="2" d="M10.9 28h3.2M53.1 28h-3.2M10.9 34.5h5M53.1 34.5h-5M10.9 41h3.2M53.1 41h-3.2"/>
+</svg>

@@ -19,6 +19,10 @@ First public version.
 
 ### Added
 
+- A brand identity shared by the web and mobile apps: a folding-rule logo in Latin and Arabic
+  lettering (`brand/`), work-clothes blue with a yellow accent, the IBM Plex Sans family in both
+  scripts, line icons for services instead of emoji, a sharing picture, and a guide in
+  `docs/brand.md`.
 - API (Django 6.1, Django Ninja): accounts, professionals and their services, hours and
   time off, search, bookings with quotes, payments through CMI or a sandbox gateway, fee
   policies, earnings and payouts, reviews, messages, notifications, disputes and a back
@@ -31,8 +35,6 @@ First public version.
 - Six Moroccan cities with their districts: Casablanca, Rabat, Marrakech, Tangier, Fès and
   Agadir. Customers search by city and professionals sign up in theirs; every city records
   its country and time zone, and `DEFAULT_CITY` sets the city to start from.
-- A blue theme shared by the web and mobile apps, set in Inter and IBM Plex Sans Arabic
-  (bundled with the app, under the SIL Open Font License).
 - Demo data: `manage.py seed_demo` creates accounts, professionals in six cities, bookings
   in every stage, payments, messages and a review.
 - Docker Compose stack with PostgreSQL, Redis, the API, its task worker and scheduler, the
@@ -45,7 +47,8 @@ First public version.
 - Documentation: architecture, configuration, deployment, development and API guides.
 - Every API endpoint is described in the OpenAPI schema, and the code is documented module
   by module.
-- A commented `.env.example` for Docker Compose and for each app, the mobile one for
+- A minimal `.env.example` for Docker Compose and for each app, with only what you are likely to
+  set (every variable is in `docs/configuration.md`), the mobile one for
   `flutter run --dart-define-from-file=.env`.
 - One app icon and favicon for every client, drawn from `docs/images/mark.svg`.
 - Optional Docker Compose services: Mailpit (`--profile mail`) to read every email sent, and

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { translator } from '#lib/i18n/index.ts';
-	import { ICONS, mad } from '#lib/format.ts';
+	import { mad } from '#lib/format.ts';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
 	import FormError from '#lib/components/FormError.svelte';
 	import type { PageProps } from './$types';
 
@@ -73,7 +74,7 @@
 			{#each data.services as s (s.id)}
 				<li class="card stack-sm">
 					<div class="spread">
-						<strong>{ICONS[s.category.icon] ?? ''} {s.title}</strong>
+						<strong class="row"><CategoryIcon icon={s.category.icon} size={18} />{s.title}</strong>
 						<span class="badge" class:badge-success={s.is_active}>
 							{s.is_active ? t('pro.active') : t('pro.hidden')}
 						</span>

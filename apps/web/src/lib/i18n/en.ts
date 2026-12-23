@@ -2,6 +2,7 @@ import type { Dictionary } from './index';
 
 const en: Dictionary = {
 	meta: {
+		name: 'Maalem',
 		title: 'Maalem · Find, book and pay trusted pros near you',
 		description:
 			'Maalem is the free, open-source marketplace to find, book and pay service professionals across Morocco: plumbing, electrical work, painting, air conditioning and more.'

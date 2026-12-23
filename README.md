@@ -1,4 +1,9 @@
-# Maalem
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo.svg" alt="Maalem" height="64">
+  </picture>
+</h1>
 
 **Marketplace to find, book, and pay local service professionals.**
 
@@ -36,8 +41,9 @@ from the demo data by [tools/screenshots](tools/screenshots/web.mjs) and
   or a first one abroad, needs no code ([how](docs/scaling.md#beyond-morocco)).
 - **Four languages**: French, Arabic (right to left), English and Spanish, on every client
   and in the API's names and notifications.
-- **One design**: a blue, accessible theme (text contrast of at least 4.5:1) shared by the
-  web and mobile apps, set in Inter and IBM Plex Sans Arabic.
+- **One identity**: a logo, work-clothes blue and folding-rule yellow, and the IBM Plex Sans
+  family in Latin and Arabic, shared by the web and mobile apps, with text contrast of at
+  least 4.5:1. See [the brand guide](docs/brand.md).
 - **One API** (OpenAPI 3) shared by the web app, the mobile app and third-party clients.
 
 ## Quick start with Docker
@@ -137,7 +143,7 @@ AGENTS.md        Commands, rules and code map for AI coding agents (CLAUDE.md po
 
 ## Configuration
 
-Settings come from environment variables. Each app has a commented `.env.example` to copy
+Settings come from environment variables. Each app has a short `.env.example` to copy
 to `.env` for local development ([API](apps/api/.env.example), [web](apps/web/.env.example),
 [mobile](apps/mobile/.env.example)), and Docker Compose reads a root `.env` that starts
 from [.env.example](.env.example). Every variable is listed in
@@ -148,6 +154,7 @@ from [.env.example](.env.example). Every variable is listed in
 - [Tutorial](docs/tutorial/README.md): run the platform, follow one booking, make your first change
 - [Architecture](docs/architecture.md): components, booking and payment flow, languages, cities, key decisions
 - [Scaling and hosting](docs/scaling.md): growth stages, where each service runs, costs, going beyond Morocco
+- [Brand](docs/brand.md): logo, colours, type and how to use them
 - [Configuration](docs/configuration.md): every environment variable
 - [Deployment](docs/deployment.md): Docker images, Compose on a server, backups, upgrades
 - [Development](docs/development.md): setup, checks, tests, generated files
@@ -172,6 +179,6 @@ If you run a modified version as a service, you must offer its source code to it
 [Django](https://www.djangoproject.com/) and [Django Ninja](https://django-ninja.dev/),
 [PostgreSQL](https://www.postgresql.org/), [SvelteKit](https://svelte.dev/docs/kit),
 [Flutter](https://flutter.dev/), [Caddy](https://caddyserver.com/) and
-[Mailpit](https://mailpit.axllent.org/), with the [Inter](https://rsms.me/inter/) and
-[IBM Plex Sans Arabic](https://github.com/IBM/plex) typefaces (SIL Open Font License).
+[Mailpit](https://mailpit.axllent.org/), [Lucide](https://lucide.dev/) icons (ISC License)
+and the [IBM Plex Sans](https://github.com/IBM/plex) typefaces (SIL Open Font License).
 Thank you to everyone who maintains them.

@@ -1,7 +1,7 @@
 """Django settings for the Maalem API.
 
 Configuration follows the twelve-factor approach: every deployment-specific value
-comes from environment variables (see ``.env.example``). ``MAALEM_ENV`` selects
+comes from environment variables (see ``docs/configuration.md``). ``MAALEM_ENV`` selects
 the environment profile: ``development``, ``test``, ``staging`` or ``production``.
 """
 

@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart' show IconData, Icons;
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -81,20 +82,22 @@ abstract final class Fmt {
   }
 }
 
-/// Emoji shown for each service category (same as the web app).
-const categoryIcons = <String, String>{
-  'plumbing': '🚰',
-  'electrical': '💡',
-  'ac': '❄️',
-  'appliance': '🧺',
-  'painting': '🎨',
-  'carpentry': '🪚',
-  'masonry': '🧱',
-  'aluminium': '🪟',
-  'locksmith': '🔑',
-  'waterproofing': '💧',
-  'cleaning': '🧽',
-  'gardening': '🌿',
-  'handyman': '🛠️',
-  'moving': '📦',
+/// Icon shown for each service category (the same list as the web app).
+const categoryIcons = <String, IconData>{
+  'plumbing': Icons.plumbing,
+  'electrical': Icons.electrical_services,
+  'ac': Icons.ac_unit,
+  'appliance': Icons.local_laundry_service_outlined,
+  'painting': Icons.format_paint_outlined,
+  'carpentry': Icons.carpenter,
+  'masonry': Icons.foundation,
+  'aluminium': Icons.window_outlined,
+  'locksmith': Icons.key_outlined,
+  'waterproofing': Icons.water_drop_outlined,
+  'cleaning': Icons.cleaning_services_outlined,
+  'gardening': Icons.yard_outlined,
+  'handyman': Icons.handyman_outlined,
+  'moving': Icons.local_shipping_outlined,
 };
+
+IconData categoryIcon(String key) => categoryIcons[key] ?? Icons.handyman_outlined;

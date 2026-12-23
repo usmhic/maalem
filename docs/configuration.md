@@ -1,7 +1,8 @@
 # Configuration
 
 Every setting comes from environment variables. For local development, each app has a
-`.env.example` to copy to `.env`. Docker Compose reads the root `.env` (start from the root
+short `.env.example` to copy to `.env`, with only what you are likely to set; every
+other variable has a default and is listed here. Docker Compose reads the root `.env` (start from the root
 [.env.example](../.env.example)) and passes the API its variables, as described at the end
 of this page.
 

@@ -5,7 +5,7 @@
 #   docker compose run --rm api python manage.py seed_demo   # optional demo data
 #
 # Everything is then served on http://localhost:8080. Settings come from .env
-# (see .env.example). The secrets below have local-only defaults so a fresh
+# (see docs/configuration.md). The secrets below have local-only defaults so a fresh
 # clone starts with no setup; set real ones before exposing the stack, as
 # docs/deployment.md explains.
 

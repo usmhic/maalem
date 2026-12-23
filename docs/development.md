@@ -130,7 +130,7 @@ Some files are generated and checked in. CI fails when they are out of date.
 | `apps/web/src/lib/api/schema.ts`, `examples/book-a-pro/src/schema.d.ts` | `make web-api-types` |
 | `apps/mobile/lib/l10n/app_localizations*.dart` | `flutter gen-l10n` (any `flutter` build does it) |
 | Database migrations | `uv run python manage.py makemigrations` |
-| App icons, favicon | `cd apps/mobile && python3 tool/make_icons.py` (from `docs/images/mark.svg`) |
+| App icons, favicon, sharing picture | `cd apps/mobile && uv run --no-project --with cairosvg --with pillow python tool/make_icons.py` (from `brand/`) |
 
 `make openapi` does the first two at once. Change the API, then run it and commit the
 schema with the code.

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { mad, ICONS } from '#lib/format.ts';
+	import { mad } from '#lib/format.ts';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
 	import type { Translator } from '#lib/i18n/index.ts';
 	import type { ProviderCard } from '#lib/types.ts';
 	import Stars from './Stars.svelte';
@@ -31,7 +32,7 @@
 	{#if provider.headline}<p class="small" dir="auto">{provider.headline}</p>{/if}
 	<div class="chips">
 		{#each provider.categories as category (category.slug)}
-			<span class="badge">{ICONS[category.icon] ?? '🔧'} {category.name}</span>
+			<span class="badge"><CategoryIcon icon={category.icon} size={14} />{category.name}</span>
 		{/each}
 	</div>
 	<div class="spread small">

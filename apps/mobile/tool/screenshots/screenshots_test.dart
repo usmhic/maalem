@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maalem/app.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../test/support/fake_backend.dart';
 import '../../test/support/harness.dart';
@@ -27,20 +28,21 @@ Future<void> _loadFont(String family, List<String> files) async {
 Future<void> _loadFonts() async {
   final root = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter';
   final material = '$root/bin/cache/artifacts/material_fonts';
-  final emoji = ['/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'].where((f) => File(f).existsSync());
-  // The app's own fonts, as listed in pubspec.yaml.
-  await _loadFont('Inter', [
-    for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) 'assets/fonts/Inter-$w.ttf',
-  ]);
+  // The app's own font, as listed in pubspec.yaml.
   await _loadFont('IBMPlexSansArabic', [
     for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) 'assets/fonts/IBMPlexSansArabic-$w.ttf',
   ]);
-  // The theme falls back to the platform's emoji font for category icons.
-  await _loadFont('Noto Color Emoji', [...emoji]);
   await _loadFont('MaterialIcons', ['$material/MaterialIcons-Regular.otf']);
 }
 
 Future<void> _shot(WidgetTester tester, String name) async {
+  await tester.pumpAndSettle();
+  // Pictures decode outside the test's fake clock: wait for them for real.
+  await tester.runAsync(() async {
+    for (final image in find.byType(Image).evaluate()) {
+      await precacheImage((image.widget as Image).image, image);
+    }
+  });
   await tester.pumpAndSettle();
   await expectLater(find.byType(MaalemApp), matchesGoldenFile('$_out/$name.png'));
 }

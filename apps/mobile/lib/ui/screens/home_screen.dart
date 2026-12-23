@@ -133,11 +133,8 @@ class _Hero extends StatelessWidget {
     final l = context.l;
     return Container(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [Brand.blue900, Brand.blue700],
-        ),
+        color: Brand.blue700,
+        border: Border(bottom: BorderSide(color: Brand.rule400, width: 6)),
       ),
       child: SafeArea(
         bottom: false,
@@ -149,6 +146,8 @@ class _Hero extends StatelessWidget {
               children: [
                 Row(
                   children: [
+                    Image.asset('assets/brand/mark.png', width: 36, height: 36, excludeFromSemantics: true),
+                    const SizedBox(width: 6),
                     Text(
                       l.appName,
                       style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
@@ -226,7 +225,7 @@ class _CategoryGrid extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(categoryIcons[c.icon] ?? '🛠️', style: const TextStyle(fontSize: 28, height: 1.15)),
+                        Icon(categoryIcon(c.icon), size: 28, color: Theme.of(context).colorScheme.primary),
                         const SizedBox(height: 6),
                         Text(
                           c.name,

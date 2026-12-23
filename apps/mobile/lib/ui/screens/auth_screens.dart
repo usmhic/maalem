@@ -236,6 +236,8 @@ class _AuthScaffold extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Image.asset('assets/brand/icon.png', height: 64, excludeFromSemantics: true),
+                  const SizedBox(height: 12),
                   Text(
                     l.appName,
                     textAlign: TextAlign.center,

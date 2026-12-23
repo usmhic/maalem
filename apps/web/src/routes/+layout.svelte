@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '@fontsource-variable/inter/opsz.css';
+	import '@fontsource-variable/ibm-plex-sans';
 	import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 	import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
 	import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
@@ -24,14 +24,18 @@
 <svelte:head>
 	<title>{t('meta.title')}</title>
 	<meta name="description" content={t('meta.description')} />
+	<meta property="og:site_name" content={t('meta.name')} />
+	<meta property="og:description" content={t('meta.description')} />
+	<meta property="og:image" content="{page.url.origin}/social.png" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <a class="skip" href="#main">{t('nav.menu')}</a>
 <header class="topbar">
 	<div class="inner">
-		<a class="brand" href="/" aria-label="Maalem">
+		<a class="brand" href="/" aria-label={t('meta.name')}>
 			<img class="logo" src="/favicon.svg" alt="" width="36" height="36" />
-			<span>Maalem</span>
+			<span>{t('meta.name')}</span>
 		</a>
 		<button
 			class="menu-toggle btn btn-secondary"
@@ -97,7 +101,7 @@
 
 <footer class="footer">
 	<div class="page">
-		<p><strong>Maalem</strong> · {t('footer.tagline')}</p>
+		<p><strong>{t('meta.name')}</strong> · {t('footer.tagline')}</p>
 		<p class="muted small">
 			{t('footer.cities')} ·
 			<a href="https://github.com/usmhic/maalem">{t('footer.openSource')} (AGPL-3.0)</a>
@@ -139,8 +143,9 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-weight: 800;
-		font-size: 1.2rem;
+		font-weight: 700;
+		font-size: 1.3rem;
+		letter-spacing: -0.02em;
 		color: var(--ink-900);
 		text-decoration: none;
 	}

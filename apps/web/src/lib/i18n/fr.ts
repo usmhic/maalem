@@ -1,5 +1,6 @@
 const fr = {
 	meta: {
+		name: 'Maalem',
 		title: 'Maalem · Trouvez, réservez et payez des pros près de chez vous',
 		description:
 			'Maalem est la place de marché libre et open source pour trouver, réserver et payer des professionnels de services partout au Maroc : plomberie, électricité, peinture, climatisation et plus.'

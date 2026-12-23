@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Translator } from '#lib/i18n/index.ts';
 	import type { Category, District } from '#lib/types.ts';
-	import { ICONS } from '#lib/format.ts';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
 
 	interface Values {
 		display_name: string;
@@ -62,7 +62,7 @@
 					value={c.slug}
 					checked={values.categories.includes(c.slug)}
 				/>
-				{ICONS[c.icon] ?? ''}
+				<CategoryIcon icon={c.icon} />
 				{c.name}
 			</label>
 		{/each}

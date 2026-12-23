@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// Maalem's palette, shared with the web app (apps/web/src/app.css).
 abstract final class Brand {
-  static const blue900 = Color(0xFF0C2D6B);
-  static const blue700 = Color(0xFF1D4ED8);
-  static const blue600 = Color(0xFF2563EB);
-  static const blue100 = Color(0xFFDBE6FE);
-  static const blue50 = Color(0xFFEEF4FF);
+  static const blue900 = Color(0xFF16265C);
+  static const blue700 = Color(0xFF233F94);
+  static const blue600 = Color(0xFF3557BF);
+  static const blue100 = Color(0xFFDDE5F8);
+  static const blue50 = Color(0xFFF0F3FC);
+
+  /// The yellow of a folding rule, the accent of the logo. Always with dark text on it.
+  static const rule400 = Color(0xFFFFC533);
   static const gray50 = Color(0xFFF8FAFC);
   static const gray100 = Color(0xFFF1F5F9);
   static const gray200 = Color(0xFFE2E8F0);
@@ -22,10 +25,9 @@ abstract final class Brand {
   static const green100 = Color(0xFFE3F6E9);
 }
 
-/// The bundled fonts (assets/fonts): Inter for Latin text, IBM Plex Sans Arabic
-/// for Arabic. Arabic text uses Plex first, so its letters and digits match.
-const latinFont = 'Inter';
-const arabicFont = 'IBMPlexSansArabic';
+/// The bundled font (assets/fonts): IBM Plex Sans Arabic, which draws both the
+/// Arabic and the Latin letters, so the two sit well in the same sentence.
+const brandFont = 'IBMPlexSansArabic';
 
 /// Line heights: Arabic needs more room above and below than Latin text.
 TextTheme _tune(TextTheme theme, {required bool arabic}) {
@@ -58,17 +60,7 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
     error: Brand.clay600,
     surface: dark ? const Color(0xFF0F172A) : Brand.gray50,
   );
-  final family = arabic ? arabicFont : latinFont;
-  // The other bundled font covers what the first lacks (Latin names inside
-  // Arabic text and the other way round), then the platform's emoji font.
-  final fallback = [arabic ? latinFont : arabicFont, 'Noto Color Emoji'];
-  final base = ThemeData(
-    useMaterial3: true,
-    colorScheme: scheme,
-    brightness: brightness,
-    fontFamily: family,
-    fontFamilyFallback: fallback,
-  );
+  final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: brightness, fontFamily: brandFont);
   final textTheme = _tune(base.textTheme, arabic: arabic);
   const radius = BorderRadius.all(Radius.circular(14));
   return base.copyWith(

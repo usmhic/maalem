@@ -31,7 +31,7 @@ class BookingTile extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(categoryIcons[b.category.icon] ?? '🛠️', style: const TextStyle(fontSize: 22)),
+                  Icon(categoryIcon(b.category.icon), size: 24, color: Theme.of(context).colorScheme.primary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(

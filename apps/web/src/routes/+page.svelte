@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { translator } from '#lib/i18n/index.ts';
-	import { ICONS } from '#lib/format.ts';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
 	import ProviderCard from '#lib/components/ProviderCard.svelte';
 	import type { PageProps } from './$types';
 
@@ -10,6 +10,7 @@
 
 <section class="hero">
 	<div class="page stack">
+		<img class="hero-mark" src="/mark.svg" alt="" />
 		<h1>{t('home.title')}</h1>
 		<p class="lead">{t('home.subtitle')}</p>
 		<form class="search" action="/pros" method="get" role="search">
@@ -40,7 +41,7 @@
 			{#each data.categories as category (category.slug)}
 				<li>
 					<a class="card card-link category" href="/pros?category={category.slug}">
-						<span class="icon" aria-hidden="true">{ICONS[category.icon] ?? '🔧'}</span>
+						<span class="icon"><CategoryIcon icon={category.icon} size={26} /></span>
 						<span>{category.name}</span>
 					</a>
 				</li>
@@ -86,9 +87,40 @@
 
 <style>
 	.hero {
-		background: linear-gradient(160deg, var(--blue-900), var(--blue-700));
+		position: relative;
+		overflow: hidden;
+		background: var(--blue-700);
 		color: #fff;
-		padding-block: 2.5rem;
+		padding-block: 2.5rem 3.5rem;
+	}
+	/* The edge of a folding rule: a mark every 12px, a longer one every 60px. */
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		block-size: 18px;
+		background:
+			repeating-linear-gradient(90deg, var(--blue-900) 0 2px, transparent 2px 60px) 0 0 / 100% 12px
+				no-repeat,
+			repeating-linear-gradient(90deg, var(--blue-900) 0 2px, transparent 2px 12px) 0 0 / 100% 7px
+				no-repeat,
+			var(--rule-400);
+	}
+	.hero .page {
+		position: relative;
+	}
+	.hero-mark {
+		display: none;
+	}
+	@media (min-width: 1000px) {
+		.hero-mark {
+			display: block;
+			position: absolute;
+			inset-inline-end: -1rem;
+			inset-block-start: -3.5rem;
+			inline-size: 21rem;
+		}
 	}
 	.lead {
 		font-size: 1.1rem;
@@ -112,11 +144,11 @@
 		background-color: #fff;
 	}
 	.search .btn {
-		background: #fff;
-		color: var(--blue-700);
+		background: var(--rule-400);
+		color: var(--ink-900);
 	}
 	.search .btn:hover {
-		background: var(--blue-50);
+		background: var(--rule-300);
 	}
 	.cities {
 		display: flex;
@@ -149,7 +181,8 @@
 		font-weight: 600;
 	}
 	.icon {
-		font-size: 1.8rem;
+		color: var(--blue-700);
+		line-height: 0;
 	}
 	.pro-cta {
 		background: var(--blue-50);

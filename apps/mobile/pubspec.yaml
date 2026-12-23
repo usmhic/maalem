@@ -1,5 +1,5 @@
 name: maalem
-description: "Maalem mobile app for customers and professionals in Tangier."
+description: "Maalem mobile app for customers and professionals in Morocco."
 publish_to: 'none'
 
 # version: <name>+<build number>. The build number is Android's versionCode and
@@ -30,17 +30,10 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/brand/
   # Bundled so text looks the same on every phone; see assets/fonts/README.md.
   fonts:
-    - family: Inter
-      fonts:
-        - asset: assets/fonts/Inter-Regular.ttf
-        - asset: assets/fonts/Inter-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Inter-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
-          weight: 700
     - family: IBMPlexSansArabic
       fonts:
         - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf

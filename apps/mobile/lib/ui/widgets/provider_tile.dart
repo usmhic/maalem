@@ -87,7 +87,14 @@ class ProviderTile extends StatelessWidget {
                       runSpacing: 4,
                       children: [
                         for (final c in p.categories.take(3))
-                          Text('${categoryIcons[c.icon] ?? ''} ${c.name}'.trim(), style: const TextStyle(fontSize: 13)),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(categoryIcon(c.icon), size: 15, color: muted),
+                              const SizedBox(width: 3),
+                              Flexible(child: Text(c.name, style: const TextStyle(fontSize: 13))),
+                            ],
+                          ),
                       ],
                     ),
                     if (p.startingPrice != null) ...[

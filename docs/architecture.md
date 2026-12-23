@@ -115,8 +115,8 @@ Maalem speaks **French** (the reference and the fallback), **Arabic**, **English
 - The web app picks the `lang` cookie, else the browser's language; the language menu sets
   the cookie and the account page saves the choice. The mobile app follows the phone's
   language until the user picks one.
-- Arabic is laid out right to left, with IBM Plex Sans Arabic and taller lines; Latin text
-  uses Inter. Text people write (bios, reviews, messages) keeps the direction of its own
+- Arabic is laid out right to left, with taller lines. Both scripts use the IBM Plex Sans
+  family ([brand guide](brand.md)). Text people write (bios, reviews, messages) keeps the direction of its own
   letters, so a French bio reads correctly inside the Arabic layout.
 - Times are stored in UTC and shown in the city's time zone (`Africa/Casablanca` for every
   Moroccan city).

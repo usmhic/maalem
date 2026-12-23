@@ -62,20 +62,3 @@ export function localInputToIso(value: string): string {
 	const offset = parts.find((p) => p.type === 'timeZoneName')?.value.replace('GMT', '') || '+00:00';
 	return `${value}:00${offset === '' ? '+00:00' : offset}`;
 }
-
-export const ICONS: Record<string, string> = {
-	plumbing: '🚰',
-	electrical: '💡',
-	ac: '❄️',
-	appliance: '🧺',
-	painting: '🎨',
-	carpentry: '🪚',
-	masonry: '🧱',
-	aluminium: '🪟',
-	locksmith: '🔑',
-	waterproofing: '💧',
-	cleaning: '🧽',
-	gardening: '🌿',
-	handyman: '🛠️',
-	moving: '📦'
-};

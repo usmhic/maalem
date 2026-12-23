@@ -2,6 +2,7 @@ import type { Dictionary } from './index';
 
 const es: Dictionary = {
 	meta: {
+		name: 'Maalem',
 		title: 'Maalem · Encuentra, reserva y paga a profesionales cerca de ti',
 		description:
 			'Maalem es el marketplace libre y de código abierto para encontrar, reservar y pagar a profesionales de servicios en todo Marruecos: fontanería, electricidad, pintura, climatización y más.'

@@ -19,7 +19,8 @@ apps/web/      SvelteKit (Svelte 5), adapter-node, Node 26, pnpm 11       -> vit
 apps/mobile/   Flutter 3.50, Dart 3.14, Android and iOS                    -> flutter test, flutter analyze, dart format
 examples/      book-a-pro: a typed TypeScript client of the API            -> tsc
 openapi/       openapi.json, generated from the API; clients' types are generated from it
-docs/          architecture, scaling, configuration, deployment, development, api, tutorial
+brand/         logo files, the source of every icon
+docs/          architecture, brand, scaling, configuration, deployment, development, api, tutorial
 ```
 
 ## Commands
@@ -66,6 +67,9 @@ and the `_fr`/`_ar`/`_en`/`_es` fields and notification templates in the API. La
 work right to left. Text that people write (bios, reviews, messages) keeps its own direction:
 `dir="auto"` on the web, `contentDirection()` in the app.
 
+**Brand.** Logo files are in `brand/`; colours and type are in `apps/web/src/app.css` and
+`apps/mobile/lib/theme.dart`, with the same values. [docs/brand.md](docs/brand.md) has the rules.
+
 **Cities are data.** Never hard-code a city: the API's `/cities` lists them, each with its
 country and time zone, and `DEFAULT_CITY` names the one to start from.
 
@@ -77,8 +81,9 @@ makemigrations`), never edit an applied one, and keep migrations backwards compa
 the running version (add nullable columns first, backfill, then tighten).
 
 **Configuration.** Settings come from environment variables. A new variable goes in
-`config/settings.py` with a safe default, in the matching `.env.example` (commented, grouped),
-in `docs/configuration.md`, and in `docker-compose.yml` if the stack needs it.
+`config/settings.py` with a safe default, in `docs/configuration.md`, and in
+`docker-compose.yml` if the stack needs it. The `.env.example` files stay minimal: add it there
+only when most people must set it.
 
 **Tests.** New behaviour comes with tests: pytest for the API (coverage stays above 85%),
 Vitest for web logic, widget tests for the mobile app. Tests make no calls to outside

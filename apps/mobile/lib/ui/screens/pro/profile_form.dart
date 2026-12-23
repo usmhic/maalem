@@ -120,7 +120,8 @@ class ProfileFields extends StatelessWidget {
             children: [
               for (final c in categories)
                 FilterChip(
-                  label: Text('${categoryIcons[c.icon] ?? ''} ${c.name}'.trim()),
+                  avatar: Icon(categoryIcon(c.icon), size: 18),
+                  label: Text(c.name),
                   selected: d.categories.contains(c.slug),
                   onSelected: (s) => _toggle(d.categories, c.slug, s),
                 ),

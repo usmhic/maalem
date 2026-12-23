@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { translator } from '#lib/i18n/index.ts';
-	import { date, mad, ICONS } from '#lib/format.ts';
+	import { date, mad } from '#lib/format.ts';
+	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
 	import Stars from '#lib/components/Stars.svelte';
 	import FormError from '#lib/components/FormError.svelte';
 	import type { PageProps } from './$types';
@@ -41,7 +42,7 @@
 			</div>
 			<div class="chips">
 				{#each p.categories as c (c.slug)}<span class="badge">
-						{ICONS[c.icon] ?? '🔧'}
+						<CategoryIcon icon={c.icon} />
 						{c.name}
 					</span>{/each}
 			</div>

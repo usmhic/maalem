@@ -107,4 +107,5 @@ testing but not for the Play Store. On iOS, set your team in Xcode
 (Runner > Signing & Capabilities). The app ids are `ma.maalem.app` on both
 platforms; change them if you publish your own build.
 
-App icons are drawn from `docs/images/mark.svg` by `tool/make_icons.py` (needs Pillow).
+App icons are drawn from the logo files in `brand/` by `tool/make_icons.py`; see
+[docs/brand.md](../../docs/brand.md).
