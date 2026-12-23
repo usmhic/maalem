@@ -80,14 +80,14 @@ database dumps. See [docs/scaling.md](docs/scaling.md#optional-services-in-this-
 | Tool | Version | For |
 | --- | --- | --- |
 | Python and [uv](https://docs.astral.sh/uv/) | 3.14, uv 0.11+ | API |
-| PostgreSQL | 17 | API (Redis is optional) |
-| Node.js and pnpm | 24 (`.nvmrc`), pnpm 11 | Web app, example |
+| PostgreSQL | 19 | API (Redis is optional) |
+| Node.js and pnpm | 26 (`.nvmrc`), pnpm 11 | Web app, example |
 | Flutter | 3.50 (Dart 3.14), JDK 21 for Android | Mobile app |
 
 ```sh
 make install      # every app's dependencies
 docker run -d --name maalem-postgres -p 5432:5432 \
-  -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:17-alpine   # or your own PostgreSQL
+  -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:19-alpine   # or your own PostgreSQL
 ```
 
 Then, each in its own terminal from the repository root:

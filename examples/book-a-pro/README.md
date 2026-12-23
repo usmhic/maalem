@@ -8,7 +8,7 @@ so every path, parameter and response field is checked by TypeScript.
 
 ## Run
 
-You need Node 24 or newer, pnpm, and a Maalem API with the demo data. With
+You need Node 26 or newer, pnpm, and a Maalem API with the demo data. With
 Docker, from the repository root:
 
 ```sh

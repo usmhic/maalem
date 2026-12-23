@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Python | 3.14 (`apps/api/.python-version`) | API |
 | [uv](https://docs.astral.sh/uv/) | 0.11 or newer | API |
-| PostgreSQL | 17 | API and its tests |
+| PostgreSQL | 19 | API and its tests |
 | Node.js | 24 (`.nvmrc`) | Web app, example |
 | pnpm | 11 (`packageManager` in `package.json`; `corepack enable` installs it) | Web app, example |
 | Flutter | 3.50 (Dart 3.14) | Mobile app |
@@ -21,7 +21,7 @@ Redis is optional in development.
 ```sh
 make install
 docker run -d --name maalem-postgres -p 5432:5432 \
-  -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:17-alpine
+  -e POSTGRES_USER=maalem -e POSTGRES_PASSWORD=maalem postgres:19-alpine
 ```
 
 The API's defaults (`apps/api/.env.example`) expect that database:

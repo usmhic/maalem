@@ -100,7 +100,7 @@ published password.
 | `worker` | Background tasks: emails and notifications |
 | `scheduler` | Every 5 minutes: expires unanswered or unpaid requests, releases earnings |
 | `migrate` | One-shot: database migrations, before `api`, `worker` and `scheduler` start |
-| `db` | PostgreSQL 17, data in the `postgres` volume |
+| `db` | PostgreSQL 19, data in the `postgres19` volume |
 | `redis` | Cache and throttling |
 
 ### Health checks
@@ -120,9 +120,33 @@ docker compose up -d --build
 `migrate` runs again before the new API starts. Read [CHANGELOG.md](../CHANGELOG.md)
 before upgrading; changes that need action are listed under "Breaking".
 
+### Upgrading PostgreSQL
+
+A new major version of PostgreSQL can't read the previous one's data files, so each major
+version gets its own volume (`postgres19` for PostgreSQL 19) and the data moves with a dump
+and a restore. The old volume is left as it was, to go back to if anything goes wrong.
+
+From PostgreSQL 17 (the `postgres` volume) to 19:
+
+```sh
+# 1. With the old version still running, dump the database.
+docker compose exec -T db pg_dump -U maalem -Fc maalem > maalem-before-pg19.dump
+
+# 2. Move to the new version: PostgreSQL 19 starts on a new, empty volume.
+git pull
+docker compose up -d --build
+
+# 3. Restore the dump over the empty database, then restart the API and its workers.
+docker compose exec -T db pg_restore -U maalem -d maalem --clean --if-exists < maalem-before-pg19.dump
+docker compose restart api worker scheduler
+```
+
+Check the site, then remove the old volume when you no longer need it
+(`docker volume ls` shows its name, usually `maalem_postgres`).
+
 ### Backups
 
-The data to keep is the `postgres` volume and, without S3, the `media` volume.
+The data to keep is the `postgres19` volume and, without S3, the `media` volume.
 
 ```sh
 docker compose exec -T db pg_dump -U maalem -Fc maalem > maalem-$(date +%F).dump
