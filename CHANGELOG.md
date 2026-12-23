@@ -50,7 +50,7 @@ First public version.
 - A minimal `.env.example` for Docker Compose and for each app, with only what you are likely to
   set (every variable is in `docs/configuration.md`), the mobile one for
   `flutter run --dart-define-from-file=.env`.
-- One app icon and favicon for every client, drawn from `docs/images/mark.svg`.
+- One app icon and favicon for every client, drawn from `brand/`.
 - Optional Docker Compose services: Mailpit (`--profile mail`) to read every email sent, and
   daily database dumps (`--profile backup`).
 - Optional error tracking for the API with Sentry or GlitchTip (`SENTRY_DSN`).
