@@ -20,10 +20,6 @@ export default {
     '@fontsource/ibm-plex-sans-arabic/arabic-700.css',
   ],
   openapi: 'openapi/openapi.json',
-  family: [
-    ['Moul Ballon', 'https://usmhic.github.io/moulballon/'],
-    ['Lbeldi', 'https://usmhic.github.io/lbeldi/'],
-  ],
   // Guides: [page name, Markdown file]. Titles and summaries are in content/, under docs.
   docs: [
     {
