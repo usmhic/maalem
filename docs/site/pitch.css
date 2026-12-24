@@ -1,0 +1,401 @@
+/* The pitch as a workshop's paperwork. Slab letters, square corners, ruled lines, graph paper, and
+   yellow as a surface rather than an accent. */
+.page-pitch {
+  --round: 0;
+  --hair: color-mix(in srgb, var(--brand) 13%, transparent);
+}
+.page-pitch h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+  line-height: 1.04;
+  color: inherit;
+}
+.page-pitch h3 {
+  font: 700 clamp(1.4rem, 2.1vw, 1.8rem) / 1.15 var(--display);
+}
+[dir='rtl'] .page-pitch h2,
+[dir='rtl'] .page-pitch h3 {
+  line-height: 1.35;
+}
+.graph {
+  background:
+    linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--bg);
+}
+/* The header and the opening sit on the yellow of the rule. */
+.page-pitch .top.on-dark:not(.stuck) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.page-pitch .top .logo .dark {
+  display: block;
+}
+.page-pitch .top .logo .light {
+  display: none;
+}
+.page-pitch .top .button.small {
+  background: var(--brand);
+  color: #fff;
+}
+.bench {
+  position: relative;
+  overflow: clip;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.bench > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  min-height: min(720px, calc(100svh - 126px));
+  padding-block: 32px 48px;
+}
+.bench h1 {
+  font-size: clamp(3rem, 7.4vw, 7rem);
+  line-height: 0.96;
+  color: var(--deep);
+}
+[dir='rtl'] .bench h1 {
+  line-height: 1.2;
+}
+.bench .lead {
+  margin-top: 28px;
+  max-width: 30em;
+}
+.bench .button.accent {
+  background: var(--brand);
+  color: #fff;
+}
+.bench .button.ghost {
+  box-shadow: inset 0 0 0 2px var(--deep);
+  color: var(--deep);
+}
+.bench .button.ghost:hover {
+  background: rgb(22 38 92 / 0.1);
+}
+.bench .rule .arm {
+  stroke: #fff;
+}
+.tape {
+  height: 50px;
+  color: var(--deep);
+  border-top: 2px solid;
+  background:
+    repeating-linear-gradient(90deg, currentcolor 0 2px, transparent 2px 100px) 0 0 / 100% 30px
+      no-repeat,
+    repeating-linear-gradient(90deg, currentcolor 0 2px, transparent 2px 10px) 0 0 / 100% 14px
+      no-repeat;
+}
+.problem {
+  padding-block: clamp(72px, 9vw, 130px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.problem p {
+  font-size: 1.2rem;
+  border-inline-start: 6px solid var(--accent);
+  padding-inline-start: 26px;
+}
+/* The job sheet */
+.who {
+  padding-block: clamp(56px, 8vw, 110px);
+  border-block: 2px solid var(--brand);
+}
+.sheet {
+  background: #fff;
+  border: 2px solid var(--brand);
+  color: var(--ink);
+}
+.sheet h2 {
+  padding: 24px clamp(20px, 3vw, 40px);
+  background: var(--brand);
+  color: #fff;
+}
+.sheet article {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.3fr);
+}
+.sheet article + article {
+  border-top: 2px solid var(--brand);
+}
+.sheet article > * {
+  padding: clamp(20px, 2.6vw, 36px) clamp(20px, 3vw, 40px);
+}
+.sheet article > * + * {
+  border-inline-start: 1px solid var(--line);
+}
+.sheet h3 {
+  color: var(--brand);
+}
+.sheet p {
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+.sheet li,
+.lists li {
+  position: relative;
+  padding-inline-start: 36px;
+}
+.sheet li + li {
+  margin-top: 10px;
+}
+.sheet li::before,
+.lists li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.2em;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--brand);
+  background: var(--accent);
+}
+/* The plan: every step is measured off along the tape. */
+.plan {
+  padding-block: clamp(72px, 9vw, 130px) 0;
+}
+.plan ol {
+  border-inline-start: 0;
+}
+.plan li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(80px, 13vw, 200px);
+}
+.plan li::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 22px);
+  width: 44px;
+  color: var(--deep);
+  background:
+    repeating-linear-gradient(180deg, currentcolor 0 2px, transparent 2px 100px) 0 0 / 28px 100%
+      no-repeat,
+    repeating-linear-gradient(180deg, currentcolor 0 2px, transparent 2px 10px) 0 0 / 12px 100%
+      no-repeat,
+    var(--accent);
+}
+.plan-text {
+  align-self: center;
+  padding-block: 40px;
+}
+.plan-text h3 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+.plan-text p {
+  margin-top: 12px;
+  font-size: 1.12rem;
+  max-width: 30rem;
+}
+.plan li:nth-child(even) .plan-text {
+  order: 2;
+}
+.plan-shot {
+  height: clamp(340px, 34vw, 460px);
+  margin-block: 18px;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  border: 2px solid var(--brand);
+  background: var(--soft);
+  padding-top: 32px;
+}
+.plan-shot .phone {
+  width: min(300px, 78%);
+}
+/* The invoice */
+.model {
+  padding-block: clamp(72px, 9vw, 130px);
+}
+.model .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.model header p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+.invoice {
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--brand);
+  padding: clamp(22px, 3.4vw, 48px);
+}
+.invoice dl {
+  margin: 0;
+}
+.invoice dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.invoice dd {
+  margin: 0;
+  white-space: nowrap;
+  font: 700 1.35rem/1.2 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.invoice dl div:last-child {
+  border: 0;
+  margin: 18px calc(-1 * clamp(22px, 3.4vw, 48px)) 0;
+  padding: 20px clamp(22px, 3.4vw, 48px);
+  background: var(--accent);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.invoice dl div:last-child dd {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+.invoice p {
+  margin-top: 22px;
+  color: var(--muted);
+}
+/* Figures between dimension lines, as on a drawing. */
+.market {
+  padding-block: clamp(72px, 9vw, 130px);
+  border-top: 2px solid var(--brand);
+}
+.market dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: clamp(32px, 5vw, 64px) 0 0;
+}
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.figure dd {
+  position: relative;
+  margin: 0 0 22px;
+  padding-bottom: 26px;
+  color: var(--brand);
+  font: 700 clamp(2.4rem, 4.6vw, 4.2rem) / 1 var(--display);
+}
+.figure dd::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  background:
+    linear-gradient(currentcolor 0 0) 0 50% / 100% 2px no-repeat,
+    linear-gradient(currentcolor 0 0) 0 0 / 2px 100% no-repeat,
+    linear-gradient(currentcolor 0 0) 100% 0 / 2px 100% no-repeat;
+}
+.figure a {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.93rem;
+}
+.today {
+  background: var(--deep);
+  color: #fff;
+  padding-block: clamp(72px, 9vw, 130px);
+}
+.today h2 {
+  max-width: 18em;
+}
+.lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px clamp(32px, 6vw, 96px);
+  margin-top: clamp(32px, 5vw, 60px);
+}
+.lists h3 {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--accent);
+}
+.lists li {
+  padding-block: 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+.lists li::before {
+  top: 1.1em;
+  border-color: var(--accent);
+}
+.lists div + div li::before {
+  background: none;
+}
+.ask {
+  background: var(--accent);
+  color: var(--deep);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.ask .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  align-items: end;
+  justify-content: space-between;
+}
+.ask .wrap > div {
+  flex: 1 1 420px;
+}
+.ask p {
+  margin-top: 18px;
+  max-width: 40rem;
+  font-size: 1.2rem;
+}
+@media (max-width: 860px) {
+  .bench > .wrap,
+  .problem,
+  .model .wrap,
+  .market dl,
+  .lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bench > .wrap {
+    min-height: 0;
+  }
+  .bench .rule {
+    width: 78%;
+  }
+  .sheet article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet article > * {
+    padding-block: 18px 0;
+  }
+  .sheet article > * + * {
+    border: 0;
+  }
+  .sheet article > :last-child {
+    padding-bottom: 24px;
+  }
+  .plan li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline-start: 56px;
+  }
+  .plan li::before {
+    inset-inline-start: 0;
+    width: 32px;
+  }
+  .plan li:nth-child(even) .plan-text {
+    order: 0;
+  }
+  .plan-text {
+    padding-block: 28px 4px;
+  }
+}
+/* The picture for shared links */
+.share .bench > .wrap {
+  min-height: 504px;
+  padding-block: 0 24px;
+}
+.share .bench h1 {
+  font-size: 5rem;
+}
+.share .rule svg {
+  width: 88%;
+}

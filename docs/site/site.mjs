@@ -3,7 +3,7 @@ export default {
   repo: 'usmhic/maalem',
   license: 'AGPL-3.0-or-later',
   defaultLang: 'fr',
-  themeColor: '#233f94',
+  themeColor: '#ffc533',
   logo: {
     main: 'brand/logo.svg',
     dark: 'brand/logo-dark.svg',
@@ -11,8 +11,9 @@ export default {
     arDark: 'brand/logo-ar-dark.svg',
     icon: 'brand/icon.svg',
   },
-  social: 'apps/web/static/social.png',
   fonts: [
+    '@fontsource/zilla-slab/700.css',
+    '@fontsource-variable/changa/index.css',
     '@fontsource-variable/ibm-plex-sans/index.css',
     '@fontsource/ibm-plex-sans-arabic/arabic-400.css',
     '@fontsource/ibm-plex-sans-arabic/arabic-600.css',
@@ -20,11 +21,10 @@ export default {
   ],
   openapi: 'openapi/openapi.json',
   family: [
-    ['Moul Ballon', 'https://github.com/usmhic/moulballon'],
-    ['Lbeldi', 'https://github.com/usmhic/lbeldi'],
+    ['Moul Ballon', 'https://usmhic.github.io/moulballon/'],
+    ['Lbeldi', 'https://usmhic.github.io/lbeldi/'],
   ],
   // Guides: [page name, Markdown file]. Titles and summaries are in content/, under docs.
-  firstGuide: 'tutorial',
   docs: [
     {
       id: 'learn',
@@ -64,15 +64,27 @@ export default {
       ],
     },
   ],
-  // Screenshots, by name in shots/<language>/.
+  // Who to write to about the project.
+  contact: 'https://oussama.hichou.me/#contact',
+  // The amounts of the invoice, in dirhams, in the order of content/, under model.
+  invoice: [250, 12.5, 25, 37.5],
+  // Where the figures in content/, under market, were published.
+  market: [
+    [
+      'Maroc.ma / HCP',
+      'https://www.maroc.ma/fr/actualites/le-secteur-informel-compte-environ-203-millions-dunites-de-production',
+    ],
+    [
+      'Le Matin / HCP',
+      'https://lematin.ma/economie/informel-au-maroc-2-millions-dunites-lintegration-tarde/282262',
+    ],
+    [
+      'le360 / ANRT',
+      'https://fr.le360.ma/economie/un-quart-des-marocains-achetent-desormais-en-ligne-en-hausse-de-65-en-cinq-ans_NJBP7FBCGJF4TCG4MKYEVOJMU4/',
+    ],
+  ],
+  // The walkthrough's screenshots, by name in shots/<language>/.
   steps: ['phone-home', 'phone-search', 'phone-pro', 'phone-booking', 'phone-dashboard'],
-  featureShots: ['search', 'phone-booking', 'phone-pro', 'dashboard'],
-  languageShot: 'phone-home',
-  quickstart: `git clone https://github.com/usmhic/maalem.git
-cd maalem
-docker compose up --build -d
-docker compose run --rm api python manage.py seed_demo
-# http://localhost:8080`,
   // The system, left to right.
   nodes: [
     { id: 'browser', column: 0, name: 'Browser' },

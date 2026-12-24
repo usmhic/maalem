@@ -1,4 +1,5 @@
-/* Maalem: work-clothes blue, folding-rule yellow, IBM Plex. The same values as apps/web/src/app.css. */
+/* Maalem: work-clothes blue, folding-rule yellow, IBM Plex for text. The same values as
+   apps/web/src/app.css. Titles are in a slab (Zilla Slab, and the squared Changa in Arabic). */
 :root {
   --bg: #fff;
   --soft: #f0f3fc;
@@ -13,7 +14,11 @@
   --link: #233f94;
   --focus: #3557bf;
   --font: 'IBM Plex Sans Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --display: 'IBM Plex Sans Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --display: 'Zilla Slab', 'Changa Variable', Georgia, serif;
+  --heavy: 700;
+  --tight: -0.02em;
+  --card: 0;
+  --round: 0;
   --bullet: circle(38%);
   --ticks:
     repeating-linear-gradient(90deg, currentcolor 0 2px, transparent 2px 80px) 0 0 / 100% 100%,
@@ -29,17 +34,6 @@
   color: var(--accent);
   background: var(--ticks);
   transform: scaleY(-1);
-}
-.strip {
-  position: relative;
-}
-.strip::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 14px;
-  background: var(--ticks);
-  opacity: 0.75;
 }
 
 /* --fold: 0 is the open M, 1 is the rule closed in a pocket. */
@@ -104,15 +98,15 @@
 /* A booking, slid along the rule */
 .job {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 }
 .money {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .money div {
-  border-radius: 12px;
   background: rgb(255 255 255 / 0.09);
   padding: 18px 16px;
   display: grid;
@@ -133,6 +127,17 @@
 .money div.on {
   background: var(--accent);
   color: var(--on-accent);
+}
+@media (max-width: 620px) {
+  .money {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .money div {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    padding-block: 12px;
+  }
 }
 .stop {
   display: grid;

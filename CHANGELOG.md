@@ -23,9 +23,10 @@ First public version.
   lettering (`brand/`), work-clothes blue with a yellow accent, the IBM Plex Sans family in both
   scripts, line icons for services instead of emoji, a sharing picture, and a guide in
   `docs/brand.md`.
-- A documentation website in French, English, Arabic and Spanish (`docs/site/`): presentation,
-  architecture, guides and API reference, published to GitHub Pages by a workflow each time the
-  documentation changes on `main`.
+- A project website (`docs/site/`), published to GitHub Pages by a workflow each time it changes on
+  `main`: a business pitch in French, English, Arabic and Spanish with its own titles, layout and
+  link previews, then technical pages in English with the architecture, the guides, the API
+  reference, how to contribute and how to start with an AI coding assistant.
 - API (Django 6.1, Django Ninja): accounts, professionals and their services, hours and
   time off, search, bookings with quotes, payments through CMI or a sandbox gateway, fee
   policies, earnings and payouts, reviews, messages, notifications, disputes and a back

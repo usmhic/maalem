@@ -12,7 +12,6 @@ on:
       - 'examples/**'
       - 'brand/**'
       - 'openapi/**'
-      - 'apps/web/static/social.png'
       - .github/workflows/pages.yml
   pull_request:
     paths: *paths

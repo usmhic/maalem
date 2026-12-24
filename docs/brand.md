@@ -54,6 +54,10 @@ for both scripts, so *Youssef Plomberie* inside an Arabic sentence looks at home
 self-hosted: the web app through [Fontsource](https://fontsource.org), the mobile app in
 `assets/fonts`. The mobile app needs only the Arabic files, which also hold the Latin letters.
 
+On the project website, titles use a louder pair: [Zilla Slab](https://fontsource.org/fonts/zilla-slab), sturdy
+like a painted shop sign, and [Changa](https://fontsource.org/fonts/changa) in Arabic, on large areas of
+yellow. The apps keep IBM Plex, which stays clear at small sizes.
+
 Headings are bold with slightly tighter letters; Arabic never gets negative letter spacing,
 which would break its joins, and has taller lines.
 

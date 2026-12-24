@@ -1,31 +1,52 @@
 export default {
   name: 'Maalem',
   meta: {
-    title: 'Find and book a trusted tradesperson in Morocco',
+    title: 'The trusted tradesperson, booked and paid for safely',
     description:
-      'Find a plumber, an electrician or a painter in your city, book a time and pay online. A free, open source marketplace for Morocco, in French, English, Arabic and Spanish.',
+      'Maalem finds you a checked professional in your city, books the time and keeps your payment safe until the work is done.',
     tagline: 'A maalem is a master of a trade: the one you call because they do it properly.',
   },
   hero: {
     title: 'The right hands for the job.',
     lead: 'Maalem finds you a checked professional in your city, books the time and keeps your payment safe until the work is done.',
     cta: 'See it work',
-    cta2: 'Run it yourself',
   },
-  strip: [
-    'Plumbing',
-    'Electricity',
-    'Air conditioning',
-    'Appliances',
-    'Painting',
-    'Carpentry',
-    'Masonry and tiling',
-    'Locksmithing',
-    'Waterproofing',
-    'Cleaning',
-    'Gardening',
-    'Moving',
-  ],
+  problem: {
+    title: 'Finding someone good shouldn’t take a cousin with the right number.',
+    text: 'You ask around, wait for a call back, learn the price at the end and pay in cash. The good tradesperson loses too: nothing shows their work, and nothing promises they’ll be paid.',
+  },
+  cases: {
+    title: 'Who it’s for',
+    items: [
+      {
+        who: 'Customers',
+        title: 'Water on the floor, new in the city',
+        points: [
+          'See who is free this week',
+          'Know the price before the visit',
+          'Pay without handing over cash',
+        ],
+      },
+      {
+        who: 'Professionals',
+        title: 'Good at the trade, tired of phone calls',
+        points: [
+          'Choose hours and districts',
+          'Get booked jobs, already paid',
+          'Build a reputation that follows you',
+        ],
+      },
+      {
+        who: 'Cities and networks',
+        title: 'A local service to launch',
+        points: [
+          'Host your own marketplace',
+          'Set fees by city and by trade',
+          'Open a new city without code',
+        ],
+      },
+    ],
+  },
   steps: {
     title: 'From the leak to the last screw',
     lead: 'These are real screens, taken from the app with its demo data.',
@@ -74,312 +95,48 @@ export default {
       ],
     ],
   },
-  features: {
-    title: 'A marketplace, not a phone book',
+  market: {
+    title: 'Why now',
+    values: ['2.03 million', '85.5%', '24.9%'],
     items: [
-      ['Search that narrows down', 'By trade, city, district, price and rating.'],
-      [
-        'Money in safe hands',
-        'Paid online, held during the job, refunded by clear rules if it is cancelled.',
-      ],
-      [
-        'Prices up front',
-        'Fixed, by the hour, by the square metre, or on quote. The fee shows before you book.',
-      ],
-      [
-        'A workshop for professionals',
-        'Requests, weekly hours, time off, quotes, reviews, earnings and payouts.',
-      ],
-      [
-        'Ask first',
-        'A chat and short paid consultations, for when you’re not sure what is broken.',
-      ],
-      [
-        'Someone to turn to',
-        'Staff approve every professional and settle disputes from their own back office.',
-      ],
-      [
-        'Web, Android and iOS',
-        'The same bookings everywhere, and the web pages work even without JavaScript.',
-      ],
+      'informal businesses in Morocco in 2023, all trades together.',
+      'of them are one person, working alone.',
+      'of Moroccans bought something online in 2024, up from 15.1% in 2019.',
     ],
   },
-  langs: {
-    title: 'Four languages, both directions',
-    text: 'French, English, Arabic and Spanish. One typeface family draws both scripts, and the whole layout turns around for Arabic.',
-  },
-  cases: {
-    title: 'Who it’s for',
+  model: {
+    title: 'Maalem earns when the job is done.',
+    text: 'A 250 MAD repair, with the fees set by default:',
     items: [
-      {
-        who: 'Customers',
-        title: 'Water on the floor, new in the city',
-        points: [
-          'See who is free this week',
-          'Know the price before the visit',
-          'Pay without handing over cash',
-        ],
-      },
-      {
-        who: 'Professionals',
-        title: 'Good at the trade, tired of phone calls',
-        points: [
-          'Choose hours and districts',
-          'Get booked jobs, already paid',
-          'Build a reputation that follows you',
-        ],
-      },
-      {
-        who: 'Cities and networks',
-        title: 'A local service to launch',
-        points: [
-          'Host your own marketplace',
-          'Set fees by city and by trade',
-          'Open a new city without code',
-        ],
-      },
+      'Price of the job',
+      'Service fee paid by the customer, 5%',
+      'Commission paid by the professional, 10%',
+      'Maalem keeps',
     ],
+    note: 'Before card processing costs. Fees are set by city and by trade, and the customer sees theirs before booking.',
   },
-  tryit: {
-    title: 'Open the workshop on your machine',
-    text: 'Two commands start the whole platform and fill it with eight professionals in six cities. You only need Docker.',
-    cta: 'Follow the tutorial',
-    after:
-      'Sign in as amina@demo.maalem.ma (customer), youssef.plombier@demo.maalem.ma (professional) or staff@demo.maalem.ma. The password is maalem-demo.',
-  },
-  next: { tech: 'How it’s built', contribute: 'Take part', docs: 'Read the guides' },
-  tech: {
-    title: 'Built like good joinery',
-    lead: 'One Django API, one PostgreSQL database, and clients for the web, Android and iOS. Every piece fits through one checked contract.',
-    facts: [
-      ['{endpoints}', 'API operations, all in the contract'],
-      ['3', 'clients on one API: web, Android, iOS'],
-      ['85%', 'minimum test coverage of the API'],
-      ['4', 'languages, checked by tests'],
-    ],
-    flow: {
-      title: 'Follow a request',
-      text: 'Pick a scenario and watch which part of the system does the work.',
-      nodes: {
-        browser: 'HTML and forms',
-        mobile: 'Android and iOS',
-        web: 'Renders pages, keeps the session',
-        api: 'Owns data and rules',
-        worker: 'Emails and push',
-        scheduler: 'Deadlines and earnings',
-        db: 'Data and task queue',
-        redis: 'Cache and rate limits',
-        cmi: 'Card payments',
-        files: 'Photos',
-      },
-      flows: [
-        {
-          name: 'Request a booking',
-          steps: [
-            ['browser', 'The customer sends the form. It works without JavaScript.'],
-            ['web', 'SvelteKit adds the token from an httpOnly cookie and calls the API.'],
-            [
-              'api',
-              'The API locks the professional’s row, so two people can’t take the same slot.',
-            ],
-            ['db', 'The booking, its price and its first event are saved together.'],
-            ['worker', 'The professional gets a notification in their own language.'],
-          ],
-        },
-        {
-          name: 'Pay for it',
-          steps: [
-            ['mobile', 'The app opens the checkout page in a browser window.'],
-            ['cmi', 'The customer pays on CMI’s own page. No card number reaches Maalem.'],
-            [
-              'api',
-              'CMI calls back with a signed result. Only this confirms the booking, never the browser.',
-            ],
-            [
-              'db',
-              'The payment keeps a copy of the fees used, and the professional’s share is held.',
-            ],
-          ],
-        },
-        {
-          name: 'Release the earnings',
-          steps: [
-            ['scheduler', 'It looks for finished jobs whose dispute window is over.'],
-            ['db', 'Held earnings become available, once.'],
-            ['worker', 'The professional is told that the money is ready.'],
-            ['api', 'They ask for a payout, and staff mark it as paid.'],
-          ],
-        },
-      ],
-    },
-    decisions: {
-      title: 'Decisions, with their price',
-      items: [
-        [
-          'One API for every client',
-          'The web, Android and iOS follow the same rules because there is only one place that knows them. CI fails if the contract drifts from the code.',
-          'A change in the API means regenerating the types.',
-        ],
-        [
-          'PostgreSQL holds the queue',
-          'Tasks live next to the data, so a booking and its notification are saved or lost together, with no broker to run.',
-          'Very high volumes would need a dedicated queue.',
-        ],
-        [
-          'Tokens stay out of the browser',
-          'The web server keeps them in httpOnly cookies, out of reach of any script on the page.',
-          'Every page needs a running Node server.',
-        ],
-        [
-          'Only the bank confirms a payment',
-          'A return to the site proves nothing. The signed callback does.',
-          'The server must be reachable from the internet to take cards.',
-        ],
-        [
-          'Fees are data',
-          'A policy per city, trade and kind of booking, edited in the admin. Each payment keeps a copy, so past ones never change.',
-          'Staff must take care when they edit them.',
-        ],
-        [
-          'One state machine for bookings',
-          'Every change of status goes through one function that checks it and writes it to the history.',
-          'A new status touches the API and every client.',
-        ],
-      ],
-    },
-    stack: {
-      title: 'The stack',
-      parts: {
-        api: [
-          'API',
-          'Typed endpoints that validate and check permissions, over services that hold the rules.',
-        ],
-        db: [
-          'Data',
-          'PostgreSQL keeps the data and the tasks. Redis is a cache you can leave out.',
-        ],
-        web: [
-          'Web app',
-          'Server-rendered pages and form actions, with types generated from the contract.',
-        ],
-        mobile: [
-          'Mobile app',
-          'One codebase, tokens in the phone’s secure storage, and the same paths as the web.',
-        ],
-        tests: [
-          'Tests',
-          'Against a real PostgreSQL for the API, and through real screens for the mobile app.',
-        ],
-        ops: [
-          'Delivery',
-          'One Compose file with HTTPS through Caddy, and images published on each merge.',
-        ],
-      },
-    },
-    integrations: {
-      title: 'What it connects to',
-      items: [
-        [
-          'CMI',
-          'Card payments through Moroccan banks. A sandbox replaces them in development, and production refuses it.',
-        ],
-        [
-          'Your push service',
-          'Phones are registered and messages are ready. Plug in Firebase, APNs or UnifiedPush with one class; until then, notifications stay in the app.',
-        ],
-        ['S3-compatible storage', 'Photos on disk by default, or in a bucket behind a CDN.'],
-        ['SMTP', 'Emails through any provider, set with one URL.'],
-        ['Sentry or GlitchTip', 'Error reports without user details, cookies or request bodies.'],
-        [
-          'Your app',
-          'The API is public and documented. The example books a plumber in a few lines.',
-        ],
-      ],
-    },
-    api: {
-      title: 'An API you can read',
-      text: 'JSON over HTTP, stable error codes, times with their zone and money in centimes. Searching for a professional needs no account.',
-    },
-    quality: {
-      title: 'What keeps it honest',
-      items: [
-        [
-          'Passwords and sessions',
-          'Argon2 hashes, 15-minute access tokens, and refresh tokens you can revoke.',
-        ],
-        ['Exact money', 'Amounts are whole centimes. Floating point is never used for a price.'],
-        ['Tests on the real thing', 'API tests use PostgreSQL, not a mock.'],
-        ['Screens under test', 'The mobile tests drive the real screens.'],
-        ['Readable by everyone', 'Text contrast meets WCAG AA, and layouts flip for Arabic.'],
-        [
-          'A contract that can’t drift',
-          'CI exports the schema and the clients’ types again and compares them.',
-        ],
-      ],
-    },
-    scale: {
-      title: 'Grows when you need it',
-      text: 'The same images go from one small server to several cities. Each stage says when to move on.',
-      items: [
-        ['One server', 'Docker Compose, for up to a few thousand bookings a day.'],
-        [
-          'Two or more',
-          'A managed database, S3 for photos and identical app servers behind a balancer.',
-        ],
-        [
-          'Several cities',
-          'Read replicas, a CDN and separate workers, when measurements ask for them.',
-        ],
-      ],
-    },
-  },
-  contribute: {
-    title: 'Bring your tools',
-    lead: 'Fix a sentence, add a trade, build a feature. The tutorial takes you through the whole project in an afternoon.',
-    stepsTitle: 'Your first change',
-    steps: [
+  today: {
+    title: 'The platform is built. Now it needs its first professionals.',
+    done: [
+      'Working today',
       [
-        'Get the code',
-        'You need Python 3.14 with uv, Node.js 26 with pnpm, and Flutter only for the mobile app.',
-      ],
-      [
-        'Start the platform',
-        'The whole stack with demo data. The development guide also runs each app on its own.',
-      ],
-      ['Run the checks', 'The same ones as CI: linters, types and tests.'],
-      [
-        'Open a pull request',
-        'Work on a branch and use Conventional Commits. CI also builds the images and the apps.',
+        'Search, booking, quotes, reviews and disputes',
+        'Online payment through CMI, held until the job is done',
+        'A website and a mobile app',
+        'Six cities, four languages and a back office',
       ],
     ],
-    waysTitle: 'Ways to help',
-    ways: [
-      ['Write a feature', 'Chapter 3 of the tutorial adds one, from the API to the page.'],
+    next: [
+      'What comes next',
       [
-        'Improve a translation',
-        'Each language is one file. A test tells you if something is missing.',
+        'One first city and two or three trades',
+        'Professionals met and approved one by one',
+        'A payment contract with a bank',
       ],
-      ['Report a problem', 'Say what you did, what you expected and what happened.'],
-      ['Report a vulnerability', 'Privately, please. The security policy says how.'],
     ],
   },
-  docs: {
-    tutorial: ['Tutorial', 'Four chapters, from the first run to the first pull request'],
-    'tutorial-1': ['1. Run it', 'Start the platform and look around in each role'],
-    'tutorial-2': ['2. Follow a booking', 'Play both sides with curl and read the code behind'],
-    'tutorial-3': ['3. Your first change', 'Build a small feature through every layer'],
-    'tutorial-4': ['4. Where next', 'Pick a first contribution'],
-    architecture: ['Architecture', 'Components, booking flow, money and decisions'],
-    design: ['Brand guide', 'Logo, colours, type and icons'],
-    scaling: ['Scaling and hosting', 'Three stages, costs, and going beyond Morocco'],
-    development: ['Development', 'Set up, run and test each app'],
-    configuration: ['Configuration', 'Every setting, its default and when you need it'],
-    deployment: ['Deployment', 'Go live with HTTPS, backups and updates'],
-    api: ['Using the API', 'Sign in, book, handle errors and page through results'],
-    'example-book-a-pro': ['Book a professional', 'A typed script that searches, prices and books'],
-    contributing: ['Contribution guide', 'Branches, commits, reviews and tests'],
-    'code-of-conduct': ['Code of conduct', 'How we treat each other'],
-    security: ['Security policy', 'Report a vulnerability in private'],
-    changelog: ['Changelog', 'What changed, version by version'],
+  ask: {
+    title: 'Do you know a trade, or a city?',
+    text: 'Professionals, networks, cities, banks: let’s talk. We can show you the platform with your trades and your districts.',
   },
 };
