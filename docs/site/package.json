@@ -18,7 +18,7 @@
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/zilla-slab": "^5.3.1",
     "highlight.js": "^11.13.0",
-    "marked": "^16.4.2",
+    "marked": "^18.4.2",
     "mermaid": "^13.0.0",
     "yaml": "^2.9.1"
   },
