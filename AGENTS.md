@@ -21,6 +21,7 @@ examples/      book-a-pro: a typed TypeScript client of the API            -> ts
 openapi/       openapi.json, generated from the API; clients' types are generated from it
 brand/         logo files, the source of every icon
 docs/          architecture, brand, scaling, configuration, deployment, development, api, tutorial
+docs/site/     the website on GitHub Pages: its texts in four languages and its generator (README.md there)
 ```
 
 ## Commands

@@ -12,6 +12,9 @@ their city, book them and pay online; professionals manage their requests, hours
 earnings. Built for all of Morocco, with six cities at launch and room to grow abroad, in
 French, Arabic, English and Spanish, on the web, Android and iOS. Free and open source.
 
+**[Visit the project website](https://usmhic.github.io/maalem/)** for a tour, the architecture and
+every guide, in four languages.
+
 [![CI](https://github.com/usmhic/maalem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/usmhic/maalem/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
@@ -150,6 +153,9 @@ from [.env.example](.env.example). Every variable is listed in
 [docs/configuration.md](docs/configuration.md).
 
 ## Documentation
+
+Everything below is also on the [project website](https://usmhic.github.io/maalem/), built from
+this repository by [docs/site](docs/site/README.md).
 
 - [Tutorial](docs/tutorial/README.md): run the platform, follow one booking, make your first change
 - [Architecture](docs/architecture.md): components, booking and payment flow, languages, cities, key decisions

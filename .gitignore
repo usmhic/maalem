@@ -44,3 +44,6 @@ apps/mobile/android/local.properties
 .idea/
 .DS_Store
 Thumbs.db
+
+# Documentation site
+docs/site/dist/

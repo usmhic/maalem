@@ -18,6 +18,13 @@ updates:
       # typescript-eslint and svelte-check don't support TypeScript 7 yet (Dec 2026).
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /docs/site
+    schedule:
+      interval: weekly
+    groups:
+      docs-site:
+        patterns: ["*"]
   - package-ecosystem: pub
     directory: /apps/mobile
     schedule:
