@@ -101,11 +101,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               Text(l.proOnboardingIntro),
               const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                key: ValueKey(_city),
-                initialValue: _city,
-                decoration: InputDecoration(labelText: l.proCity),
-                items: [for (final c in _cities) DropdownMenuItem(value: c.slug, child: Text(c.name))],
+              ChoiceField<String>(
+                label: l.proCity,
+                value: _city,
+                options: {for (final c in _cities) c.slug: c.name},
                 onChanged: _chooseCity,
               ),
               const SizedBox(height: 16),

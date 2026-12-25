@@ -131,7 +131,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> with WidgetsB
   }
 
   Future<void> _acceptQuote(Quote q) async {
-    final when = await _pickDateTime();
+    final when = await pickDateTime(context, days: 60);
     if (when == null || !mounted) return;
     try {
       final booking = await context.api.acceptQuote(q.id, Fmt.isoInMorocco(when));
@@ -140,20 +140,6 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> with WidgetsB
     } on Exception catch (e) {
       if (mounted) showMessage(context, errorMessage(context.l, e), error: true);
     }
-  }
-
-  Future<DateTime?> _pickDateTime() async {
-    final now = DateTime.now();
-    final date = await showDatePicker(
-      context: context,
-      firstDate: now,
-      lastDate: now.add(const Duration(days: 60)),
-      initialDate: now.add(const Duration(days: 1)),
-    );
-    if (date == null || !mounted) return null;
-    final time = await showTimePicker(context: context, initialTime: const TimeOfDay(hour: 9, minute: 0));
-    if (time == null) return null;
-    return DateTime(date.year, date.month, date.day, time.hour, time.minute);
   }
 
   // --- Professional actions ----------------------------------------------------------
@@ -233,7 +219,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> with WidgetsB
       body: AsyncBody(
         future: _booking,
         onRetry: _reload,
-        builder: (context, b) => RefreshIndicator(
+        builder: (context, b) => RefreshIndicator.adaptive(
           onRefresh: () async {
             _reload();
             await _booking;
@@ -528,7 +514,10 @@ class _ReviewSheetState extends State<_ReviewSheet> {
               IconButton(
                 tooltip: '$i',
                 iconSize: 36,
-                onPressed: () => setState(() => _rating = i),
+                onPressed: () {
+                  Haptics.select();
+                  setState(() => _rating = i);
+                },
                 icon: Icon(i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded, color: Brand.amber600),
               ),
           ],
@@ -576,11 +565,11 @@ class _DisputeSheetState extends State<_DisputeSheet> {
     return _SheetFrame(
       title: l.bookingsDispute,
       children: [
-        DropdownButtonFormField<String>(
-          initialValue: _reason,
-          decoration: InputDecoration(labelText: l.bookingsDisputeReason),
-          items: [for (final r in reasons) DropdownMenuItem(value: r, child: Text(disputeReasonLabel(l, r)))],
-          onChanged: (v) => setState(() => _reason = v ?? _reason),
+        ChoiceField<String>(
+          label: l.bookingsDisputeReason,
+          value: _reason,
+          options: {for (final r in reasons) r: disputeReasonLabel(l, r)},
+          onChanged: (v) => setState(() => _reason = v),
         ),
         TextField(
           controller: _description,

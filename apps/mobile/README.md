@@ -47,6 +47,14 @@ Payments open the API's checkout page in an in-app browser; the booking screen
 refreshes when you come back. With the sandbox gateway, that page lets you
 approve or refuse the payment.
 
+## Native on each phone
+
+The same screens take the shape people know from the rest of their phone: Cupertino on an iPhone,
+Material 3 on Android, light or dark as the phone is set. `lib/ui/widgets/adaptive.dart` holds every piece
+that differs (search box, segments, choice lists, date and time, questions, haptics) and `lib/routing/shell.dart`
+the tab bar. Screens use those and never check the platform themselves. Spinners, pull to refresh and switches use
+Flutter's own `.adaptive` widgets.
+
 ## Checks
 
 ```sh

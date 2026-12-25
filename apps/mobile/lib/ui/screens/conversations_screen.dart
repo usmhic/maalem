@@ -55,7 +55,7 @@ class _ConversationListState extends State<_ConversationList> {
     return AsyncBody(
       future: _conversations,
       onRetry: _reload,
-      builder: (context, conversations) => RefreshIndicator(
+      builder: (context, conversations) => RefreshIndicator.adaptive(
         onRefresh: _reload,
         child: Readable(
           child: conversations.isEmpty

@@ -25,10 +25,14 @@ First public version.
   Arabic. Search shows the main fields first and keeps the others behind "More filters"; a
   booking shows its price and what to do next right after its details; times are grouped by day;
   the professional's hours take one line per day; buttons, links and fields are easier to tap.
+- The mobile app follows each phone's own style: Cupertino tab bar, search box, segments, date wheel,
+  switches and questions on an iPhone, Material 3 on Android, with haptics on both. Lists open in a
+  sheet, with a search box when they are long, and the city has its own button next to the trades.
 - The menu works without JavaScript, and the footer stays at the bottom of short pages.
 
 ### Fixed
 
+- Mobile: phone numbers no longer read backwards in Arabic.
 - Signing in, signing up, refreshing a session and sending messages shared one rate limit, so using
   one could block another. Each now has its own.
 - Form errors name the field in the reader's language.

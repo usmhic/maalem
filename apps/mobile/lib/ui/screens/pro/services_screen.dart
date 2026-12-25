@@ -79,7 +79,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
           onRetry: _reload,
           builder: (context, data) {
             final (services, categories) = data;
-            return RefreshIndicator(
+            return RefreshIndicator.adaptive(
               onRefresh: _reload,
               child: Readable(
                 child: services.isEmpty
@@ -216,10 +216,10 @@ class _ServiceFormState extends State<_ServiceForm> {
           children: [
             Text(editing ? l.commonEdit : l.proAddService, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              initialValue: _category,
-              decoration: InputDecoration(labelText: l.bookCategory),
-              items: [for (final c in widget.categories) DropdownMenuItem(value: c.slug, child: Text(c.name))],
+            ChoiceField<String>(
+              label: l.bookCategory,
+              value: _category,
+              options: {for (final c in widget.categories) c.slug: c.name},
               // The category of an existing service cannot be changed.
               onChanged: editing ? null : (v) => setState(() => _category = v),
             ),
@@ -237,14 +237,13 @@ class _ServiceFormState extends State<_ServiceForm> {
               decoration: InputDecoration(labelText: l.proServiceDescription),
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              initialValue: _unit,
-              decoration: InputDecoration(labelText: l.proPricingUnit),
-              items: [
-                for (final unit in const ['fixed', 'hourly', 'per_sqm', 'on_quote'])
-                  DropdownMenuItem(value: unit, child: Text(unitLabel(l, unit))),
-              ],
-              onChanged: (v) => setState(() => _unit = v ?? _unit),
+            ChoiceField<String>(
+              label: l.proPricingUnit,
+              value: _unit,
+              options: {
+                for (final unit in const ['fixed', 'hourly', 'per_sqm', 'on_quote']) unit: unitLabel(l, unit),
+              },
+              onChanged: (v) => setState(() => _unit = v),
             ),
             const SizedBox(height: 12),
             Row(
@@ -270,7 +269,7 @@ class _ServiceFormState extends State<_ServiceForm> {
                 ),
               ],
             ),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               value: _active,
               onChanged: (v) => setState(() => _active = v),

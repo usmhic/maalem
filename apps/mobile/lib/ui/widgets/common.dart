@@ -3,11 +3,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme.dart';
 import '../l10n.dart';
+import 'adaptive.dart';
+
+export 'adaptive.dart';
 
 /// The direction of text that people wrote themselves (a bio, a review, a message), taken from
 /// its own letters: a French bio reads left to right even when the app is in Arabic.
 TextDirection contentDirection(String text) =>
     Bidi.detectRtlDirectionality(text) ? TextDirection.rtl : TextDirection.ltr;
+
+/// Phone numbers read left to right in every language; in Arabic they still sit on the right.
+TextAlign numberAlign(BuildContext context) =>
+    Directionality.of(context) == TextDirection.rtl ? TextAlign.right : TextAlign.left;
 
 /// Shows a spinner, an error with a retry button, or [builder]'s content.
 class AsyncBody<T> extends StatelessWidget {
@@ -27,7 +34,7 @@ class AsyncBody<T> extends StatelessWidget {
         }
         if (snapshot.connectionState != ConnectionState.done) {
           return const Center(
-            child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()),
+            child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator.adaptive()),
           );
         }
         return builder(context, snapshot.data as T);
@@ -289,6 +296,7 @@ class Readable extends StatelessWidget {
 }
 
 void showMessage(BuildContext context, String message, {bool error = false}) {
+  error ? Haptics.error() : Haptics.success();
   final messenger = ScaffoldMessenger.of(context);
   messenger.hideCurrentSnackBar();
   messenger.showSnackBar(
@@ -310,79 +318,4 @@ Future<bool> runAction(BuildContext context, Future<void> Function() action, {St
     if (context.mounted) showMessage(context, errorMessage(context.l, e), error: true);
     return false;
   }
-}
-
-Future<bool> confirm(
-  BuildContext context, {
-  required String title,
-  String? message,
-  String? confirmLabel,
-  bool danger = false,
-}) async {
-  final l = context.l;
-  final result = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(title),
-      content: message == null ? null : Text(message),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.commonCancel)),
-        FilledButton(
-          style: danger ? FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error) : null,
-          onPressed: () => Navigator.pop(context, true),
-          child: Text(confirmLabel ?? l.commonConfirm),
-        ),
-      ],
-    ),
-  );
-  return result ?? false;
-}
-
-/// Ask for one line or paragraph of text. Returns null when cancelled.
-Future<String?> promptText(
-  BuildContext context, {
-  required String title,
-  String? label,
-  String? hint,
-  String? message,
-  String? confirmLabel,
-  bool required = false,
-  bool multiline = true,
-  TextInputType? keyboardType,
-}) {
-  final controller = TextEditingController();
-  final l = context.l;
-  return showDialog<String>(
-    context: context,
-    builder: (context) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(
-        title: Text(title),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (message != null) ...[Text(message), const SizedBox(height: 12)],
-            TextField(
-              controller: controller,
-              autofocus: true,
-              keyboardType: keyboardType ?? (multiline ? TextInputType.multiline : TextInputType.text),
-              minLines: multiline ? 2 : 1,
-              maxLines: multiline ? 5 : 1,
-              decoration: InputDecoration(labelText: label, hintText: hint),
-              onChanged: (_) => setState(() {}),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(l.commonCancel)),
-          FilledButton(
-            onPressed: required && controller.text.trim().isEmpty
-                ? null
-                : () => Navigator.pop(context, controller.text.trim()),
-            child: Text(confirmLabel ?? l.commonConfirm),
-          ),
-        ],
-      ),
-    ),
-  );
 }

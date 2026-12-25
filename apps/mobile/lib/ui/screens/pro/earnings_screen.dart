@@ -64,7 +64,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
       body: AsyncBody(
         future: _data,
         onRetry: _reload,
-        builder: (context, data) => RefreshIndicator(
+        builder: (context, data) => RefreshIndicator.adaptive(
           onRefresh: _reload,
           child: Readable(child: _content(data)),
         ),

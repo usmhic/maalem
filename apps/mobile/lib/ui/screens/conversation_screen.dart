@@ -141,7 +141,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       ),
       body: Builder(
         builder: (context) {
-          if (_loading && conversation == null) return const Center(child: CircularProgressIndicator());
+          if (_loading && conversation == null) return const Center(child: CircularProgressIndicator.adaptive());
           if (_error != null && conversation == null) return ErrorState(error: _error!, onRetry: _load);
           return Readable(
             child: Column(
@@ -272,7 +272,7 @@ class _Composer extends StatelessWidget {
               tooltip: l.commonSend,
               onPressed: sending ? null : onSend,
               icon: sending
-                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator.adaptive(strokeWidth: 2))
                   : const Icon(Icons.send_rounded),
             ),
           ],

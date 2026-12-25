@@ -189,7 +189,10 @@ class _BookScreenState extends State<BookScreen> {
                   FilledButton(
                     onPressed: _sending ? null : _submit,
                     child: _sending
-                        ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator.adaptive(strokeWidth: 2),
+                          )
                         : Text(l.bookSubmit),
                   ),
                   const SizedBox(height: 8),
@@ -260,10 +263,10 @@ class _BookScreenState extends State<BookScreen> {
             if (_consultation) ...[
               Text(l.providerConsultationHint),
               const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                initialValue: _category,
-                decoration: InputDecoration(labelText: l.bookCategory),
-                items: [for (final c in provider.categories) DropdownMenuItem(value: c.slug, child: Text(c.name))],
+              ChoiceField<String>(
+                label: l.bookCategory,
+                value: _category,
+                options: {for (final c in provider.categories) c.slug: c.name},
                 onChanged: (v) => setState(() {
                   _category = v;
                   if (_slot != null) _estimate = context.api.estimate(_draft);
@@ -273,21 +276,10 @@ class _BookScreenState extends State<BookScreen> {
                 const SizedBox(height: 12),
                 Text(l.bookMode),
                 const SizedBox(height: 6),
-                SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(
-                      value: 'on_site',
-                      label: Text(l.bookOnSite),
-                      icon: const Icon(Icons.home_repair_service_outlined),
-                    ),
-                    ButtonSegment(
-                      value: 'remote',
-                      label: Text(l.bookRemote),
-                      icon: const Icon(Icons.videocam_outlined),
-                    ),
-                  ],
-                  selected: {_mode},
-                  onSelectionChanged: (v) => setState(() => _mode = v.first),
+                Segments<String>(
+                  options: {'on_site': l.bookOnSite, 'remote': l.bookRemote},
+                  value: _mode,
+                  onChanged: (v) => setState(() => _mode = v),
                 ),
               ],
             ],
@@ -307,7 +299,7 @@ class _BookScreenState extends State<BookScreen> {
         if (!snapshot.hasData) {
           return const Padding(
             padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: CircularProgressIndicator.adaptive()),
           );
         }
         final days = snapshot.data!.where((d) => d.slots.isNotEmpty).toList();
@@ -328,7 +320,10 @@ class _BookScreenState extends State<BookScreen> {
                     ChoiceChip(
                       label: Text(Fmt.time(DateTime.parse(slot), lang)),
                       selected: _slot == slot,
-                      onSelected: (_) => _pick(slot),
+                      onSelected: (_) {
+                        Haptics.select();
+                        _pick(slot);
+                      },
                     ),
                 ],
               ),
@@ -361,10 +356,11 @@ class _BookScreenState extends State<BookScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DropdownButtonFormField<String>(
-          initialValue: _district,
-          decoration: InputDecoration(labelText: l.bookDistrict, errorText: _fieldErrors['district']),
-          items: [for (final d in districts) DropdownMenuItem(value: d.slug, child: Text(d.name))],
+        ChoiceField<String>(
+          label: l.bookDistrict,
+          errorText: _fieldErrors['district'],
+          value: _district,
+          options: {for (final d in districts) d.slug: d.name},
           onChanged: (v) => setState(() => _district = v),
           validator: required,
         ),

@@ -72,7 +72,6 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
       foregroundColor: dark ? Brand.gray50 : Brand.ink900,
       elevation: 0,
       scrolledUnderElevation: 1,
-      centerTitle: false,
     ),
     cardTheme: CardThemeData(
       elevation: 0,

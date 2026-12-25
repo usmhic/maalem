@@ -49,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final l = context.l;
     final session = context.session;
     return Scaffold(
-      body: RefreshIndicator(
+      body: RefreshIndicator.adaptive(
         onRefresh: () async {
           setState(() {
             _data = _load();
@@ -170,24 +170,7 @@ class _Hero extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
                 const SizedBox(height: 16),
-                TextField(
-                  controller: controller,
-                  textInputAction: TextInputAction.search,
-                  onSubmitted: (_) => onSubmit(),
-                  decoration: InputDecoration(
-                    hintText: l.homeSearchPlaceholder,
-                    prefixIcon: const Icon(Icons.search),
-                    suffixIcon: IconButton(
-                      tooltip: l.homeSearchButton,
-                      icon: const Icon(Icons.arrow_forward),
-                      onPressed: onSubmit,
-                    ),
-                    border: const OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(14)),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                ),
+                SearchField(controller: controller, hint: l.homeSearchPlaceholder, onSubmit: onSubmit),
               ],
             ),
           ),

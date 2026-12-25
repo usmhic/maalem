@@ -68,7 +68,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
       body: AsyncBody(
         future: _dispute,
         onRetry: _reload,
-        builder: (context, d) => RefreshIndicator(
+        builder: (context, d) => RefreshIndicator.adaptive(
           onRefresh: _reload,
           child: Readable(child: _content(d)),
         ),

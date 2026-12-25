@@ -115,6 +115,40 @@ class _SearchScreenState extends State<SearchScreen> {
     }
   }
 
+  Map<String?, String> _cityOptions(AppLocalizations l) => {
+    null: l.searchAllCities,
+    for (final c in _cities) c.slug: c.name,
+  };
+
+  void _setCity(String? city) {
+    _city = city;
+    _district = null;
+    _districts = const [];
+  }
+
+  /// The districts to offer for [city]; none when they can't be loaded, as they only narrow the search.
+  Future<List<Place>> _loadDistricts(String? city) async {
+    if (city == null) return const [];
+    try {
+      return await context.api.districts(city);
+    } on Exception {
+      return const [];
+    }
+  }
+
+  /// The city is what people change most, so it has its own button next to the trades.
+  Future<void> _pickCity() async {
+    final l = context.l;
+    final choice = await choose<String?>(context, title: l.searchCity, options: _cityOptions(l), value: _city);
+    if (choice == null || !mounted || choice.$1 == _city) return;
+    final city = choice.$1;
+    setState(() => _setCity(city));
+    final results = _reload();
+    final districts = await _loadDistricts(city);
+    if (mounted && _city == city) setState(() => _districts = districts);
+    await results;
+  }
+
   Future<void> _openFilters() async {
     final l = context.l;
     await showModalBottomSheet<void>(
@@ -135,57 +169,45 @@ class _SearchScreenState extends State<SearchScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  DropdownButtonFormField<String?>(
-                    initialValue: _city,
-                    decoration: InputDecoration(labelText: l.searchCity),
-                    items: [
-                      DropdownMenuItem(value: null, child: Text(l.searchAllCities)),
-                      for (final c in _cities) DropdownMenuItem(value: c.slug, child: Text(c.name)),
-                    ],
+                  ChoiceField<String?>(
+                    label: l.searchCity,
+                    value: _city,
+                    options: _cityOptions(l),
                     onChanged: (v) async {
-                      update(() {
-                        _city = v;
-                        _district = null;
-                        _districts = const [];
-                      });
-                      if (v == null) return;
-                      final districts = await context.api.districts(v);
-                      if (_city == v) update(() => _districts = districts);
+                      update(() => _setCity(v));
+                      final districts = await _loadDistricts(v);
+                      if (mounted && _city == v) update(() => _districts = districts);
                     },
                   ),
                   if (_districts.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    DropdownButtonFormField<String?>(
-                      key: ValueKey(_city),
-                      initialValue: _district,
-                      decoration: InputDecoration(labelText: l.searchDistrict),
-                      items: [
-                        DropdownMenuItem(value: null, child: Text(l.searchAllDistricts)),
-                        for (final d in _districts) DropdownMenuItem(value: d.slug, child: Text(d.name)),
-                      ],
+                    ChoiceField<String?>(
+                      label: l.searchDistrict,
+                      value: _district,
+                      options: {null: l.searchAllDistricts, for (final d in _districts) d.slug: d.name},
                       onChanged: (v) => update(() => _district = v),
                     ),
                   ],
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    initialValue: _sort,
-                    decoration: InputDecoration(labelText: l.searchSort),
-                    items: [
-                      DropdownMenuItem(value: 'recommended', child: Text(l.searchSortRecommended)),
-                      DropdownMenuItem(value: 'rating', child: Text(l.searchSortRating)),
-                      DropdownMenuItem(value: 'price', child: Text(l.searchSortPrice)),
-                      DropdownMenuItem(value: 'reviews', child: Text(l.searchSortReviews)),
-                      DropdownMenuItem(value: 'newest', child: Text(l.searchSortNewest)),
-                    ],
-                    onChanged: (v) => update(() => _sort = v ?? 'recommended'),
+                  ChoiceField<String>(
+                    label: l.searchSort,
+                    value: _sort,
+                    options: {
+                      'recommended': l.searchSortRecommended,
+                      'rating': l.searchSortRating,
+                      'price': l.searchSortPrice,
+                      'reviews': l.searchSortReviews,
+                      'newest': l.searchSortNewest,
+                    },
+                    onChanged: (v) => update(() => _sort = v),
                   ),
-                  SwitchListTile(
+                  SwitchListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     title: Text(l.searchConsultations),
                     value: _consultations,
                     onChanged: (v) => update(() => _consultations = v),
                   ),
-                  SwitchListTile(
+                  SwitchListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     title: Text(l.searchVerified),
                     value: _verified,
@@ -229,7 +251,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         ],
       ),
-      body: RefreshIndicator(
+      body: RefreshIndicator.adaptive(
         onRefresh: _reload,
         child: Readable(
           child: CustomScrollView(
@@ -238,24 +260,11 @@ class _SearchScreenState extends State<SearchScreen> {
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 sliver: SliverToBoxAdapter(
-                  child: TextField(
+                  child: SearchField(
                     controller: _query,
-                    textInputAction: TextInputAction.search,
-                    onSubmitted: (_) => _reload(),
-                    decoration: InputDecoration(
-                      hintText: l.homeSearchPlaceholder,
-                      prefixIcon: const Icon(Icons.search),
-                      suffixIcon: _query.text.isEmpty
-                          ? null
-                          : IconButton(
-                              icon: const Icon(Icons.clear),
-                              tooltip: l.commonCancel,
-                              onPressed: () {
-                                _query.clear();
-                                _reload();
-                              },
-                            ),
-                    ),
+                    hint: l.homeSearchPlaceholder,
+                    onSubmit: _reload,
+                    onClear: _reload,
                   ),
                 ),
               ),
@@ -268,10 +277,19 @@ class _SearchScreenState extends State<SearchScreen> {
                     children: [
                       Padding(
                         padding: const EdgeInsetsDirectional.only(end: 6),
+                        child: ActionChip(
+                          avatar: const Icon(Icons.place_outlined),
+                          label: Text(_cityOptions(l)[_city] ?? l.searchCity),
+                          onPressed: _pickCity,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 6),
                         child: ChoiceChip(
                           label: Text(l.searchAllCategories),
                           selected: _category == null,
                           onSelected: (_) {
+                            Haptics.select();
                             setState(() => _category = null);
                             _reload();
                           },
@@ -284,6 +302,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             label: Text(c.name),
                             selected: _category == c.slug,
                             onSelected: (_) {
+                              Haptics.select();
                               setState(() => _category = c.slug);
                               _reload();
                             },
@@ -319,7 +338,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     itemBuilder: (context, i) => i < _items.length
                         ? ProviderTile(provider: _items[i])
                         : const Center(
-                            child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()),
+                            child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator.adaptive()),
                           ),
                   ),
                 ),

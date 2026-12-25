@@ -112,6 +112,7 @@ class ProfileFields extends StatelessWidget {
           keyboardType: TextInputType.number,
           decoration: InputDecoration(labelText: l.proYears),
         ),
+        gap,
         Section(
           title: l.proCategories,
           child: Wrap(
@@ -165,7 +166,7 @@ class ProfileFields extends StatelessWidget {
             ],
           ),
         ),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           value: d.acceptsConsultations,
           onChanged: (v) {
@@ -197,15 +198,11 @@ class ProfileFields extends StatelessWidget {
           gap,
           Text(l.proConsultationMode),
           const SizedBox(height: 6),
-          SegmentedButton<String>(
-            segments: [
-              ButtonSegment(value: 'on_site', label: Text(l.bookOnSite)),
-              ButtonSegment(value: 'remote', label: Text(l.bookRemote)),
-              ButtonSegment(value: 'both', label: Text(l.proBoth)),
-            ],
-            selected: {d.consultationMode},
-            onSelectionChanged: (s) {
-              d.consultationMode = s.first;
+          Segments<String>(
+            options: {'on_site': l.bookOnSite, 'remote': l.bookRemote, 'both': l.proBoth},
+            value: d.consultationMode,
+            onChanged: (v) {
+              d.consultationMode = v;
               onChanged();
             },
           ),

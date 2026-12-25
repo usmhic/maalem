@@ -95,7 +95,7 @@ class PagedListState<T> extends State<PagedList<T>> {
             final index = i - (hasHeader ? 1 : 0);
             if (index >= _items.length) {
               return const Center(
-                child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()),
+                child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator.adaptive()),
               );
             }
             return widget.itemBuilder(context, _items[index]);
@@ -103,7 +103,7 @@ class PagedListState<T> extends State<PagedList<T>> {
         ),
       );
     }
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: reload,
       child: Readable(child: body),
     );

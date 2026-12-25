@@ -54,7 +54,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: AsyncBody(
         future: _dashboard,
         onRetry: _reload,
-        builder: (context, d) => RefreshIndicator(
+        builder: (context, d) => RefreshIndicator.adaptive(
           onRefresh: _reload,
           child: Readable(child: _content(d)),
         ),

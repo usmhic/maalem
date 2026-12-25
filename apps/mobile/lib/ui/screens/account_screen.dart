@@ -113,6 +113,7 @@ class _SignedIn extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 24),
         Section(
           title: l.accountProfile,
           child: _ProfileForm(user: user),
@@ -192,6 +193,8 @@ class _ProfileFormState extends State<_ProfileForm> {
         TextField(
           controller: _phone,
           keyboardType: TextInputType.phone,
+          textDirection: TextDirection.ltr,
+          textAlign: numberAlign(context),
           decoration: InputDecoration(labelText: l.accountPhone),
         ),
         const SizedBox(height: 12),
@@ -224,14 +227,10 @@ class _LanguagePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<String>(
-      showSelectedIcon: false,
-      segments: [
-        for (final code in LanguageController.supported)
-          ButtonSegment(value: code, label: Text(LanguageController.names[code]!)),
-      ],
-      selected: {context.language.code},
-      onSelectionChanged: (s) => _set(context, s.first),
+    return Segments<String>(
+      options: {for (final code in LanguageController.supported) code: LanguageController.names[code]!},
+      value: context.language.code,
+      onChanged: (code) => _set(context, code),
     );
   }
 }

@@ -67,12 +67,7 @@ class _AvailabilityScreenState extends State<AvailabilityScreen> {
 
   Future<String?> _pickTime(String initial) async {
     final parts = initial.split(':');
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1])),
-      builder: (context, child) =>
-          MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
+    final picked = await pickTime(context, TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1])));
     if (picked == null) return null;
     String two(int n) => n.toString().padLeft(2, '0');
     return '${two(picked.hour)}:${two(picked.minute)}';

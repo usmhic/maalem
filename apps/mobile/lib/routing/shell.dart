@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state/scope.dart';
 import '../ui/l10n.dart';
+import '../ui/widgets/adaptive.dart';
 
 /// Bottom navigation around the main tabs, with unread-message badges.
 ///
@@ -63,49 +65,85 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         final isPro = session.user?.isProvider ?? false;
         final branches = [0, 1, 2, if (isPro) 3, 4];
         final current = branches.indexOf(widget.shell.currentIndex);
+        void open(int i) {
+          Haptics.select();
+          widget.shell.goBranch(branches[i], initialLocation: branches[i] == widget.shell.currentIndex);
+          _refreshBadges();
+        }
+
+        final tabs = [
+          _Tab(l.appTabExplore, Icons.search_outlined, Icons.search, CupertinoIcons.search, CupertinoIcons.search),
+          _Tab(
+            l.navBookings,
+            Icons.event_note_outlined,
+            Icons.event_note,
+            CupertinoIcons.calendar,
+            CupertinoIcons.calendar,
+          ),
+          _Tab(
+            l.navMessages,
+            Icons.chat_bubble_outline,
+            Icons.chat_bubble,
+            CupertinoIcons.chat_bubble,
+            CupertinoIcons.chat_bubble_fill,
+            unread: _unreadMessages,
+          ),
+          if (isPro)
+            _Tab(
+              l.appTabPro,
+              Icons.handyman_outlined,
+              Icons.handyman,
+              CupertinoIcons.hammer,
+              CupertinoIcons.hammer_fill,
+            ),
+          _Tab(l.appTabAccount, Icons.person_outline, Icons.person, CupertinoIcons.person, CupertinoIcons.person_fill),
+        ];
+        final index = current < 0 ? 0 : current;
+        final scheme = Theme.of(context).colorScheme;
         return Scaffold(
           body: widget.shell,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: current < 0 ? 0 : current,
-            onDestinationSelected: (i) {
-              widget.shell.goBranch(branches[i], initialLocation: branches[i] == widget.shell.currentIndex);
-              _refreshBadges();
-            },
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.search_outlined),
-                selectedIcon: const Icon(Icons.search),
-                label: l.appTabExplore,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.event_note_outlined),
-                selectedIcon: const Icon(Icons.event_note),
-                label: l.navBookings,
-              ),
-              NavigationDestination(
-                icon: Badge(
-                  isLabelVisible: _unreadMessages > 0,
-                  label: Text('$_unreadMessages'),
-                  child: const Icon(Icons.chat_bubble_outline),
+          bottomNavigationBar: isApple(context)
+              ? CupertinoTabBar(
+                  currentIndex: index,
+                  onTap: open,
+                  activeColor: scheme.primary,
+                  items: [
+                    for (final tab in tabs)
+                      BottomNavigationBarItem(
+                        icon: tab.icon(tab.apple),
+                        activeIcon: tab.icon(tab.appleSelected),
+                        label: tab.label,
+                      ),
+                  ],
+                )
+              : NavigationBar(
+                  selectedIndex: index,
+                  onDestinationSelected: open,
+                  destinations: [
+                    for (final tab in tabs)
+                      NavigationDestination(
+                        icon: tab.icon(tab.material),
+                        selectedIcon: tab.icon(tab.materialSelected),
+                        label: tab.label,
+                      ),
+                  ],
                 ),
-                selectedIcon: const Icon(Icons.chat_bubble),
-                label: l.navMessages,
-              ),
-              if (isPro)
-                NavigationDestination(
-                  icon: const Icon(Icons.handyman_outlined),
-                  selectedIcon: const Icon(Icons.handyman),
-                  label: l.appTabPro,
-                ),
-              NavigationDestination(
-                icon: const Icon(Icons.person_outline),
-                selectedIcon: const Icon(Icons.person),
-                label: l.appTabAccount,
-              ),
-            ],
-          ),
         );
       },
     );
   }
+}
+
+/// A tab with its icon on each platform, and how many things wait behind it.
+class _Tab {
+  const _Tab(this.label, this.material, this.materialSelected, this.apple, this.appleSelected, {this.unread = 0});
+
+  final String label;
+  final IconData material;
+  final IconData materialSelected;
+  final IconData apple;
+  final IconData appleSelected;
+  final int unread;
+
+  Widget icon(IconData data) => Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: Icon(data));
 }

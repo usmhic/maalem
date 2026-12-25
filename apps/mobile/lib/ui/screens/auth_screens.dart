@@ -174,6 +174,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               TextFormField(
                 controller: _phone,
                 keyboardType: TextInputType.phone,
+                textDirection: TextDirection.ltr,
+                textAlign: numberAlign(context),
                 autofillHints: const [AutofillHints.telephoneNumber],
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
@@ -336,5 +338,5 @@ class _Spinner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2));
+      const SizedBox.square(dimension: 18, child: CircularProgressIndicator.adaptive(strokeWidth: 2));
 }
