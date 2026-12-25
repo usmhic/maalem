@@ -7,7 +7,7 @@
 | Python | 3.14 (`apps/api/.python-version`) | API |
 | [uv](https://docs.astral.sh/uv/) | 0.11 or newer | API |
 | PostgreSQL | 19 | API and its tests |
-| Node.js | 24 (`.nvmrc`) | Web app, example |
+| Node.js | 26 (`.nvmrc`) | Web app, example |
 | pnpm | 11 (`packageManager` in `package.json`; `corepack enable` installs it) | Web app, example |
 | Flutter | 3.50 (Dart 3.14) | Mobile app |
 | JDK | 21 (Android Studio ships one) | Android builds |

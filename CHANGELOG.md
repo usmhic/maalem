@@ -17,6 +17,28 @@ First public version.
   shows.
 - Node.js 26 is required for the web app and the example (`.nvmrc`, `engines`, images).
 
+### Changed
+
+- Every page of the web app was reviewed on phones, tablets and wide screens, in French and
+  Arabic. Search shows the main fields first and keeps the others behind "More filters"; a
+  booking shows its price and what to do next right after its details; times are grouped by day;
+  the professional's hours take one line per day; buttons, links and fields are easier to tap.
+- The menu works without JavaScript, and the footer stays at the bottom of short pages.
+
+### Fixed
+
+- Values that a database column cannot hold (a number too large, a NUL character) return a 422
+  error instead of a server error.
+- Sending `null` for the districts of a professional profile, or a malformed picture upload, no longer
+  causes a server error.
+- The OpenAPI schema describes the error every endpoint can return.
+- A customer whose session was refreshed by two requests at the same time was signed out. The web
+  app now refreshes once, and only signs people out when the API refuses the session.
+- Sign-in limits counted all web visitors as one. The web app now passes on the visitor's address
+  (`ADDRESS_HEADER`, set in Docker Compose).
+- Payment, quote and booking statuses that showed as codes are translated, and counts follow each
+  language's plural rules.
+
 ### Added
 
 - A brand identity shared by the web and mobile apps: a folding-rule logo in Latin and Arabic
