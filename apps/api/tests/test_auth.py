@@ -1,4 +1,10 @@
+import re
+
 from conftest import Api, error_code, ok
+
+from maalem.accounts import password_reset
+from maalem.accounts.models import User
+from maalem.core.i18n import SUPPORTED_LANGUAGES
 
 
 def register(api: Api, email: str = "new@example.ma") -> dict:
@@ -129,3 +135,75 @@ def test_preferred_language_accepts_english_and_spanish(customer) -> None:
     assert ok(api.patch("/me", {"preferred_language": "es"}))["preferred_language"] == "es"
     assert ok(api.patch("/me", {"preferred_language": "en"}))["preferred_language"] == "en"
     assert error_code(api.patch("/me", {"preferred_language": "de"}), 422) == "validation_error"
+
+
+def _reset_token(mail) -> str:
+    match = re.search(r"/reset-password\?token=(\S+)", mail.body)
+    assert match, mail.body
+    return match[1]
+
+
+def test_forgotten_password(mailoutbox) -> None:
+    api = Api()
+    session = register(api)
+    ok(api.post("/auth/password/forgot", {"email": " New@Example.ma "}))
+    [mail] = mailoutbox
+    assert mail.to == ["new@example.ma"] and mail.subject == "Maalem · Réinitialiser votre mot de passe"
+    token = _reset_token(mail)
+
+    weak = {"token": token, "new_password": "12345678"}
+    assert error_code(api.post("/auth/password/reset", weak), 400) == "weak_password"
+    good = {"token": token, "new_password": "Un-autre-m0t!"}
+    ok(api.post("/auth/password/reset", good))
+    # The link works once, and every device is signed out.
+    assert error_code(api.post("/auth/password/reset", good), 400) == "invalid_reset_token"
+    assert error_code(api.get("/me", HTTP_AUTHORIZATION=f"Bearer {session['access_token']}"), 401)
+    assert error_code(api.post("/auth/refresh", {"refresh_token": session["refresh_token"]}), 401)
+    login = {"email": "new@example.ma", "password": "Tr3s-solide!"}
+    assert error_code(api.post("/auth/login", login), 401) == "invalid_credentials"
+    ok(api.post("/auth/login", {**login, "password": "Un-autre-m0t!"}))
+
+
+def test_forgotten_password_does_not_reveal_accounts(mailoutbox) -> None:
+    api = Api()
+    register(api)
+    User.objects.filter(email="new@example.ma").update(is_active=False)
+    for email in ("nobody@example.ma", "new@example.ma"):
+        assert ok(api.post("/auth/password/forgot", {"email": email})) == {"ok": True}
+    assert mailoutbox == []
+
+
+def test_reset_link_limits(mailoutbox, settings) -> None:
+    api = Api()
+    register(api)
+    for _ in range(7):
+        ok(api.post("/auth/password/forgot", {"email": "new@example.ma"}))
+    assert len(mailoutbox) == 5
+
+    settings.PASSWORD_RESET_TIMEOUT = -1
+    expired = {"token": _reset_token(mailoutbox[0]), "new_password": "Un-autre-m0t!"}
+    assert error_code(api.post("/auth/password/reset", expired), 400) == "invalid_reset_token"
+    settings.PASSWORD_RESET_TIMEOUT = 3600
+    for token in ("", ".", "x", "é.é", "MQ.x", f"{'9' * 40}.x", "OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5.x"):
+        bad = {"token": token, "new_password": "Un-autre-m0t!"}
+        assert error_code(api.post("/auth/password/reset", bad), 400) == "invalid_reset_token", token
+    # Signing in shows the password was remembered: older links stop working.
+    ok(api.post("/auth/login", {"email": "new@example.ma", "password": "Tr3s-solide!"}))
+    stale = {"token": _reset_token(mailoutbox[1]), "new_password": "Un-autre-m0t!"}
+    assert error_code(api.post("/auth/password/reset", stale), 400) == "invalid_reset_token"
+
+
+def test_reset_email_in_every_language() -> None:
+    assert set(password_reset.TEXTS) == set(SUPPORTED_LANGUAGES)
+    for subject, body in password_reset.TEXTS.values():
+        assert subject and "{link}" in body and "{name}" in body
+
+
+def test_each_action_has_its_own_limit() -> None:
+    api = Api()
+    register(api)
+    login = {"email": "new@example.ma", "password": "nope"}
+    for _ in range(10):
+        assert error_code(api.post("/auth/login", login), 401) == "invalid_credentials"
+    assert error_code(api.post("/auth/login", login), 429) == "too_many_requests"
+    register(api, "other@example.ma")  # Too many sign-ins do not stop someone from signing up.

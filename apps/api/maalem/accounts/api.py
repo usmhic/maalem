@@ -12,16 +12,16 @@ from django.db import transaction
 from django.http import HttpRequest
 from django.utils import timezone
 from ninja import Field, Router, Schema, Status
-from ninja.throttling import AnonRateThrottle
 from pydantic import field_validator
 
 from maalem.core.auth import current_user, jwt_auth
 from maalem.core.errors import ApiError
 from maalem.core.phone import normalize_moroccan_phone
 from maalem.core.schemas import OkOut
+from maalem.core.throttling import VisitorLimit
 from maalem.geo.models import City
 
-from . import tokens
+from . import password_reset, tokens
 from .models import User
 
 router = Router(tags=["auth"])
@@ -120,6 +120,20 @@ class PasswordChangeIn(Schema):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class PasswordForgotIn(Schema):
+    email: str = Field(max_length=254)
+
+    @field_validator("email")
+    @classmethod
+    def _check_email(cls, value: str) -> str:
+        return _email(value)
+
+
+class PasswordResetIn(Schema):
+    token: str = Field(max_length=200)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 def _check_password(password: str, user: User | None = None) -> None:
     try:
         validate_password(password, user)
@@ -146,7 +160,7 @@ def _user_agent(request: HttpRequest) -> str:
 @router.post(
     "/register",
     response={201: TokenOut},
-    throttle=[AnonRateThrottle("20/h")],
+    throttle=[VisitorLimit("register", "20/h")],
     summary="Create a customer account",
 )
 def register(request: HttpRequest, payload: RegisterIn):
@@ -171,7 +185,7 @@ def register(request: HttpRequest, payload: RegisterIn):
     return Status(201, _token_response(user, pair))
 
 
-@router.post("/login", response=TokenOut, throttle=[AnonRateThrottle("10/m")], summary="Log in")
+@router.post("/login", response=TokenOut, throttle=[VisitorLimit("login", "10/m")], summary="Log in")
 def login(request: HttpRequest, payload: LoginIn):
     """Exchange an email and password for an access token and a refresh token."""
     user = authenticate(request, username=payload.email.strip().lower(), password=payload.password)
@@ -181,7 +195,9 @@ def login(request: HttpRequest, payload: LoginIn):
     return _token_response(user, tokens.issue_tokens(user, _user_agent(request)))
 
 
-@router.post("/refresh", response=TokenOut, throttle=[AnonRateThrottle("30/m")], summary="Rotate tokens")
+@router.post(
+    "/refresh", response=TokenOut, throttle=[VisitorLimit("refresh", "30/m")], summary="Rotate tokens"
+)
 def refresh(request: HttpRequest, payload: RefreshIn):
     """Exchange a refresh token for a new pair. Each refresh token works once; reusing one signs out
     that session.
@@ -200,6 +216,41 @@ def refresh(request: HttpRequest, payload: RefreshIn):
 def logout(request: HttpRequest, payload: RefreshIn):
     """Revoke a refresh token and the session it belongs to."""
     tokens.revoke_refresh_token(payload.refresh_token)
+    return {"ok": True}
+
+
+@router.post(
+    "/password/forgot",
+    response=OkOut,
+    throttle=[VisitorLimit("password_forgot", "10/h")],
+    summary="Email a link to reset a forgotten password",
+)
+def forgot_password(request: HttpRequest, payload: PasswordForgotIn):
+    """Send a reset link to this address if it has an account. The answer is the same either way, so
+    it does not reveal who has one. The link is valid for an hour.
+    """
+    password_reset.request_reset(payload.email)
+    return {"ok": True}
+
+
+@router.post(
+    "/password/reset",
+    response=OkOut,
+    throttle=[VisitorLimit("password_reset", "20/h")],
+    summary="Set a new password with a reset link",
+)
+def reset_password(request: HttpRequest, payload: PasswordResetIn):
+    """Set a new password with the token of a reset link, and sign out every device. Fails with
+    ``invalid_reset_token`` when the link is wrong, already used or older than an hour.
+    """
+    with transaction.atomic():
+        user = password_reset.user_for_token(payload.token)
+        if user is None:
+            raise ApiError("invalid_reset_token", "This link is no longer valid. Ask for a new one.")
+        _check_password(payload.new_password, user)
+        user.set_password(payload.new_password)
+        user.save(update_fields=["password"])
+        tokens.revoke_all_sessions(user)
     return {"ok": True}
 
 

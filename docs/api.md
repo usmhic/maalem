@@ -9,7 +9,7 @@ documentation at `/api/v1/docs`. The web app, the mobile app and
 
 | Tag | Paths | For |
 | --- | --- | --- |
-| auth | `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout` | Everyone |
+| auth | `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/password/forgot`, `/auth/password/reset` | Everyone |
 | account | `/me` | Signed-in users |
 | reference data | `/categories`, `/cities`, `/cities/{slug}/districts`, `/config` | Everyone |
 | professionals | `/providers`, `/providers/{slug}`, `/providers/{slug}/availability` | Everyone |
@@ -48,6 +48,14 @@ Content-Type: application/json
   Keep only the latest. `POST /auth/logout` revokes it.
 - Store tokens in the platform's secure storage. Browsers should not hold them in
   JavaScript; the web app keeps them in `httpOnly` cookies on its own server.
+
+### Forgotten passwords
+
+`POST /auth/password/forgot {"email": "…"}` emails a link to `PUBLIC_WEB_URL/reset-password?token=…`
+in the user's language. It answers `{"ok": true}` whether or not the address has an account.
+`POST /auth/password/reset {"token": "…", "new_password": "…"}` sets the new password and signs out
+every device. A link works once, for an hour; after that the call fails with `invalid_reset_token`,
+and with `weak_password` when the password is too easy to guess.
 
 ## Requests and responses
 

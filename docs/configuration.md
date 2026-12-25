@@ -66,6 +66,9 @@ Pictures are limited to 5 MB.
 | `EMAIL_URL` | `consolemail://` (printed to the logs) | in production | Mail server, e.g. `smtp+tls://user:password@smtp.example.org:587`. |
 | `DEFAULT_FROM_EMAIL` | `Maalem <no-reply@maalem.ma>` | | Sender of emails. |
 
+Links to reset a forgotten password are sent by email, so people cannot recover their account until
+`EMAIL_URL` points to a mail server.
+
 ### Error tracking
 
 | Variable | Default | Meaning |

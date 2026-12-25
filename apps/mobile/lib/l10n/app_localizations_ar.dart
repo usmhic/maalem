@@ -748,6 +748,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authTerms => 'بإنشاء حساب، فإنك توافق على شروط استخدام معلم.';
 
   @override
+  String get authForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get authForgotTitle => 'نسيت كلمة المرور';
+
+  @override
+  String get authForgotIntro => 'أدخل البريد الإلكتروني لحسابك، وسنرسل إليك رابطًا لاختيار كلمة مرور جديدة.';
+
+  @override
+  String get authSendLink => 'إرسال الرابط';
+
+  @override
+  String authLinkSent(String email) {
+    return 'إذا كان للعنوان $email حساب، فقد أرسلنا إليه الرابط الآن.';
+  }
+
+  @override
+  String get authLinkSentHint => 'الرابط صالح لمدة ساعة. لم يصلك شيء؟ تحقّق من البريد غير المرغوب فيه.';
+
+  @override
+  String get authBackToLogin => 'العودة إلى تسجيل الدخول';
+
+  @override
   String get proDashboard => 'لوحة التحكم';
 
   @override

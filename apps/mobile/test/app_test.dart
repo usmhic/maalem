@@ -53,6 +53,26 @@ void main() {
     expect(app.router.state.uri.path, '/login');
   });
 
+  testWidgets('a visitor asks for a link to reset a forgotten password', (tester) async {
+    final app = await pumpApp(tester);
+    Object? asked;
+    app.backend.routes['POST /auth/password/forgot'] = (request) {
+      asked = jsonDecode(request.body);
+      return {'ok': true};
+    };
+
+    await app.go(tester, '/login');
+    await tester.tap(find.text('Mot de passe oublié ?'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'amina@demo.maalem.ma');
+    await tester.tap(find.widgetWithText(FilledButton, 'Envoyer le lien'));
+    await tester.pumpAndSettle();
+
+    expect(asked, {'email': 'amina@demo.maalem.ma'});
+    expect(find.textContaining('amina@demo.maalem.ma'), findsOneWidget);
+    expect(find.byType(TextFormField), findsNothing);
+  });
+
   testWidgets('a provider accepts a pending request', (tester) async {
     final app = await pumpApp(tester, signedIn: true, provider: true);
     final pending = fixture('pro_booking_pending')! as Map<String, Object?>;

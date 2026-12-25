@@ -102,6 +102,7 @@ GoRouter buildRouter(Session session) {
         path: '/login',
         builder: (_, state) => LoginScreen(next: state.uri.queryParameters['next']),
       ),
+      GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
       GoRoute(
         path: '/register',
         builder: (_, state) => RegisterScreen(next: state.uri.queryParameters['next']),

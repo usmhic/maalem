@@ -136,6 +136,7 @@ TASKS_BACKEND = env.str(
 TASKS = {"default": {"BACKEND": TASKS_BACKEND}}
 
 # --- Authentication -----------------------------------------------------------
+PASSWORD_RESET_TIMEOUT = 60 * 60  # Seconds a password reset link stays valid; the email says an hour.
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",

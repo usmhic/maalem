@@ -276,7 +276,19 @@ const en: Dictionary = {
 		register: 'Create my account',
 		noAccount: 'No account yet?',
 		haveAccount: 'Already signed up?',
-		terms: 'By creating an account, you accept Maalem’s terms of use.'
+		terms: 'By creating an account, you accept Maalem’s terms of use.',
+		forgot: 'Forgot your password?',
+		forgotTitle: 'Forgot your password',
+		forgotIntro: 'Enter your account’s email. We will send you a link to choose a new password.',
+		sendLink: 'Send the link',
+		linkSent: 'If {email} has an account, a link has just been sent to it.',
+		linkSentHint: 'It is valid for one hour. Nothing there? Check your spam folder.',
+		backToLogin: 'Back to log in',
+		resetTitle: 'New password',
+		newPassword: 'New password',
+		setPassword: 'Save the password',
+		passwordReset: 'Your password is changed. Log in.',
+		askNewLink: 'Ask for a new link'
 	},
 	pro: {
 		morePeriods: 'More time slots',
@@ -493,7 +505,8 @@ const en: Dictionary = {
 		invalid_availability: 'Invalid or overlapping hours.',
 		category_not_in_profile: 'Add this trade to your profile first.',
 		unknown_city: 'This city isn’t available yet.',
-		unknown_district: 'One of the neighbourhoods isn’t in this city.'
+		unknown_district: 'One of the neighbourhoods isn’t in this city.',
+		invalid_reset_token: 'This link is no longer valid. Ask for a new one.'
 	},
 	footer: {
 		tagline: 'The marketplace to find, book and pay local service professionals.',

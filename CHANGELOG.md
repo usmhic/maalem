@@ -27,6 +27,9 @@ First public version.
 
 ### Fixed
 
+- Signing in, signing up, refreshing a session and sending messages shared one rate limit, so using
+  one could block another. Each now has its own.
+- Form errors name the field in the reader's language.
 - Values that a database column cannot hold (a number too large, a NUL character) return a 422
   error instead of a server error.
 - Sending `null` for the districts of a professional profile, or a malformed picture upload, no longer
@@ -41,6 +44,8 @@ First public version.
 
 ### Added
 
+- "Forgot your password?" in the web and mobile apps: an email in the user's language with a link
+  that sets a new password. The link works once, for an hour, and signs out every device.
 - A brand identity shared by the web and mobile apps: a folding-rule logo in Latin and Arabic
   lettering (`brand/`), work-clothes blue with a yellow accent, the IBM Plex Sans family in both
   scripts, line icons for services instead of emoji, a sharing picture, and a guide in

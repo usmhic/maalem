@@ -11,7 +11,7 @@ const safeNext = (url: URL) => {
 
 export const load: PageServerLoad = ({ locals, url }) => {
 	if (locals.user) redirect(303, safeNext(url));
-	return { next: safeNext(url) };
+	return { next: safeNext(url), reset: url.searchParams.has('reset') };
 };
 
 export const actions: Actions = {

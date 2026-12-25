@@ -278,7 +278,20 @@ const fr = {
 		register: 'Créer mon compte',
 		noAccount: 'Pas encore de compte ?',
 		haveAccount: 'Déjà inscrit ?',
-		terms: 'En créant un compte, vous acceptez les conditions d’utilisation de Maalem.'
+		terms: 'En créant un compte, vous acceptez les conditions d’utilisation de Maalem.',
+		forgot: 'Mot de passe oublié ?',
+		forgotTitle: 'Mot de passe oublié',
+		forgotIntro:
+			'Indiquez l’e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.',
+		sendLink: 'Envoyer le lien',
+		linkSent: 'Si un compte utilise {email}, un lien vient d’être envoyé à cette adresse.',
+		linkSentHint: 'Il est valable une heure. Rien reçu ? Regardez dans les courriers indésirables.',
+		backToLogin: 'Retour à la connexion',
+		resetTitle: 'Nouveau mot de passe',
+		newPassword: 'Nouveau mot de passe',
+		setPassword: 'Enregistrer le mot de passe',
+		passwordReset: 'Votre mot de passe est modifié. Connectez-vous.',
+		askNewLink: 'Demander un nouveau lien'
 	},
 	pro: {
 		morePeriods: 'Autres plages horaires',
@@ -496,7 +509,8 @@ const fr = {
 		invalid_availability: 'Plages horaires invalides ou qui se chevauchent.',
 		category_not_in_profile: 'Ajoutez d’abord ce métier à votre profil.',
 		unknown_city: 'Cette ville n’est pas encore disponible.',
-		unknown_district: 'Un des quartiers n’existe pas dans cette ville.'
+		unknown_district: 'Un des quartiers n’existe pas dans cette ville.',
+		invalid_reset_token: 'Ce lien n’est plus valable. Demandez-en un nouveau.'
 	},
 	footer: {
 		tagline:

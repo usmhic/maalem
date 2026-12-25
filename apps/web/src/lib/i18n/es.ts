@@ -279,7 +279,20 @@ const es: Dictionary = {
 		register: 'Crear mi cuenta',
 		noAccount: '¿Todavía no tienes cuenta?',
 		haveAccount: '¿Ya estás registrado?',
-		terms: 'Al crear una cuenta, aceptas las condiciones de uso de Maalem.'
+		terms: 'Al crear una cuenta, aceptas las condiciones de uso de Maalem.',
+		forgot: '¿Has olvidado tu contraseña?',
+		forgotTitle: 'Contraseña olvidada',
+		forgotIntro:
+			'Escribe el correo de tu cuenta. Te enviaremos un enlace para elegir una nueva contraseña.',
+		sendLink: 'Enviar el enlace',
+		linkSent: 'Si {email} tiene una cuenta, acabamos de enviarle un enlace.',
+		linkSentHint: 'Es válido durante una hora. ¿No ha llegado? Mira en el correo no deseado.',
+		backToLogin: 'Volver a iniciar sesión',
+		resetTitle: 'Nueva contraseña',
+		newPassword: 'Nueva contraseña',
+		setPassword: 'Guardar la contraseña',
+		passwordReset: 'Tu contraseña ha cambiado. Inicia sesión.',
+		askNewLink: 'Pedir un nuevo enlace'
 	},
 	pro: {
 		morePeriods: 'Otros tramos horarios',
@@ -496,7 +509,8 @@ const es: Dictionary = {
 		invalid_availability: 'Franjas horarias no válidas o que se solapan.',
 		category_not_in_profile: 'Añade primero este oficio a tu perfil.',
 		unknown_city: 'Esta ciudad todavía no está disponible.',
-		unknown_district: 'Uno de los barrios no pertenece a esta ciudad.'
+		unknown_district: 'Uno de los barrios no pertenece a esta ciudad.',
+		invalid_reset_token: 'Este enlace ya no es válido. Pide uno nuevo.'
 	},
 	footer: {
 		tagline:

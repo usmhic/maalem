@@ -35,7 +35,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 			html.replace('%maalem.lang%', lang).replace('%maalem.dir%', dir(lang))
 	});
 	response.headers.set('x-content-type-options', 'nosniff');
-	response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+	// The address of the reset page holds a one-time token: never pass it on to another site.
+	// (`no-referrer` would also blank the Origin header, and the form would be refused as cross-site.)
+	const secretUrl = event.url.pathname === '/reset-password';
+	response.headers.set(
+		'referrer-policy',
+		secretUrl ? 'same-origin' : 'strict-origin-when-cross-origin'
+	);
 	response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
 	return response;
 };

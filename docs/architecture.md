@@ -28,7 +28,7 @@ Gunicorn. Django apps under `maalem/`:
 | --- | --- |
 | `core` | Shared helpers: auth (JWT), errors, money, phone numbers, references, pagination, management commands |
 | `geo` | Cities (with country and time zone) and their districts |
-| `accounts` | Users, sign-up, sign-in, refresh tokens, profile |
+| `accounts` | Users, sign-up, sign-in, password reset, refresh tokens, profile |
 | `catalog` | Service categories |
 | `providers` | Professional profiles, services, portfolio, weekly hours, time off, availability |
 | `bookings` | Booking requests, their status machine, quotes, price estimates |

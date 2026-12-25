@@ -750,6 +750,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authTerms => 'By creating an account, you accept Maalem’s terms of use.';
 
   @override
+  String get authForgot => 'Forgot your password?';
+
+  @override
+  String get authForgotTitle => 'Forgot your password';
+
+  @override
+  String get authForgotIntro => 'Enter your account’s email. We will send you a link to choose a new password.';
+
+  @override
+  String get authSendLink => 'Send the link';
+
+  @override
+  String authLinkSent(String email) {
+    return 'If $email has an account, a link has just been sent to it.';
+  }
+
+  @override
+  String get authLinkSentHint => 'It is valid for one hour. Nothing there? Check your spam folder.';
+
+  @override
+  String get authBackToLogin => 'Back to log in';
+
+  @override
   String get proDashboard => 'Dashboard';
 
   @override

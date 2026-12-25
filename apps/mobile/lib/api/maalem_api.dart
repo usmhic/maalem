@@ -35,6 +35,9 @@ class MaalemApi {
     return _session(data);
   }
 
+  /// Emails a link to choose a new password, if [email] has an account.
+  Future<void> forgotPassword(String email) => client.post('/auth/password/forgot', body: {'email': email});
+
   Future<Me> _session(Json data) async {
     await client.tokens.write(TokenPair.fromJson(data));
     return Me.fromJson(data['user'] as Json);

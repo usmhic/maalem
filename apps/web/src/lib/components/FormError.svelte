@@ -3,6 +3,15 @@
 	import type { FormFailure } from '#lib/types.ts';
 
 	let { form, t }: { form: FormFailure | null | undefined; t: Translator } = $props();
+
+	// API field names shown with the label the form gives them; others are shown as they are.
+	const labels = $derived<Record<string, string>>({
+		full_name: t('auth.fullName'),
+		email: t('auth.email'),
+		phone: t('account.phone'),
+		password: t('auth.password'),
+		new_password: t('account.newPassword')
+	});
 </script>
 
 {#if form?.error}
@@ -11,7 +20,7 @@
 		{#if form.fields && Object.keys(form.fields).length}
 			<ul class="small">
 				{#each Object.entries(form.fields) as [field, message] (field)}
-					<li><strong>{field}</strong> : {message}</li>
+					<li><strong>{labels[field] ?? field}</strong> : {message}</li>
 				{/each}
 			</ul>
 		{/if}

@@ -1489,6 +1489,48 @@ abstract class AppLocalizations {
   /// **'En créant un compte, vous acceptez les conditions d’utilisation de Maalem.'**
   String get authTerms;
 
+  /// No description provided for @authForgot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get authForgot;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez l’e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.'**
+  String get authForgotIntro;
+
+  /// No description provided for @authSendLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le lien'**
+  String get authSendLink;
+
+  /// No description provided for @authLinkSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un compte utilise {email}, un lien vient d’être envoyé à cette adresse.'**
+  String authLinkSent(String email);
+
+  /// No description provided for @authLinkSentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il est valable une heure. Rien reçu ? Regardez dans les courriers indésirables.'**
+  String get authLinkSentHint;
+
+  /// No description provided for @authBackToLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get authBackToLogin;
+
   /// No description provided for @proDashboard.
   ///
   /// In fr, this message translates to:

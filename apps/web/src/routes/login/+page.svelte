@@ -10,6 +10,9 @@
 <div class="page narrow stack">
 	<h1>{t('auth.loginTitle')}</h1>
 	<form method="post" class="card stack">
+		{#if data.reset && !form}
+			<div class="alert" role="status">{t('auth.passwordReset')}</div>
+		{/if}
 		<FormError {form} {t} />
 		<div class="field">
 			<label for="email">{t('auth.email')}</label>
@@ -33,6 +36,7 @@
 			/>
 		</div>
 		<button class="btn btn-block">{t('auth.login')}</button>
+		<a class="link center" href="/forgot-password">{t('auth.forgot')}</a>
 	</form>
 	<p>
 		{t('auth.noAccount')}
@@ -43,5 +47,8 @@
 <style>
 	.narrow {
 		max-inline-size: 28rem;
+	}
+	.center {
+		justify-self: center;
 	}
 </style>

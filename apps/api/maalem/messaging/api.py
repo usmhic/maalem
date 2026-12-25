@@ -4,12 +4,12 @@ from datetime import datetime
 
 from django.http import HttpRequest
 from ninja import Field, Query, Router, Schema, Status
-from ninja.throttling import AuthRateThrottle
 
 from maalem.core.auth import current_user, jwt_auth
 from maalem.core.errors import NotFound
 from maalem.core.media import absolute_media_url
 from maalem.core.schemas import OkOut
+from maalem.core.throttling import AccountLimit
 from maalem.providers.api import get_public_provider
 
 from . import services
@@ -92,7 +92,7 @@ def unread(request: HttpRequest):
     "",
     response={201: ConversationOut},
     summary="Message a professional",
-    throttle=[AuthRateThrottle("30/h")],
+    throttle=[AccountLimit("conversation", "30/h")],
 )
 def start(request: HttpRequest, payload: StartIn):
     """Send a first message to a professional, opening the conversation or reusing the existing one."""
@@ -128,7 +128,7 @@ def list_messages(request: HttpRequest, conversation_id: int, query: Query[Messa
     "/{conversation_id}/messages",
     response={201: MessageOut},
     summary="Send a message",
-    throttle=[AuthRateThrottle("120/h")],
+    throttle=[AccountLimit("message", "120/h")],
 )
 def send(request: HttpRequest, conversation_id: int, payload: MessageIn):
     """Send a message in a conversation."""

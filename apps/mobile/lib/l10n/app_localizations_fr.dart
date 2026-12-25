@@ -752,6 +752,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authTerms => 'En créant un compte, vous acceptez les conditions d’utilisation de Maalem.';
 
   @override
+  String get authForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get authForgotTitle => 'Mot de passe oublié';
+
+  @override
+  String get authForgotIntro =>
+      'Indiquez l’e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.';
+
+  @override
+  String get authSendLink => 'Envoyer le lien';
+
+  @override
+  String authLinkSent(String email) {
+    return 'Si un compte utilise $email, un lien vient d’être envoyé à cette adresse.';
+  }
+
+  @override
+  String get authLinkSentHint => 'Il est valable une heure. Rien reçu ? Regardez dans les courriers indésirables.';
+
+  @override
+  String get authBackToLogin => 'Retour à la connexion';
+
+  @override
   String get proDashboard => 'Tableau de bord';
 
   @override
