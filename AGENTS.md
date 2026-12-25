@@ -111,6 +111,8 @@ small feature (test, schema, view, generated types, page, translations).
 
 ## Never
 
+- Add a dependency whose licence conflicts with the AGPL or with selling a commercial licence. MIT, BSD,
+  ISC, Apache-2.0, MPL-2.0 and LGPL are fine; GPL, AGPL and non-commercial ones are not.
 - Commit secrets, `.env` files, keystores or real personal data.
 - Edit a migration that was already merged; add a new one.
 - Skip, delete or weaken a test to make CI pass.

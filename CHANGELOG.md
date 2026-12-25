@@ -19,6 +19,8 @@ First public version.
 
 ### Changed
 
+- A paid commercial licence is available for those who cannot follow the AGPL, which stays the open
+  source licence. See [LICENSING.md](LICENSING.md). Contributors accept a short [agreement](CLA.md).
 - Every page of the web app was reviewed on phones, tablets and wide screens, in French and
   Arabic. Search shows the main fields first and keeps the others behind "More filters"; a
   booking shows its price and what to do next right after its details; times are grouped by day;

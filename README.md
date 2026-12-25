@@ -178,7 +178,9 @@ with an AI coding agent? Point it at [AGENTS.md](AGENTS.md).
 Please report vulnerabilities privately as
 [SECURITY.md](SECURITY.md) explains.
 
-Maalem is free software under the [GNU Affero General Public License v3.0 or later](LICENSE).
+Maalem is free software under the [GNU Affero General Public License v3.0 or later](LICENSE), for
+businesses too. To keep your changes private or build it into a closed product, you need a
+[commercial licence](LICENSING.md).
 If you run a modified version as a service, you must offer its source code to its users.
 
 ## Built with

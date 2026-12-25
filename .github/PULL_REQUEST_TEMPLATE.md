@@ -21,3 +21,4 @@
 - [ ] `openapi/openapi.json` and the clients' types regenerated if the API changed (`make openapi`)
 - [ ] Docs and `CHANGELOG.md` (Unreleased) updated if users or deployers notice the change
 - [ ] No secrets, real personal data or production URLs
+- [ ] I accept the [contributor agreement](../CLA.md)

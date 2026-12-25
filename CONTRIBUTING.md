@@ -95,5 +95,6 @@ the Docker images.
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the
-[GNU Affero General Public License v3.0 or later](LICENSE), like the rest of the project.
+Before your first pull request is merged, you accept the short [contributor agreement](CLA.md) by
+ticking its box. You keep your copyright; the agreement lets the project be offered under the
+[AGPL and a commercial licence](LICENSING.md).
