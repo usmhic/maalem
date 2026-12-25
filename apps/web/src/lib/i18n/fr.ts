@@ -1,3 +1,4 @@
+import { plural } from './plural';
 const fr = {
 	meta: {
 		name: 'Maalem',
@@ -17,7 +18,8 @@ const fr = {
 		register: 'Inscription',
 		logout: 'Déconnexion',
 		language: 'Langue',
-		menu: 'Menu'
+		menu: 'Menu',
+		skip: 'Aller au contenu'
 	},
 	common: {
 		// Punctuation before a value: French puts a space before the colon.
@@ -36,8 +38,8 @@ const fr = {
 		verified: 'Vérifié',
 		newPro: 'Nouveau sur Maalem',
 		reviews: '{n} avis',
-		jobs: '{n} interventions',
-		years: '{n} ans d’expérience',
+		jobs: plural({ one: '{n} intervention', other: '{n} interventions' }),
+		years: plural({ one: '{n} an d’expérience', other: '{n} ans d’expérience' }),
 		minutes: '{n} min',
 		optional: 'facultatif',
 		saved: 'Enregistré.',
@@ -108,10 +110,12 @@ const fr = {
 		consultations: 'Propose des consultations',
 		verified: 'Identité vérifiée',
 		apply: 'Filtrer',
-		results: '{n} professionnel(s)',
+		results: plural({ one: '{n} professionnel', other: '{n} professionnels' }),
+		moreFilters: 'Plus de filtres',
 		empty: 'Aucun professionnel ne correspond à ces critères pour le moment.'
 	},
 	provider: {
+		view: 'Voir le profil',
 		about: 'À propos',
 		services: 'Services et tarifs',
 		portfolio: 'Réalisations',
@@ -165,6 +169,7 @@ const fr = {
 		pickSlot: 'Choisissez un créneau.'
 	},
 	bookings: {
+		professional: 'Professionnel',
 		title: 'Mes réservations',
 		active: 'En cours',
 		past: 'Historique',
@@ -233,7 +238,8 @@ const fr = {
 		title: 'Messages',
 		empty: 'Aucune conversation.',
 		placeholder: 'Votre message…',
-		you: 'Vous'
+		you: 'Vous',
+		none: 'Pas encore de message'
 	},
 	notifications: {
 		title: 'Notifications',
@@ -275,6 +281,7 @@ const fr = {
 		terms: 'En créant un compte, vous acceptez les conditions d’utilisation de Maalem.'
 	},
 	pro: {
+		morePeriods: 'Autres plages horaires',
 		dashboard: 'Tableau de bord',
 		bookings: 'Demandes',
 		services: 'Services',
@@ -395,6 +402,20 @@ const fr = {
 		es: 'Espagnol',
 		en: 'Anglais',
 		zgh: 'Amazigh'
+	},
+	paymentStatus: {
+		pending: 'En attente',
+		succeeded: 'Payé',
+		failed: 'Échoué',
+		cancelled: 'Annulé',
+		refunded: 'Remboursé',
+		partially_refunded: 'Remboursé en partie'
+	},
+	quoteStatus: {
+		pending: 'En attente',
+		accepted: 'Accepté',
+		declined: 'Refusé',
+		expired: 'Expiré'
 	},
 	earningStatus: {
 		held: 'Bloqué',

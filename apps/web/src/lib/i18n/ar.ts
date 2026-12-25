@@ -1,4 +1,5 @@
 import type { Dictionary } from './index';
+import { plural } from './plural';
 
 const ar: Dictionary = {
 	meta: {
@@ -19,7 +20,8 @@ const ar: Dictionary = {
 		register: 'إنشاء حساب',
 		logout: 'تسجيل الخروج',
 		language: 'اللغة',
-		menu: 'القائمة'
+		menu: 'القائمة',
+		skip: 'انتقل إلى المحتوى'
 	},
 	common: {
 		// Punctuation before a value: French puts a space before the colon.
@@ -38,8 +40,20 @@ const ar: Dictionary = {
 		verified: 'موثّق',
 		newPro: 'جديد على معلم',
 		reviews: '{n} تقييم',
-		jobs: '{n} خدمة منجزة',
-		years: '{n} سنوات خبرة',
+		jobs: plural({
+			zero: 'لا خدمات منجزة بعد',
+			one: 'خدمة منجزة واحدة',
+			two: 'خدمتان منجزتان',
+			few: '{n} خدمات منجزة',
+			other: '{n} خدمة منجزة'
+		}),
+		years: plural({
+			zero: 'أقل من سنة خبرة',
+			one: 'سنة خبرة واحدة',
+			two: 'سنتان من الخبرة',
+			few: '{n} سنوات خبرة',
+			other: '{n} سنة خبرة'
+		}),
 		minutes: '{n} دقيقة',
 		optional: 'اختياري',
 		saved: 'تم الحفظ.',
@@ -105,10 +119,18 @@ const ar: Dictionary = {
 		consultations: 'يقدم استشارات',
 		verified: 'هوية موثقة',
 		apply: 'تصفية',
-		results: '{n} مهني',
+		results: plural({
+			zero: 'لا يوجد مهنيون',
+			one: 'مهني واحد',
+			two: 'مهنيان',
+			few: '{n} مهنيين',
+			other: '{n} مهني'
+		}),
+		moreFilters: 'مزيد من المرشحات',
 		empty: 'لا يوجد حاليا مهني يطابق هذه المعايير.'
 	},
 	provider: {
+		view: 'عرض الملف',
 		about: 'نبذة',
 		services: 'الخدمات والأثمنة',
 		portfolio: 'أعمال سابقة',
@@ -160,6 +182,7 @@ const ar: Dictionary = {
 		pickSlot: 'اختر موعدا.'
 	},
 	bookings: {
+		professional: 'المهني',
 		title: 'حجوزاتي',
 		active: 'الجارية',
 		past: 'السابقة',
@@ -224,7 +247,13 @@ const ar: Dictionary = {
 		team: 'فريق معلم',
 		addMessage: 'أضف رسالة أو توضيحا'
 	},
-	messages: { title: 'الرسائل', empty: 'لا توجد محادثات.', placeholder: 'رسالتك…', you: 'أنت' },
+	messages: {
+		title: 'الرسائل',
+		empty: 'لا توجد محادثات.',
+		placeholder: 'رسالتك…',
+		you: 'أنت',
+		none: 'لا رسائل بعد'
+	},
 	notifications: { title: 'الإشعارات', empty: 'لا توجد إشعارات.', markAll: 'تعليم الكل كمقروء' },
 	account: {
 		title: 'حسابي',
@@ -260,6 +289,7 @@ const ar: Dictionary = {
 		terms: 'بإنشاء حساب، فإنك توافق على شروط استخدام معلم.'
 	},
 	pro: {
+		morePeriods: 'فترات أخرى',
 		dashboard: 'لوحة التحكم',
 		bookings: 'الطلبات',
 		services: 'الخدمات',
@@ -378,6 +408,20 @@ const ar: Dictionary = {
 		es: 'الإسبانية',
 		en: 'الإنجليزية',
 		zgh: 'الأمازيغية'
+	},
+	paymentStatus: {
+		pending: 'قيد الانتظار',
+		succeeded: 'مدفوع',
+		failed: 'فشل',
+		cancelled: 'ملغى',
+		refunded: 'مسترجع',
+		partially_refunded: 'مسترجع جزئيا'
+	},
+	quoteStatus: {
+		pending: 'قيد الانتظار',
+		accepted: 'مقبول',
+		declined: 'مرفوض',
+		expired: 'منتهي الصلاحية'
 	},
 	earningStatus: { held: 'محجوز', available: 'متاح', paid_out: 'مدفوع', reversed: 'ملغى (مسترجع)' },
 	payoutStatus: { requested: 'مطلوب', paid: 'منفَّذ', rejected: 'مرفوض' },

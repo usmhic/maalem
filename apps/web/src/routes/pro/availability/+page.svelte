@@ -7,7 +7,6 @@
 
 	let { data, form }: PageProps = $props();
 	const t = $derived(translator(data.lang));
-	const PERIODS = [0, 1, 2];
 	const byDay = $derived(
 		Array.from({ length: 7 }, (_, weekday) =>
 			data.rules
@@ -16,6 +15,26 @@
 		)
 	);
 </script>
+
+{#snippet period(day: string, weekday: number, i: number)}
+	<span class="period" dir="ltr">
+		<input
+			type="time"
+			name="d{weekday}s{i}"
+			value={byDay[weekday][i]?.[0] ?? ''}
+			aria-label="{day} {t('pro.start')} {i + 1}"
+			step="900"
+		/>
+		–
+		<input
+			type="time"
+			name="d{weekday}e{i}"
+			value={byDay[weekday][i]?.[1] ?? ''}
+			aria-label="{day} {t('pro.end')} {i + 1}"
+			step="900"
+		/>
+	</span>
+{/snippet}
 
 <div class="page stack">
 	<h1>{t('pro.availability')}</h1>
@@ -31,41 +50,25 @@
 	>
 		<h2>{t('pro.weeklyHours')}</h2>
 		<p class="small muted">{t('pro.hoursHint')}</p>
-		<table class="hours">
-			<thead>
-				<tr><th scope="col">{t('proArea.day')}</th><th scope="col">{t('proArea.periods')}</th></tr>
-			</thead>
-			<tbody>
-				{#each t.dict.weekdays as day, weekday (weekday)}
-					<tr>
-						<th scope="row">{day}</th>
-						<td>
+		<ul class="hours">
+			{#each t.dict.weekdays as day, weekday (weekday)}
+				{@const extra = byDay[weekday].length > 1}
+				<li>
+					<strong>{day}</strong>
+					<div class="periods">
+						{@render period(day, weekday, 0)}
+						<!-- A break at midday or an evening shift: folded away until it is used. -->
+						<details open={extra}>
+							<summary class="small">{t('pro.morePeriods')}</summary>
 							<div class="periods">
-								{#each PERIODS as i (i)}
-									<span class="period" dir="ltr">
-										<input
-											type="time"
-											name="d{weekday}s{i}"
-											value={byDay[weekday][i]?.[0] ?? ''}
-											aria-label="{day} {t('pro.start')} {i + 1}"
-											step="900"
-										/>
-										–
-										<input
-											type="time"
-											name="d{weekday}e{i}"
-											value={byDay[weekday][i]?.[1] ?? ''}
-											aria-label="{day} {t('pro.end')} {i + 1}"
-											step="900"
-										/>
-									</span>
-								{/each}
+								{@render period(day, weekday, 1)}
+								{@render period(day, weekday, 2)}
 							</div>
-						</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
+						</details>
+					</div>
+				</li>
+			{/each}
+		</ul>
 		<button class="btn">{t('proArea.save')}</button>
 	</form>
 
@@ -124,30 +127,50 @@
 
 <style>
 	.hours {
-		inline-size: 100%;
-		border-collapse: collapse;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
-	.hours th,
-	.hours td {
-		text-align: start;
-		padding-block: 0.4rem;
+	.hours li {
+		display: grid;
+		gap: 0.4rem;
+		padding-block: 0.75rem;
 		border-block-end: 1px solid var(--gray-200);
-		vertical-align: top;
 	}
 	.periods {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
+		display: grid;
+		gap: 0.5rem;
+		justify-items: start;
 	}
 	.period {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		gap: 0.25rem;
+		gap: 0.4rem;
+		inline-size: 100%;
+		max-inline-size: 19rem;
 	}
 	.period input {
-		inline-size: 9rem;
+		flex: 1;
+		min-inline-size: 0;
+	}
+	details {
+		inline-size: 100%;
+	}
+	summary {
+		color: var(--blue-700);
+	}
+	@media (min-width: 640px) {
+		.hours li {
+			grid-template-columns: 9rem minmax(0, 1fr);
+		}
+		.periods .periods {
+			grid-template-columns: repeat(auto-fit, minmax(17rem, 19rem));
+		}
+		.hours strong {
+			padding-block-start: 0.6rem;
+		}
 	}
 	.two {
-		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 	}
 </style>

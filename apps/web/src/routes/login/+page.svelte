@@ -32,11 +32,11 @@
 				required
 			/>
 		</div>
-		<button class="btn">{t('auth.login')}</button>
+		<button class="btn btn-block">{t('auth.login')}</button>
 	</form>
 	<p>
 		{t('auth.noAccount')}
-		<a href="/register?next={encodeURIComponent(data.next)}">{t('nav.register')}</a>
+		<a class="link" href="/register?next={encodeURIComponent(data.next)}">{t('nav.register')}</a>
 	</p>
 </div>
 

@@ -17,9 +17,16 @@
 </script>
 
 {#if pages > 1}
-	<nav class="row" aria-label="pagination">
+	<nav class="row pager" aria-label={t('common.page', { n: page })}>
 		{#if page > 1}<a class="btn btn-secondary" href={href(page - 1)}>{t('common.previous')}</a>{/if}
 		<span class="muted small">{t('common.page', { n: page })} / {pages}</span>
 		{#if page < pages}<a class="btn btn-secondary" href={href(page + 1)}>{t('common.next')}</a>{/if}
 	</nav>
 {/if}
+
+<style>
+	.pager {
+		justify-content: center;
+		margin-block-start: 0.5rem;
+	}
+</style>

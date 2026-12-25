@@ -10,7 +10,7 @@
 
 <div class="page stack">
 	<h1>{t('bookings.title')}</h1>
-	<nav class="tabs">
+	<nav class="tabs" aria-label={t('bookings.title')}>
 		<a href="?scope=active" aria-current={data.scope === 'active' ? 'page' : undefined}>
 			{t('bookings.active')}
 		</a>

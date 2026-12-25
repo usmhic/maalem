@@ -13,14 +13,18 @@
 		<ul class="list">
 			{#each data.conversations as c (c.id)}
 				<li>
-					<a class="card card-link spread" href="/messages/{c.id}">
+					<a class="card card-link conversation" href="/messages/{c.id}">
 						<div class="stack-sm">
 							<strong>{c.counterpart_name}</strong>
-							<span class="small muted" dir="auto">{c.last_message ?? ''}</span>
+							<span class="small muted last" dir="auto">
+								{c.last_message ?? t('messages.none')}
+							</span>
 						</div>
-						<div class="stack-sm" style="justify-items: end">
+						<div class="stack-sm when">
+							{#if c.last_message_at}<span class="small muted num">
+									{dateTime(c.last_message_at, data.lang)}
+								</span>{/if}
 							{#if c.unread_count}<span class="badge badge-danger">{c.unread_count}</span>{/if}
-							<span class="small muted num">{dateTime(c.last_message_at, data.lang)}</span>
 						</div>
 					</a>
 				</li>
@@ -30,3 +34,24 @@
 		<p class="card empty">{t('messages.empty')}</p>
 	{/if}
 </div>
+
+<style>
+	.conversation {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.conversation > :first-child {
+		min-inline-size: 0;
+	}
+	.last {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.when {
+		flex: none;
+		align-content: start;
+		justify-items: end;
+	}
+</style>

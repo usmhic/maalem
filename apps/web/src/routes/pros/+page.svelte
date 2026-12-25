@@ -7,12 +7,16 @@
 	let { data }: PageProps = $props();
 	const t = $derived(translator(data.lang));
 	const f = $derived(data.filters);
+	// How many of the folded filters are in use: they stay open and counted, never hidden.
+	const active = $derived(
+		[f.min_rating, f.max_price, f.available_on, f.consultations, f.verified].filter(Boolean).length
+	);
 </script>
 
 <div class="page stack">
 	<h1>{t('search.title')}</h1>
-	<form class="card filters" method="get" data-sveltekit-keepfocus>
-		<div class="field">
+	<form id="filters" class="card filters" method="get" data-sveltekit-keepfocus>
+		<div class="field wide">
 			<label for="q">{t('search.keywords')}</label>
 			<input id="q" name="q" value={f.q ?? ''} placeholder={t('home.searchPlaceholder')} />
 		</div>
@@ -50,18 +54,10 @@
 				</select>
 			</div>
 		{/if}
-		<div class="field">
-			<label for="sort">{t('search.sort')}</label>
-			<select id="sort" name="sort" value={f.sort}>
-				<option value="recommended">{t('search.sortRecommended')}</option>
-				<option value="rating">{t('search.sortRating')}</option>
-				<option value="price">{t('search.sortPrice')}</option>
-				<option value="reviews">{t('search.sortReviews')}</option>
-				<option value="newest">{t('search.sortNewest')}</option>
-			</select>
-		</div>
-		<details class="more">
-			<summary>{t('search.apply')}…</summary>
+		<details class="more" open={active > 0}>
+			<summary>
+				{t('search.moreFilters')}{#if active}<span class="badge badge-info num">{active}</span>{/if}
+			</summary>
 			<div class="grid">
 				<div class="field">
 					<label for="min_rating">{t('search.minRating')}</label>
@@ -100,7 +96,26 @@
 		<button class="btn">{t('search.apply')}</button>
 	</form>
 
-	<p class="muted">{t('search.results', { n: data.results.count })}</p>
+	<div class="spread">
+		<p class="muted">{t('search.results', { n: data.results.count })}</p>
+		<!-- Part of the form above, next to the results it orders. -->
+		<div class="sort">
+			<label for="sort">{t('search.sort')}</label>
+			<select
+				id="sort"
+				name="sort"
+				form="filters"
+				value={f.sort}
+				onchange={(event) => event.currentTarget.form?.requestSubmit()}
+			>
+				<option value="recommended">{t('search.sortRecommended')}</option>
+				<option value="rating">{t('search.sortRating')}</option>
+				<option value="price">{t('search.sortPrice')}</option>
+				<option value="reviews">{t('search.sortReviews')}</option>
+				<option value="newest">{t('search.sortNewest')}</option>
+			</select>
+		</div>
+	</div>
 	{#if data.results.items.length}
 		<div class="grid">
 			{#each data.results.items as provider (provider.slug)}
@@ -114,16 +129,55 @@
 </div>
 
 <style>
+	/* Phones: keywords on one line, then the lists two by two. */
 	.filters {
 		display: grid;
 		gap: 0.75rem;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-items: end;
 	}
-	.more {
+	.filters > :is(.wide, .more, .btn) {
 		grid-column: 1 / -1;
 	}
+	.more .badge {
+		margin-inline-start: 0.4rem;
+	}
 	.more .grid {
-		margin-block-start: 0.75rem;
+		margin-block-start: 0.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+		align-items: end;
+	}
+	.sort {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.sort label {
+		white-space: nowrap;
+	}
+	@media (max-width: 480px) {
+		.sort label {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+		}
+	}
+	@media (min-width: 720px) {
+		.filters {
+			display: flex;
+			flex-wrap: wrap;
+		}
+		.filters > .field {
+			flex: 1 1 9rem;
+		}
+		.filters > .wide {
+			flex: 2 1 14rem;
+		}
+		.filters > .more {
+			order: 1;
+			flex: 1 1 100%;
+		}
 	}
 </style>

@@ -54,9 +54,16 @@
 	box-sizing: border-box;
 }
 
+/* The footer sits at the bottom of the window, even under a short page. */
 body {
 	margin: 0;
 	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
 }
 
 /* Arabic letters are taller and more connected: give them a little more room. */
@@ -136,6 +143,21 @@ p {
 	gap: 0.5rem;
 }
 
+/* The gap does the spacing here: titles and paragraphs do not add their own. */
+:is(.stack, .stack-sm, .row, .spread) > :is(h1, h2, h3, p) {
+	margin-block: 0;
+}
+
+/* Grid and flex children may be narrower than their longest word. */
+:is(.stack, .stack-sm) > * {
+	min-inline-size: 0;
+}
+
+/* Sections of a long page. */
+.stack.sections {
+	gap: 2.25rem;
+}
+
 .row {
 	display: flex;
 	flex-wrap: wrap;
@@ -154,7 +176,7 @@ p {
 .grid {
 	display: grid;
 	gap: 1rem;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
 }
 
 .muted {
@@ -174,6 +196,12 @@ p {
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
 	padding: 1rem;
+}
+
+@media (min-width: 640px) {
+	.card {
+		padding: 1.25rem;
+	}
 }
 
 .card > :last-child {
@@ -245,8 +273,21 @@ p {
 	border: 0;
 	color: var(--blue-700);
 	padding: 0;
-	min-block-size: auto;
+	min-block-size: 40px;
 	font-weight: 600;
+	text-decoration: underline;
+}
+
+/* "See all" and other links that stand alone: a comfortable target, no underline until hovered. */
+.link {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 40px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.link:hover {
 	text-decoration: underline;
 }
 
@@ -256,6 +297,13 @@ p {
 
 .btn-block {
 	inline-size: 100%;
+}
+
+/* Buttons that end a form fill the line on phones, and only their own width from tablets up. */
+@media (min-width: 640px) {
+	:is(.stack, .stack-sm) > .btn:not(.btn-block) {
+		justify-self: start;
+	}
 }
 
 label,
@@ -300,14 +348,18 @@ textarea {
 
 input[type='checkbox'],
 input[type='radio'] {
-	inline-size: 1.15rem;
-	min-block-size: 1.15rem;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	min-block-size: 0;
+	margin: 0;
+	flex: none;
 	accent-color: var(--blue-700);
 }
 
 .check {
 	display: flex;
-	gap: 0.5rem;
+	gap: 0.6rem;
+	min-block-size: 40px;
 	align-items: center;
 	font-weight: 400;
 }
@@ -333,7 +385,8 @@ legend {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
-	padding: 0.35rem 0.7rem;
+	min-block-size: 40px;
+	padding: 0.35rem 0.9rem;
 	border-radius: 999px;
 	border: 1px solid var(--gray-300);
 	background: #fff;
@@ -487,15 +540,28 @@ dl.summary .total {
 	color: var(--ink-500);
 }
 
+/* Content with a side column. In the source the side column comes after the first block, so on
+   phones what it holds (price, main action) is not pushed under the whole page. */
 .split {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
 }
 
 @media (min-width: 860px) {
 	.split {
 		grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+		grid-template-rows: auto 1fr;
 		align-items: start;
+	}
+
+	.split > :not(aside) {
+		grid-column: 1;
+	}
+
+	.split > aside {
+		grid-column: 2;
+		grid-row: 1 / span 2;
 	}
 
 	.sticky {
@@ -516,6 +582,47 @@ dl.summary .total {
 details > summary {
 	cursor: pointer;
 	font-weight: 600;
+	padding-block: 0.55rem;
+}
+
+details.card {
+	padding-block: 0.45rem;
+}
+
+details.card[open] {
+	padding-block-end: 1rem;
+}
+
+/* A table of figures read as cards on phones: each cell shows its heading from data-label. */
+@media (max-width: 640px) {
+	.table-cards thead {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.table-cards tr {
+		display: block;
+		padding-block: 0.6rem;
+		border-block-end: 1px solid var(--gray-200);
+	}
+
+	.table-cards td {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		border: 0;
+		padding: 0.2rem 0;
+		text-align: end;
+	}
+
+	.table-cards td::before {
+		content: attr(data-label);
+		color: var(--ink-500);
+		text-align: start;
+	}
 }
 
 table {

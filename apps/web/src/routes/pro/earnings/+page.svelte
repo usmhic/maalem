@@ -47,7 +47,7 @@
 		<h2>{t('pro.earningsList')}</h2>
 		{#if data.earnings.items.length}
 			<div class="scroll">
-				<table class="small">
+				<table class="small table-cards">
 					<thead>
 						<tr>
 							<th scope="col">{t('common.date')}</th>
@@ -61,16 +61,26 @@
 					<tbody>
 						{#each data.earnings.items as e (e.booking_reference)}
 							<tr>
-								<td class="num">{date(e.created_at, data.lang)}</td>
-								<td><a href="/bookings/{e.booking_reference}">{e.booking_title}</a></td>
-								<td class="num end">{mad(e.gross_amount, data.lang)}</td>
-								<td class="num end">−{mad(e.commission, data.lang)}</td>
-								<td class="num end"><strong>{mad(e.amount, data.lang)}</strong></td>
-								<td>
-									{t(`earningStatus.${e.status}`)}
-									{#if e.status === 'held' && e.available_at}<br /><span class="muted num">
-											{date(e.available_at, data.lang)}
-										</span>{/if}
+								<td class="num" data-label={t('common.date')}>{date(e.created_at, data.lang)}</td>
+								<td data-label={t('bookings.reference')}>
+									<a href="/bookings/{e.booking_reference}">{e.booking_title}</a>
+								</td>
+								<td class="num end" data-label={t('proArea.gross')}>
+									{mad(e.gross_amount, data.lang)}
+								</td>
+								<td class="num end" data-label={t('pro.commission')}>
+									−{mad(e.commission, data.lang)}
+								</td>
+								<td class="num end" data-label={t('pro.net')}>
+									<strong>{mad(e.amount, data.lang)}</strong>
+								</td>
+								<td data-label={t('common.status')}>
+									<span>
+										{t(`earningStatus.${e.status}`)}
+										{#if e.status === 'held' && e.available_at}<br /><span class="muted num">
+												{date(e.available_at, data.lang)}
+											</span>{/if}
+									</span>
 								</td>
 							</tr>
 						{/each}
@@ -114,23 +124,13 @@
 
 <style>
 	.figures {
-		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
 	}
 	.figure {
 		font-size: 1.4rem;
 	}
 	.scroll {
 		overflow-x: auto;
-	}
-	table {
-		inline-size: 100%;
-		border-collapse: collapse;
-	}
-	th,
-	td {
-		text-align: start;
-		padding: 0.4rem 0.5rem;
-		border-block-end: 1px solid var(--gray-200);
 	}
 	.end {
 		text-align: end;

@@ -2,6 +2,7 @@ import fr from './fr';
 import ar from './ar';
 import en from './en';
 import es from './es';
+import type { Plural } from './plural';
 
 export type Lang = 'fr' | 'ar' | 'en' | 'es';
 export type Dictionary = typeof fr;
@@ -32,14 +33,19 @@ export function negotiateLanguage(cookie: string | undefined, acceptLanguage: st
 
 type Params = Record<string, string | number>;
 
-/** Translator: `t('book.title', { name })`. Unknown keys fall back to French, then to the key. */
+/** Translator: `t('book.title', { name })`, `t('common.jobs', { n })`. Unknown keys fall back to French, then to the key. */
 export function translator(lang: Lang) {
 	const lookup = (dict: unknown, key: string): unknown =>
 		key
 			.split('.')
 			.reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], dict);
 	const t = (key: string, params: Params = {}): string => {
-		const value = lookup(dictionaries[lang], key) ?? lookup(fr, key);
+		let value = lookup(dictionaries[lang], key) ?? lookup(fr, key);
+		// Texts with a count hold one form per plural category of the language, chosen by `n`.
+		if (value && typeof value === 'object' && 'other' in value) {
+			const forms = value as Plural;
+			value = forms[new Intl.PluralRules(lang).select(Number(params.n))] ?? forms.other;
+		}
 		if (typeof value !== 'string') return key;
 		return value.replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? `{${name}}`));
 	};

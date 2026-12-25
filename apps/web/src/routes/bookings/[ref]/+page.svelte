@@ -46,7 +46,7 @@
 			<dl class="summary">
 				<dt>{t('bookings.when')}</dt>
 				<dd class="num">{dateTime(b.scheduled_start, data.lang)}</dd>
-				<dt>{isProvider ? t('pro.customer') : t('bookings.with', { name: '' })}</dt>
+				<dt>{isProvider ? t('pro.customer') : t('bookings.professional')}</dt>
 				<dd>
 					{#if b.counterpart.slug}<a href="/pros/{b.counterpart.slug}">
 							{b.counterpart.name}
@@ -75,7 +75,74 @@
 				</p>
 			{/if}
 		</section>
+	</div>
 
+	<aside class="stack sticky">
+		<section class="card stack-sm">
+			<h2>{t('book.summary')}</h2>
+			{#if isProvider}
+				<dl class="summary">
+					<dt>{t('book.price')}</dt>
+					<dd>{mad(b.fees.base_amount, data.lang)}</dd>
+					{#if b.provider_earning}
+						<dt>{t('pro.commission')}</dt>
+						<dd>− {mad(b.provider_earning.commission, data.lang)}</dd>
+						<dt class="total">{t('pro.net')}</dt>
+						<dd class="total">{mad(b.provider_earning.net, data.lang)}</dd>
+					{/if}
+				</dl>
+			{:else if b.fees.base_amount === null}
+				<p>{t('book.onQuote')}</p>
+			{:else}
+				<dl class="summary">
+					<dt>{t('book.price')}</dt>
+					<dd>{mad(b.fees.base_amount, data.lang)}</dd>
+					<dt>{t('book.fee')}</dt>
+					<dd>{mad(b.fees.customer_fee, data.lang)}</dd>
+					<dt class="total">{t('common.total')}</dt>
+					<dd class="total">{mad(b.fees.total_amount, data.lang)}</dd>
+				</dl>
+				{#if b.fees.free_cancellation_hours && ['pending', 'awaiting_payment', 'confirmed'].includes(b.status)}
+					<p class="small muted">
+						{t('book.freeCancellation', { h: b.fees.free_cancellation_hours })}
+					</p>
+				{/if}
+			{/if}
+
+			{#if can('pay')}
+				<form method="post" action="?/pay">
+					<button class="btn btn-block">
+						{t('bookings.pay', { amount: mad(b.fees.total_amount, data.lang) })}
+					</button>
+				</form>
+			{/if}
+			{#if can('confirm_completion')}
+				<form method="post" action="?/confirm" class="stack-sm" use:enhance>
+					<button class="btn btn-block">{t('bookings.confirmCompletion')}</button>
+					<p class="small muted">{t('bookings.confirmCompletionHint')}</p>
+				</form>
+			{/if}
+			{#if b.conversation_id}
+				<a class="btn btn-secondary btn-block" href="/messages/{b.conversation_id}">
+					{t('bookings.message')}
+				</a>
+			{/if}
+		</section>
+
+		{#if can('cancel')}
+			<details class="card">
+				<summary>{t('bookings.cancel')}</summary>
+				<form method="post" action="?/cancel" class="stack-sm" use:enhance>
+					<p class="small muted">{t('bookings.cancelWarning')}</p>
+					<label for="cancel-reason">{t('bookings.cancelReason')}</label>
+					<input id="cancel-reason" name="reason" maxlength="255" />
+					<button class="btn btn-danger">{t('bookings.cancel')}</button>
+				</form>
+			</details>
+		{/if}
+	</aside>
+
+	<div class="stack">
 		<section class="card stack-sm">
 			<h2>{t('bookings.description')}</h2>
 			<p style="white-space: pre-line" dir="auto">{b.description}</p>
@@ -102,7 +169,7 @@
 					<article class="quote stack-sm">
 						<div class="spread">
 							<strong>{t('bookings.quoteFrom', { title: quote.title })}</strong>
-							<span class="badge">{quote.status}</span>
+							<span class="badge">{t(`quoteStatus.${quote.status}`)}</span>
 						</div>
 						{#if quote.description}<p class="small" dir="auto">{quote.description}</p>{/if}
 						<dl class="summary small">
@@ -300,71 +367,6 @@
 			</ol>
 		</details>
 	</div>
-
-	<aside class="stack sticky">
-		<section class="card stack-sm">
-			<h2>{t('book.summary')}</h2>
-			{#if isProvider}
-				<dl class="summary">
-					<dt>{t('book.price')}</dt>
-					<dd>{mad(b.fees.base_amount, data.lang)}</dd>
-					{#if b.provider_earning}
-						<dt>{t('pro.commission')}</dt>
-						<dd>− {mad(b.provider_earning.commission, data.lang)}</dd>
-						<dt class="total">{t('pro.net')}</dt>
-						<dd class="total">{mad(b.provider_earning.net, data.lang)}</dd>
-					{/if}
-				</dl>
-			{:else if b.fees.base_amount === null}
-				<p>{t('book.onQuote')}</p>
-			{:else}
-				<dl class="summary">
-					<dt>{t('book.price')}</dt>
-					<dd>{mad(b.fees.base_amount, data.lang)}</dd>
-					<dt>{t('book.fee')}</dt>
-					<dd>{mad(b.fees.customer_fee, data.lang)}</dd>
-					<dt class="total">{t('common.total')}</dt>
-					<dd class="total">{mad(b.fees.total_amount, data.lang)}</dd>
-				</dl>
-				{#if b.fees.free_cancellation_hours && ['pending', 'awaiting_payment', 'confirmed'].includes(b.status)}
-					<p class="small muted">
-						{t('book.freeCancellation', { h: b.fees.free_cancellation_hours })}
-					</p>
-				{/if}
-			{/if}
-
-			{#if can('pay')}
-				<form method="post" action="?/pay">
-					<button class="btn btn-block">
-						{t('bookings.pay', { amount: mad(b.fees.total_amount, data.lang) })}
-					</button>
-				</form>
-			{/if}
-			{#if can('confirm_completion')}
-				<form method="post" action="?/confirm" class="stack-sm" use:enhance>
-					<button class="btn btn-block">{t('bookings.confirmCompletion')}</button>
-					<p class="small muted">{t('bookings.confirmCompletionHint')}</p>
-				</form>
-			{/if}
-			{#if b.conversation_id}
-				<a class="btn btn-secondary btn-block" href="/messages/{b.conversation_id}">
-					{t('bookings.message')}
-				</a>
-			{/if}
-		</section>
-
-		{#if can('cancel')}
-			<details class="card">
-				<summary>{t('bookings.cancel')}</summary>
-				<form method="post" action="?/cancel" class="stack-sm" use:enhance>
-					<p class="small muted">{t('bookings.cancelWarning')}</p>
-					<label for="cancel-reason">{t('bookings.cancelReason')}</label>
-					<input id="cancel-reason" name="reason" maxlength="255" />
-					<button class="btn btn-danger">{t('bookings.cancel')}</button>
-				</form>
-			</details>
-		{/if}
-	</aside>
 </div>
 
 <style>

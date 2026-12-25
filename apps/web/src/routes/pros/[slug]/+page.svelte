@@ -23,7 +23,7 @@
 <div class="page split">
 	<div class="stack">
 		<section class="card stack-sm">
-			<div class="row">
+			<div class="who">
 				{#if p.avatar_url}
 					<img class="avatar avatar-lg" src={p.avatar_url} alt="" />
 				{:else}
@@ -69,13 +69,13 @@
 				{#each p.services as s (s.id)}
 					<li class="service spread">
 						<div>
-							<strong dir="auto">{s.title}</strong>
+							<strong dir="auto" class="title">{s.title}</strong>
 							{#if s.description}<p class="small muted" dir="auto">{s.description}</p>{/if}
 							<span class="small muted">
 								≈ {t('common.minutes', { n: s.estimated_duration_minutes })}
 							</span>
 						</div>
-						<div class="stack-sm price">
+						<div class="price">
 							<span class="num">
 								{#if s.pricing_unit === 'on_quote'}{t('units.on_quote')}{:else}{mad(
 										s.price_amount,
@@ -90,43 +90,6 @@
 					</li>
 				{/each}
 			</ul>
-		</section>
-
-		{#if p.portfolio.length}
-			<section class="card stack-sm">
-				<h2>{t('provider.portfolio')}</h2>
-				<div class="gallery">
-					{#each p.portfolio as photo (photo.id)}
-						<figure>
-							<img src={photo.image_url} alt={photo.caption} loading="lazy" />
-							{#if photo.caption}<figcaption class="small muted">{photo.caption}</figcaption>{/if}
-						</figure>
-					{/each}
-				</div>
-			</section>
-		{/if}
-
-		<section class="card stack-sm">
-			<h2>{t('provider.reviews')}</h2>
-			{#each data.reviews as review (review.id)}
-				<article class="review stack-sm">
-					<div class="spread">
-						<strong>{review.customer_name}</strong>
-						<span class="small muted">{date(review.created_at, data.lang)}</span>
-					</div>
-					<Stars value={review.rating} />
-					<span class="small muted">{review.service_title}</span>
-					{#if review.comment}<p dir="auto">{review.comment}</p>{/if}
-					{#if review.provider_reply}
-						<blockquote class="small">
-							<strong>{t('provider.replyFrom')}{t('common.colon')}</strong>
-							<span dir="auto">{review.provider_reply}</span>
-						</blockquote>
-					{/if}
-				</article>
-			{:else}
-				<p class="muted">{t('provider.noReviews')}</p>
-			{/each}
 		</section>
 	</div>
 
@@ -185,16 +148,88 @@
 			</p>
 		</section>
 	</aside>
+
+	<div class="stack">
+		{#if p.portfolio.length}
+			<section class="card stack-sm">
+				<h2>{t('provider.portfolio')}</h2>
+				<div class="gallery">
+					{#each p.portfolio as photo (photo.id)}
+						<figure>
+							<img src={photo.image_url} alt={photo.caption} loading="lazy" />
+							{#if photo.caption}<figcaption class="small muted">{photo.caption}</figcaption>{/if}
+						</figure>
+					{/each}
+				</div>
+			</section>
+		{/if}
+
+		<section class="card stack-sm">
+			<h2>{t('provider.reviews')}</h2>
+			{#each data.reviews as review (review.id)}
+				<article class="review stack-sm">
+					<div class="spread">
+						<strong>{review.customer_name}</strong>
+						<span class="small muted">{date(review.created_at, data.lang)}</span>
+					</div>
+					<Stars value={review.rating} />
+					<span class="small muted">{review.service_title}</span>
+					{#if review.comment}<p dir="auto">{review.comment}</p>{/if}
+					{#if review.provider_reply}
+						<blockquote class="small">
+							<strong>{t('provider.replyFrom')}{t('common.colon')}</strong>
+							<span dir="auto">{review.provider_reply}</span>
+						</blockquote>
+					{/if}
+				</article>
+			{:else}
+				<p class="muted">{t('provider.noReviews')}</p>
+			{/each}
+		</section>
+	</div>
 </div>
 
 <style>
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	.title {
+		display: block;
+	}
 	.service {
-		padding-block: 0.75rem;
+		padding-block: 0.9rem;
 		border-block-end: 1px solid var(--gray-200);
 	}
+	:is(.service, .review):last-child {
+		border: 0;
+		padding-block-end: 0;
+	}
+	/* Phones: the price and the button share the line under the description. */
 	.price {
-		justify-items: end;
-		text-align: end;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		inline-size: 100%;
+		font-weight: 600;
+	}
+	@media (max-width: 480px) {
+		.avatar-lg {
+			inline-size: 64px;
+			block-size: 64px;
+		}
+	}
+	@media (min-width: 640px) {
+		.service {
+			flex-wrap: nowrap;
+			gap: 1rem;
+		}
+		.price {
+			inline-size: auto;
+			flex: none;
+		}
 	}
 	.gallery {
 		display: grid;

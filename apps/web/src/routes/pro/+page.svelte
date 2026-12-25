@@ -31,7 +31,7 @@
 <div class="page stack">
 	<div class="spread">
 		<h1>{data.profile.display_name}</h1>
-		{#if d.status === 'approved'}<a href="/pros/{data.profile.slug}">
+		{#if d.status === 'approved'}<a class="link" href="/pros/{data.profile.slug}">
 				{t('proArea.viewPublic')} ›
 			</a>{/if}
 	</div>
@@ -68,10 +68,10 @@
 	{#if todo.length}
 		<section class="card stack-sm">
 			<h2>{t('pro.checklist')}</h2>
-			<ul class="list">
+			<ul class="list todo">
 				{#each checklist as [key, done] (key)}
 					<li class="check">
-						<span aria-hidden="true">{done ? '✅' : '⬜'}</span>
+						<span class="tick" class:done aria-hidden="true">{done ? '✓' : ''}</span>
 						{#if done}<s class="muted">{t(`pro.check_${key}`)}</s>{:else}<a href={CHECK_LINKS[key]}>
 								{t(`pro.check_${key}`)}
 							</a>{/if}
@@ -84,7 +84,7 @@
 	<section class="stack-sm">
 		<div class="spread">
 			<h2>{t('pro.pendingRequests')}</h2>
-			<a href="/pro/bookings?status=pending">{t('common.seeAll')}</a>
+			<a class="link" href="/pro/bookings?status=pending">{t('common.seeAll')}</a>
 		</div>
 		<BookingList items={data.requests.slice(0, 5)} {t} base="/bookings" />
 	</section>
@@ -92,7 +92,29 @@
 
 <style>
 	.stats {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+	}
+	.todo {
+		gap: 0;
+	}
+	.tick {
+		display: grid;
+		place-items: center;
+		flex: none;
+		inline-size: 1.4rem;
+		block-size: 1.4rem;
+		border: 2px solid var(--gray-300);
+		border-radius: 50%;
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+	.tick.done {
+		border-color: var(--green-100);
+		background: var(--green-100);
+		color: var(--green-700);
+	}
+	.list .check a {
+		padding-block: 0.4rem;
 	}
 	.figure {
 		font-size: 1.6rem;

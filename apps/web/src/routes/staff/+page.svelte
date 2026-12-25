@@ -36,7 +36,7 @@
 
 	<section class="stack-sm">
 		<h2>{t('staffArea.providers')}</h2>
-		<nav class="tabs">
+		<nav class="tabs" aria-label={t('staffArea.providers')}>
 			{#each data.statuses as status (status)}
 				<a
 					href="?providers={status}"
@@ -202,6 +202,6 @@
 
 <style>
 	.figures {
-		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
 	}
 </style>

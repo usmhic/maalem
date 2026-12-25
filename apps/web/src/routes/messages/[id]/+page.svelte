@@ -13,7 +13,9 @@
 <div class="page stack thread">
 	<div class="spread">
 		<h1>{c.counterpart_name}</h1>
-		{#if c.viewer_role === 'customer'}<a href="/pros/{c.provider_slug}">{t('nav.search')} ›</a>{/if}
+		{#if c.viewer_role === 'customer'}<a class="link" href="/pros/{c.provider_slug}">
+				{t('provider.view')} ›
+			</a>{/if}
 	</div>
 	<ol class="list messages" aria-live="polite">
 		{#each data.messages as m (m.id)}
@@ -58,6 +60,10 @@
 	}
 	.bubble p {
 		margin: 0;
+	}
+	.composer {
+		align-items: end;
+		flex-wrap: nowrap;
 	}
 	.composer textarea {
 		flex: 1;

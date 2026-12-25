@@ -60,11 +60,11 @@
 			<span class="hint">{t('auth.passwordHint')}</span>
 		</div>
 		<p class="small muted">{t('auth.terms')}</p>
-		<button class="btn">{t('auth.register')}</button>
+		<button class="btn btn-block">{t('auth.register')}</button>
 	</form>
 	<p>
 		{t('auth.haveAccount')}
-		<a href="/login?next={encodeURIComponent(data.next)}">{t('nav.login')}</a>
+		<a class="link" href="/login?next={encodeURIComponent(data.next)}">{t('nav.login')}</a>
 	</p>
 </div>
 

@@ -94,7 +94,11 @@
 										{t('bookings.refunded', { amount: mad(p.refunded_amount, data.lang) })}
 									</span>{/if}
 							</td>
-							<td><span class="badge">{p.status}</span></td>
+							<td class="end">
+								<span class="badge" class:badge-success={p.status === 'succeeded'}>
+									{t(`paymentStatus.${p.status}`)}
+								</span>
+							</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -120,6 +124,15 @@
 </div>
 
 <style>
+	.end {
+		text-align: end;
+	}
+	td:first-child {
+		padding-inline-start: 0;
+	}
+	td:last-child {
+		padding-inline-end: 0;
+	}
 	.narrow {
 		max-inline-size: 40rem;
 	}

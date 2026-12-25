@@ -15,7 +15,7 @@
 
 <div class="page stack">
 	<h1>{t('pro.bookings')}</h1>
-	<nav class="tabs">
+	<nav class="tabs" aria-label={t('pro.bookings')}>
 		{#each tabs as [key, href, label] (key)}
 			<a {href} aria-current={data.tab === key ? 'page' : undefined}>{t(label)}</a>
 		{/each}

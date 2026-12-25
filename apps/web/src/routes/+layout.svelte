@@ -13,6 +13,8 @@
 	const t = $derived(translator(data.lang));
 	let menuOpen = $state(false);
 	const isPro = $derived(data.user?.roles.includes('provider') ?? false);
+	const current = (href: string) =>
+		page.url.pathname === href || page.url.pathname.startsWith(`${href}/`) ? 'page' : undefined;
 	const isStaff = $derived(data.user?.roles.includes('staff') ?? false);
 
 	$effect(() => {
@@ -28,9 +30,20 @@
 	<meta property="og:description" content={t('meta.description')} />
 	<meta property="og:image" content="{page.url.origin}/social.png" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<!-- The menu button needs JavaScript: without it, show the menu itself. -->
+	<noscript>
+		<style>
+			#main-nav {
+				display: flex !important;
+			}
+			.menu-toggle {
+				display: none !important;
+			}
+		</style>
+	</noscript>
 </svelte:head>
 
-<a class="skip" href="#main">{t('nav.menu')}</a>
+<a class="skip" href="#main">{t('nav.skip')}</a>
 <header class="topbar">
 	<div class="inner">
 		<a class="brand" href="/" aria-label={t('meta.name')}>
@@ -43,20 +56,31 @@
 			aria-controls="main-nav"
 			onclick={() => (menuOpen = !menuOpen)}
 		>
-			☰ <span class="visually-hidden">{t('nav.menu')}</span>
+			<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+				<path
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'}
+				/>
+			</svg>
+			<span class="visually-hidden">{t('nav.menu')}</span>
 		</button>
 		<nav id="main-nav" class:open={menuOpen} aria-label={t('nav.menu')}>
-			<a href="/pros">{t('nav.search')}</a>
+			<a href="/pros" aria-current={current('/pros')}>{t('nav.search')}</a>
 			{#if data.user}
-				<a href="/bookings">{t('nav.bookings')}</a>
-				<a href="/messages">{t('nav.messages')}</a>
-				<a href="/notifications" class="notif">
+				<a href="/bookings" aria-current={current('/bookings')}>{t('nav.bookings')}</a>
+				<a href="/messages" aria-current={current('/messages')}>{t('nav.messages')}</a>
+				<a href="/notifications" class="notif" aria-current={current('/notifications')}>
 					{t('nav.notifications')}
 					{#if data.unread}<span class="badge badge-danger">{data.unread}</span>{/if}
 				</a>
-				<a href={isPro ? '/pro' : '/pro/onboarding'}>{t('nav.pro')}</a>
-				{#if isStaff}<a href="/staff">{t('nav.staff')}</a>{/if}
-				<a href="/account">{t('nav.account')}</a>
+				<a href={isPro ? '/pro' : '/pro/onboarding'} aria-current={current('/pro')}>
+					{t('nav.pro')}
+				</a>
+				{#if isStaff}<a href="/staff" aria-current={current('/staff')}>{t('nav.staff')}</a>{/if}
+				<a href="/account" aria-current={current('/account')}>{t('nav.account')}</a>
 				<form method="post" action="/logout">
 					<button class="btn-link">{t('nav.logout')}</button>
 				</form>
@@ -168,7 +192,10 @@
 		color: var(--ink-700);
 		text-decoration: none;
 		font-weight: 600;
-		padding: 0.5rem 0;
+		padding: 0.6rem 0;
+	}
+	nav a[aria-current='page'] {
+		color: var(--blue-700);
 	}
 	.notif {
 		display: inline-flex;
@@ -180,7 +207,7 @@
 	}
 	.lang summary {
 		list-style: none;
-		min-block-size: 36px;
+		min-block-size: 40px;
 		padding-block: 0.3rem;
 		gap: 0.4rem;
 		cursor: pointer;
@@ -230,6 +257,9 @@
 		.menu-toggle {
 			display: none;
 		}
+		nav a:not(.btn) {
+			white-space: nowrap;
+		}
 		nav,
 		nav.open {
 			display: flex;
@@ -243,6 +273,17 @@
 	.footer {
 		border-block-start: 1px solid var(--gray-200);
 		background: #fff;
-		margin-block-start: 2rem;
+	}
+	.footer .page {
+		display: grid;
+		gap: 0.25rem;
+		padding-block: 1.25rem;
+	}
+	.footer p {
+		margin: 0;
+	}
+	.footer a {
+		display: inline-block;
+		padding-block: 0.35rem;
 	}
 </style>

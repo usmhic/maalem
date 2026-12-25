@@ -1,4 +1,5 @@
 import type { Dictionary } from './index';
+import { plural } from './plural';
 
 const es: Dictionary = {
 	meta: {
@@ -19,7 +20,8 @@ const es: Dictionary = {
 		register: 'Registrarse',
 		logout: 'Cerrar sesión',
 		language: 'Idioma',
-		menu: 'Menú'
+		menu: 'Menú',
+		skip: 'Ir al contenido'
 	},
 	common: {
 		// Punctuation before a value: French puts a space before the colon.
@@ -38,8 +40,8 @@ const es: Dictionary = {
 		verified: 'Verificado',
 		newPro: 'Nuevo en Maalem',
 		reviews: '{n} opiniones',
-		jobs: '{n} trabajos',
-		years: '{n} años de experiencia',
+		jobs: plural({ one: '{n} trabajo', other: '{n} trabajos' }),
+		years: plural({ one: '{n} año de experiencia', other: '{n} años de experiencia' }),
 		minutes: '{n} min',
 		optional: 'opcional',
 		saved: 'Guardado.',
@@ -109,10 +111,12 @@ const es: Dictionary = {
 		consultations: 'Ofrece consultas',
 		verified: 'Identidad verificada',
 		apply: 'Filtrar',
-		results: '{n} profesional(es)',
+		results: plural({ one: '{n} profesional', other: '{n} profesionales' }),
+		moreFilters: 'Más filtros',
 		empty: 'Todavía ningún profesional coincide con estos criterios.'
 	},
 	provider: {
+		view: 'Ver el perfil',
 		about: 'Sobre mí',
 		services: 'Servicios y precios',
 		portfolio: 'Trabajos realizados',
@@ -166,6 +170,7 @@ const es: Dictionary = {
 		pickSlot: 'Elige una hora.'
 	},
 	bookings: {
+		professional: 'Profesional',
 		title: 'Mis reservas',
 		active: 'En curso',
 		past: 'Historial',
@@ -234,7 +239,8 @@ const es: Dictionary = {
 		title: 'Mensajes',
 		empty: 'No hay conversaciones.',
 		placeholder: 'Tu mensaje…',
-		you: 'Tú'
+		you: 'Tú',
+		none: 'Todavía no hay mensajes'
 	},
 	notifications: {
 		title: 'Notificaciones',
@@ -276,6 +282,7 @@ const es: Dictionary = {
 		terms: 'Al crear una cuenta, aceptas las condiciones de uso de Maalem.'
 	},
 	pro: {
+		morePeriods: 'Otros tramos horarios',
 		dashboard: 'Panel',
 		bookings: 'Solicitudes',
 		services: 'Servicios',
@@ -395,6 +402,20 @@ const es: Dictionary = {
 		es: 'Español',
 		en: 'Inglés',
 		zgh: 'Amazig'
+	},
+	paymentStatus: {
+		pending: 'Pendiente',
+		succeeded: 'Pagado',
+		failed: 'Fallido',
+		cancelled: 'Cancelado',
+		refunded: 'Reembolsado',
+		partially_refunded: 'Reembolsado en parte'
+	},
+	quoteStatus: {
+		pending: 'Pendiente',
+		accepted: 'Aceptado',
+		declined: 'Rechazado',
+		expired: 'Caducado'
 	},
 	earningStatus: {
 		held: 'Retenido',

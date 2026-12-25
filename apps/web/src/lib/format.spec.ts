@@ -35,9 +35,12 @@ describe('i18n', () => {
 	});
 
 	it('has the same keys in every language', () => {
+		// The forms of a plural text count as one key: Arabic has more of them than French.
+		const FORMS = ['zero', 'one', 'two', 'few', 'many', 'other'];
+		const isPlural = (v: object) => Object.keys(v).every((k) => FORMS.includes(k));
 		const keys = (obj: object, prefix = ''): string[] =>
 			Object.entries(obj).flatMap(([k, v]) =>
-				v && typeof v === 'object' && !Array.isArray(v)
+				v && typeof v === 'object' && !Array.isArray(v) && !isPlural(v as object)
 					? keys(v as object, `${prefix}${k}.`)
 					: [`${prefix}${k}`]
 			);
@@ -45,5 +48,17 @@ describe('i18n', () => {
 		for (const lang of ['ar', 'en', 'es'] as const) {
 			expect(keys(translator(lang).dict).sort()).toEqual(french);
 		}
+	});
+
+	it('chooses the plural form of the language', () => {
+		const jobs = (lang: 'fr' | 'en' | 'ar', n: number) => translator(lang)('common.jobs', { n });
+		expect(jobs('fr', 0)).toBe('0 intervention');
+		expect(jobs('fr', 1)).toBe('1 intervention');
+		expect(jobs('fr', 2)).toBe('2 interventions');
+		expect(jobs('en', 0)).toBe('0 jobs');
+		expect(jobs('en', 1)).toBe('1 job');
+		expect(jobs('ar', 2)).toBe('خدمتان منجزتان');
+		expect(jobs('ar', 5)).toBe('5 خدمات منجزة');
+		expect(jobs('ar', 12)).toBe('12 خدمة منجزة');
 	});
 });

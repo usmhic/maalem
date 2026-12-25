@@ -93,9 +93,9 @@
 		</section>
 
 		{#if !data.user}
-			<div class="alert">
+			<div class="alert spread">
 				{t('book.loginRequired')}
-				<a href="/login?next={encodeURIComponent(page.url.pathname + page.url.search)}">
+				<a class="btn" href="/login?next={encodeURIComponent(page.url.pathname + page.url.search)}">
 					{t('nav.login')}
 				</a>
 			</div>
@@ -195,6 +195,20 @@
 	}
 	.day {
 		display: grid;
-		gap: 0.3rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.4rem;
+	}
+	/* Phones: one line of times per day, scrolled sideways, so a week fits on the screen. */
+	@media (max-width: 640px) {
+		.day .chips {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			margin-inline: -1rem;
+			padding: 0.2rem 1rem;
+			scrollbar-width: none;
+		}
+		.day .chip {
+			flex: none;
+		}
 	}
 </style>

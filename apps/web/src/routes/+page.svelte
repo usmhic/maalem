@@ -26,7 +26,7 @@
 	</div>
 </section>
 
-<div class="page stack">
+<div class="page stack sections">
 	<section class="stack">
 		<h2>{t('home.cities')}</h2>
 		<ul class="cities list">
@@ -53,7 +53,7 @@
 		<section class="stack">
 			<div class="spread">
 				<h2>{t('home.topPros')}</h2>
-				<a href="/pros">{t('common.seeAll')}</a>
+				<a class="link" href="/pros">{t('common.seeAll')}</a>
 			</div>
 			<div class="grid">
 				{#each data.top as provider (provider.slug)}
@@ -91,7 +91,12 @@
 		overflow: hidden;
 		background: var(--blue-700);
 		color: #fff;
-		padding-block: 2.5rem 3.5rem;
+		padding-block: 1.75rem 2.25rem;
+	}
+	@media (min-width: 640px) {
+		.hero {
+			padding-block: 2.5rem 3.5rem;
+		}
 	}
 	/* The edge of a folding rule: a mark every 12px, a longer one every 60px. */
 	.hero::after {
@@ -125,7 +130,7 @@
 	.lead {
 		font-size: 1.1rem;
 		opacity: 0.9;
-		max-inline-size: 40rem;
+		max-inline-size: 36rem;
 	}
 	.search {
 		display: flex;
@@ -138,7 +143,7 @@
 		border: 0;
 	}
 	.search select {
-		flex: 0 1 12rem;
+		flex: 1 1 10rem;
 		border: 0;
 		color: var(--ink-900);
 		background-color: #fff;
@@ -156,8 +161,7 @@
 		gap: 0.5rem;
 	}
 	.chip {
-		display: inline-block;
-		padding: 0.4rem 0.9rem;
+		padding: 0.4rem 1rem;
 		border-radius: 999px;
 		border: 1px solid var(--gray-200);
 		background: #fff;

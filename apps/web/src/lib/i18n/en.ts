@@ -1,4 +1,5 @@
 import type { Dictionary } from './index';
+import { plural } from './plural';
 
 const en: Dictionary = {
 	meta: {
@@ -19,7 +20,8 @@ const en: Dictionary = {
 		register: 'Sign up',
 		logout: 'Log out',
 		language: 'Language',
-		menu: 'Menu'
+		menu: 'Menu',
+		skip: 'Skip to content'
 	},
 	common: {
 		// Punctuation before a value: French puts a space before the colon.
@@ -38,8 +40,8 @@ const en: Dictionary = {
 		verified: 'Verified',
 		newPro: 'New on Maalem',
 		reviews: '{n} reviews',
-		jobs: '{n} jobs',
-		years: '{n} years of experience',
+		jobs: plural({ one: '{n} job', other: '{n} jobs' }),
+		years: plural({ one: '{n} year of experience', other: '{n} years of experience' }),
 		minutes: '{n} min',
 		optional: 'optional',
 		saved: 'Saved.',
@@ -107,10 +109,12 @@ const en: Dictionary = {
 		consultations: 'Offers consultations',
 		verified: 'Verified identity',
 		apply: 'Filter',
-		results: '{n} professional(s)',
+		results: plural({ one: '{n} professional', other: '{n} professionals' }),
+		moreFilters: 'More filters',
 		empty: 'No professional matches these filters yet.'
 	},
 	provider: {
+		view: 'View profile',
 		about: 'About',
 		services: 'Services and prices',
 		portfolio: 'Past work',
@@ -163,6 +167,7 @@ const en: Dictionary = {
 		pickSlot: 'Choose a time.'
 	},
 	bookings: {
+		professional: 'Professional',
 		title: 'My bookings',
 		active: 'Current',
 		past: 'History',
@@ -231,7 +236,8 @@ const en: Dictionary = {
 		title: 'Messages',
 		empty: 'No conversations.',
 		placeholder: 'Your message…',
-		you: 'You'
+		you: 'You',
+		none: 'No messages yet'
 	},
 	notifications: {
 		title: 'Notifications',
@@ -273,6 +279,7 @@ const en: Dictionary = {
 		terms: 'By creating an account, you accept Maalem’s terms of use.'
 	},
 	pro: {
+		morePeriods: 'More time slots',
 		dashboard: 'Dashboard',
 		bookings: 'Requests',
 		services: 'Services',
@@ -392,6 +399,20 @@ const en: Dictionary = {
 		es: 'Spanish',
 		en: 'English',
 		zgh: 'Amazigh'
+	},
+	paymentStatus: {
+		pending: 'Pending',
+		succeeded: 'Paid',
+		failed: 'Failed',
+		cancelled: 'Cancelled',
+		refunded: 'Refunded',
+		partially_refunded: 'Partly refunded'
+	},
+	quoteStatus: {
+		pending: 'Pending',
+		accepted: 'Accepted',
+		declined: 'Declined',
+		expired: 'Expired'
 	},
 	earningStatus: {
 		held: 'Held',

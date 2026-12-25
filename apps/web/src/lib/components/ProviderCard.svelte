@@ -9,17 +9,19 @@
 </script>
 
 <a class="card card-link stack-sm" href="/pros/{provider.slug}">
-	<div class="row">
+	<div class="who">
 		{#if provider.avatar_url}
 			<img class="avatar" src={provider.avatar_url} alt="" loading="lazy" />
 		{:else}
 			<span class="avatar" aria-hidden="true">{provider.display_name.slice(0, 1)}</span>
 		{/if}
-		<div>
-			<strong>{provider.display_name}</strong>
-			{#if provider.is_verified}<span class="badge badge-success">
-					✓ {t('common.verified')}
-				</span>{/if}
+		<div class="stack-sm tight">
+			<div class="name">
+				<strong>{provider.display_name}</strong>
+				{#if provider.is_verified}<span class="badge badge-success">
+						✓ {t('common.verified')}
+					</span>{/if}
+			</div>
 			<div>
 				<Stars
 					value={provider.rating_avg}
@@ -48,3 +50,23 @@
 		</span>
 	{/if}
 </a>
+
+<style>
+	.card {
+		align-content: start;
+	}
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.tight {
+		gap: 0.2rem;
+	}
+	.name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.15rem 0.5rem;
+	}
+</style>
