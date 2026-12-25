@@ -112,6 +112,8 @@ variables: they are fee policies, edited in the Django admin.
 | `API_URL` | `http://localhost:8000` | yes | Base URL of the API, reached from the SvelteKit server (never from the browser). |
 | `ORIGIN` | none | in production | Public origin of the web app, e.g. `https://maalem.example.com`. adapter-node uses it to check form submissions. |
 | `PORT`, `HOST` | `3000`, `0.0.0.0` in the image | | Where the server listens. |
+| `ADDRESS_HEADER` | none (`x-forwarded-for` in Compose) | behind a proxy | Header in which your proxy gives the visitor's address. The web app passes that address on to the API, which limits sign-ins per address. Set it only when a proxy you control writes the header. |
+| `XFF_DEPTH` | `1` | | With `x-forwarded-for`: how many proxies you trust in front of the web app. |
 | `BODY_SIZE_LIMIT` | `6M` in the image | | Largest request body, so 5 MB pictures can be uploaded. |
 
 ## Mobile app (`apps/mobile`)

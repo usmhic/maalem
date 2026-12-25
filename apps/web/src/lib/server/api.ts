@@ -19,37 +19,74 @@ export interface ApiErrorBody {
 	errors?: { field: string; messages: string[] }[];
 }
 
-async function refreshTokens(cookies: Cookies): Promise<string | null> {
-	const refresh = cookies.get(REFRESH_COOKIE);
-	if (!refresh) return null;
-	const response = await fetch(`${API_URL}/api/v1/auth/refresh`, {
-		method: 'POST',
-		headers: { 'content-type': 'application/json' },
-		body: JSON.stringify({ refresh_token: refresh })
-	});
-	if (!response.ok) {
-		clearTokens(cookies);
-		return null;
+type Refreshed = { tokens: TokenPair } | { expired: boolean };
+
+async function requestRefresh(refresh: string, address: string): Promise<Refreshed> {
+	try {
+		const response = await fetch(`${API_URL}/api/v1/auth/refresh`, {
+			method: 'POST',
+			headers: {
+				'content-type': 'application/json',
+				...(address ? { 'x-forwarded-for': address } : {})
+			},
+			body: JSON.stringify({ refresh_token: refresh })
+		});
+		if (response.ok) return { tokens: (await response.json()) as TokenPair };
+		// Only a refused token ends the session: a busy or restarting API must not sign people out.
+		return { expired: response.status === 401 };
+	} catch {
+		return { expired: false };
 	}
-	const tokens = (await response.json()) as TokenPair;
-	storeTokens(cookies, tokens);
-	return tokens.access_token;
 }
 
-export function createApi(cookies: Cookies, lang: string, userAgent = '') {
+// Two requests of one browser (two tabs, a page and its data) can need a refresh at the same time.
+// A refresh token works once, and a second use revokes the session, so they share one call.
+const refreshes = new Map<string, Promise<Refreshed>>();
+const SHARED_FOR_MS = 30_000;
+
+function refreshOnce(refresh: string, address: string): Promise<Refreshed> {
+	const running = refreshes.get(refresh);
+	if (running) return running;
+	const started = requestRefresh(refresh, address);
+	refreshes.set(refresh, started);
+	void started.then((result) => {
+		if ('tokens' in result) setTimeout(() => refreshes.delete(refresh), SHARED_FOR_MS).unref?.();
+		else refreshes.delete(refresh);
+	});
+	return started;
+}
+
+async function refreshTokens(cookies: Cookies, address: string): Promise<string | null> {
+	const refresh = cookies.get(REFRESH_COOKIE);
+	if (!refresh) return null;
+	const result = await refreshOnce(refresh, address);
+	if ('tokens' in result) {
+		storeTokens(cookies, result.tokens);
+		return result.tokens.access_token;
+	}
+	if (result.expired) clearTokens(cookies);
+	return null;
+}
+
+/**
+ * The API client of one request. `address` is the visitor's: the API limits sign-ins per address,
+ * and would otherwise count every visitor of the website as one.
+ */
+export function createApi(cookies: Cookies, lang: string, userAgent = '', address = '') {
 	const send = async (request: Request): Promise<Response> => {
 		const retry = request.clone();
 		const prepare = (req: Request, token: string | undefined) => {
 			req.headers.set('accept-language', lang);
 			if (userAgent) req.headers.set('user-agent', `maalem-web (${userAgent.slice(0, 180)})`);
+			if (address) req.headers.set('x-forwarded-for', address);
 			if (token) req.headers.set('authorization', `Bearer ${token}`);
 			return req;
 		};
 		let token = cookies.get(ACCESS_COOKIE);
-		if (!token && cookies.get(REFRESH_COOKIE)) token = (await refreshTokens(cookies)) ?? undefined;
+		if (!token) token = (await refreshTokens(cookies, address)) ?? undefined;
 		const response = await fetch(prepare(request, token));
 		if (response.status !== 401 || !cookies.get(REFRESH_COOKIE)) return response;
-		const fresh = await refreshTokens(cookies);
+		const fresh = await refreshTokens(cookies, address);
 		return fresh ? fetch(prepare(retry, fresh)) : response;
 	};
 	return createClient<paths>({ baseUrl: API_URL, fetch: send });

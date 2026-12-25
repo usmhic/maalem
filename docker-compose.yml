@@ -122,6 +122,8 @@ services:
     environment:
       API_URL: http://api:8000
       ORIGIN: ${PUBLIC_URL:-http://localhost:8080}
+      # Caddy passes on the visitor's address, which the API needs to limit sign-ins per person.
+      ADDRESS_HEADER: x-forwarded-for
     depends_on:
       api:
         condition: service_healthy
