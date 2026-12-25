@@ -75,6 +75,9 @@ def test_profile_rules(make_user) -> None:
         )
     )
     assert updated["payout_rib_last4"] == "0123"
+    # null means "leave it as it is" for every field.
+    kept = ok(api.patch("/pro/profile", {"districts": None, "headline": None, "categories": None}))
+    assert kept["districts"] == updated["districts"] and kept["categories"] == updated["categories"]
 
 
 def test_customer_without_profile_cannot_use_pro_endpoints(customer) -> None:
@@ -109,6 +112,9 @@ def test_service_management(provider) -> None:
         )
         == "category_not_in_profile"
     )
+    # null leaves a field that must have a value as it is.
+    same = ok(api.patch(f"/pro/services/{created['id']}", {"title": None, "pricing_unit": None}))
+    assert (same["title"], same["pricing_unit"]) == (created["title"], created["pricing_unit"])
     edited = ok(api.patch(f"/pro/services/{created['id']}", {"pricing_unit": "on_quote"}))
     assert edited["price_amount"] is None
     ok(api.delete(f"/pro/services/{created['id']}"))
@@ -205,6 +211,8 @@ def test_portfolio_upload_sanitises_images(provider, settings, tmp_path) -> None
     assert item["image_url"].endswith(".png")
     fake = SimpleUploadedFile("x.png", b"not an image", content_type="image/png")
     assert error_code(api.post("/pro/portfolio", {"image": fake}, files=True), 400) == "invalid_image"
+    broken = api.post("/pro/portfolio", b"--", files=True, content_type="multipart/form-data")
+    assert error_code(broken, 400) == "bad_request"
     ok(api.delete(f"/pro/portfolio/{item['id']}"))
 
 

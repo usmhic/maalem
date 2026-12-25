@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 import pytest
+from conftest import Api, error_code
 
 from maalem.catalog.models import ServiceCategory
 from maalem.core.money import format_mad, percent_of
@@ -103,3 +104,9 @@ def test_every_notification_is_translated() -> None:
         "booking_requested", "es", {"customer": "Amina", "what": WHAT["service"], "date": "1/2"}
     )
     assert title == "Nueva solicitud" and body == "Amina solicita un servicio el 1/2."
+
+
+def test_values_the_database_cannot_hold_are_client_errors(provider) -> None:
+    api = Api()
+    assert error_code(api.get("/providers", {"page": 2**62}), 422) == "invalid_value"
+    assert error_code(api.get("/providers", {"q": "fuite\x00"}), 422) == "invalid_value"

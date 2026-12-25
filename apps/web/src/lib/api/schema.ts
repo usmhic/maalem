@@ -2089,6 +2089,23 @@ export interface components {
 			/** Payout Pending */
 			payout_pending: number;
 		};
+		/**
+		 * ErrorOut
+		 * @description Error body of every failed request.
+		 */
+		ErrorOut: {
+			/** Code */
+			code: string;
+			/** Detail */
+			detail: string;
+			/**
+			 * Errors
+			 * @default []
+			 */
+			errors: {
+				[key: string]: unknown;
+			}[];
+		};
 		/** EstimateOut */
 		EstimateOut: {
 			/** Duration Minutes */
@@ -3100,6 +3117,15 @@ export interface operations {
 					'application/json': components['schemas']['TokenOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_accounts_api_logout: {
@@ -3122,6 +3148,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3148,6 +3183,15 @@ export interface operations {
 					'application/json': components['schemas']['TokenOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_accounts_api_register: {
@@ -3170,6 +3214,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['TokenOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3197,6 +3250,15 @@ export interface operations {
 					'application/json': components['schemas']['Page_BookingListOut_'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_create: {
@@ -3219,6 +3281,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['BookingDetailOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3245,6 +3316,15 @@ export interface operations {
 					'application/json': components['schemas']['EstimateOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_detail: {
@@ -3265,6 +3345,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['BookingDetailOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3293,6 +3382,15 @@ export interface operations {
 					'application/json': components['schemas']['BookingDetailOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_confirm_completion: {
@@ -3313,6 +3411,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['BookingDetailOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3341,6 +3448,15 @@ export interface operations {
 					'application/json': components['schemas']['DisputeOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_pay: {
@@ -3365,6 +3481,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['CheckoutOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3393,6 +3518,15 @@ export interface operations {
 					'application/json': components['schemas']['ReviewOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_catalog_api_categories: {
@@ -3413,6 +3547,15 @@ export interface operations {
 					'application/json': components['schemas']['CategoryOut'][];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_catalog_api_cities: {
@@ -3431,6 +3574,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['CityOut'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3455,6 +3607,15 @@ export interface operations {
 					'application/json': components['schemas']['DistrictOut'][];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_catalog_api_config: {
@@ -3475,6 +3636,15 @@ export interface operations {
 					'application/json': components['schemas']['ConfigOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_messaging_api_list_conversations: {
@@ -3493,6 +3663,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['ConversationOut'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3519,6 +3698,15 @@ export interface operations {
 					'application/json': components['schemas']['ConversationOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_messaging_api_unread: {
@@ -3541,6 +3729,15 @@ export interface operations {
 					};
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_messaging_api_get_conversation: {
@@ -3561,6 +3758,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['ConversationOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3589,6 +3795,15 @@ export interface operations {
 					'application/json': components['schemas']['MessageOut'][];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_messaging_api_send: {
@@ -3615,6 +3830,15 @@ export interface operations {
 					'application/json': components['schemas']['MessageOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_messaging_api_mark_read: {
@@ -3637,6 +3861,15 @@ export interface operations {
 					'application/json': components['schemas']['OkOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_disputes_api_list_disputes: {
@@ -3655,6 +3888,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['DisputeOut'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3677,6 +3919,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['DisputeOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3705,6 +3956,15 @@ export interface operations {
 					'application/json': components['schemas']['DisputeOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_accounts_api_me: {
@@ -3725,6 +3985,15 @@ export interface operations {
 					'application/json': components['schemas']['MeOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_accounts_api_delete_me: {
@@ -3743,6 +4012,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3769,6 +4047,15 @@ export interface operations {
 					'application/json': components['schemas']['MeOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_accounts_api_logout_all: {
@@ -3787,6 +4074,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3813,6 +4109,15 @@ export interface operations {
 					'application/json': components['schemas']['OkOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_reviews_api_my_reviews: {
@@ -3834,6 +4139,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['PagedReviewOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3860,6 +4174,15 @@ export interface operations {
 					'application/json': components['schemas']['PagedNotificationOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_notifications_api_register_device: {
@@ -3882,6 +4205,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3908,6 +4240,15 @@ export interface operations {
 					'application/json': components['schemas']['OkOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_notifications_api_mark_all_read: {
@@ -3926,6 +4267,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3950,6 +4300,15 @@ export interface operations {
 					};
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_notifications_api_mark_read: {
@@ -3970,6 +4329,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -3995,6 +4363,15 @@ export interface operations {
 					'application/json': components['schemas']['PagedPaymentOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_payments_api_payment_status: {
@@ -4017,6 +4394,15 @@ export interface operations {
 					'application/json': components['schemas']['PaymentOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_get_availability: {
@@ -4035,6 +4421,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['AvailabilityRuleSchema'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4059,6 +4454,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['AvailabilityRuleSchema'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4086,6 +4490,15 @@ export interface operations {
 					'application/json': components['schemas']['Page_BookingListOut_'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_pro_detail: {
@@ -4106,6 +4519,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['BookingDetailOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4134,6 +4556,15 @@ export interface operations {
 					'application/json': components['schemas']['BookingDetailOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_pro_complete: {
@@ -4158,6 +4589,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['BookingDetailOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4186,6 +4626,15 @@ export interface operations {
 					'application/json': components['schemas']['BookingDetailOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_pro_quote: {
@@ -4212,6 +4661,15 @@ export interface operations {
 					'application/json': components['schemas']['QuoteOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_pro_start: {
@@ -4234,6 +4692,15 @@ export interface operations {
 					'application/json': components['schemas']['BookingDetailOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_dashboard: {
@@ -4252,6 +4719,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['DashboardOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4277,6 +4753,15 @@ export interface operations {
 					'application/json': components['schemas']['PagedEarningOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_payments_api_earnings_summary: {
@@ -4295,6 +4780,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['EarningsSummaryOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4320,6 +4814,15 @@ export interface operations {
 					'application/json': components['schemas']['PagedPayoutOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_payments_api_create_payout: {
@@ -4338,6 +4841,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['PayoutOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4380,6 +4892,15 @@ export interface operations {
 					'application/json': components['schemas']['PortfolioOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_delete_portfolio_image: {
@@ -4402,6 +4923,15 @@ export interface operations {
 					'application/json': components['schemas']['OkOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_get_profile: {
@@ -4420,6 +4950,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['ProviderPrivateOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4446,6 +4985,15 @@ export interface operations {
 					'application/json': components['schemas']['ProviderPrivateOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_update_profile: {
@@ -4468,6 +5016,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['ProviderPrivateOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4500,6 +5057,15 @@ export interface operations {
 					'application/json': components['schemas']['ProviderPrivateOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_reviews_api_received_reviews: {
@@ -4521,6 +5087,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['PagedReviewOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4549,6 +5124,15 @@ export interface operations {
 					'application/json': components['schemas']['ReviewOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_list_services: {
@@ -4567,6 +5151,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['ServiceOut'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4593,6 +5186,15 @@ export interface operations {
 					'application/json': components['schemas']['ServiceOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_delete_service: {
@@ -4613,6 +5215,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4641,6 +5252,15 @@ export interface operations {
 					'application/json': components['schemas']['ServiceOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_list_time_off: {
@@ -4659,6 +5279,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['TimeOffOut'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4685,6 +5314,15 @@ export interface operations {
 					'application/json': components['schemas']['TimeOffOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_pro_api_delete_time_off: {
@@ -4705,6 +5343,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['OkOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4743,6 +5390,15 @@ export interface operations {
 					'application/json': components['schemas']['PagedProviderCardOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_api_provider_detail: {
@@ -4763,6 +5419,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['ProviderDetailOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4793,6 +5458,15 @@ export interface operations {
 					'application/json': components['schemas']['SlotDayOut'][];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_providers_api_provider_reviews: {
@@ -4816,6 +5490,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['PagedReviewPublicOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4844,6 +5527,15 @@ export interface operations {
 					'application/json': components['schemas']['BookingDetailOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_bookings_api_decline_quote: {
@@ -4866,6 +5558,15 @@ export interface operations {
 					'application/json': components['schemas']['QuoteOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_list_disputes: {
@@ -4886,6 +5587,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['DisputeOut'][];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4914,6 +5624,15 @@ export interface operations {
 					'application/json': components['schemas']['DisputeOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_list_payouts: {
@@ -4936,6 +5655,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['PagedStaffPayoutOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -4964,6 +5692,15 @@ export interface operations {
 					'application/json': components['schemas']['StaffPayoutOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_payout_reject: {
@@ -4990,6 +5727,15 @@ export interface operations {
 					'application/json': components['schemas']['StaffPayoutOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_list_providers: {
@@ -5014,6 +5760,15 @@ export interface operations {
 					'application/json': components['schemas']['PagedStaffProviderOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_approve: {
@@ -5034,6 +5789,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['StaffProviderOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};
@@ -5064,6 +5828,15 @@ export interface operations {
 					'application/json': components['schemas']['StaffProviderOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_verify: {
@@ -5088,6 +5861,15 @@ export interface operations {
 					'application/json': components['schemas']['StaffProviderOut'];
 				};
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_publish_review: {
@@ -5110,6 +5892,15 @@ export interface operations {
 				};
 				content?: never;
 			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
+				};
+			};
 		};
 	};
 	maalem_backoffice_api_stats: {
@@ -5128,6 +5919,15 @@ export interface operations {
 				};
 				content: {
 					'application/json': components['schemas']['StatsOut'];
+				};
+			};
+			/** @description An error */
+			default: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['ErrorOut'];
 				};
 			};
 		};

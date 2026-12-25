@@ -4,9 +4,15 @@ Interactive documentation is served at ``/api/v1/docs`` and the OpenAPI schema
 at ``/api/v1/openapi.json`` (the clients' typed SDKs are generated from it).
 """
 
+import logging
+from typing import Any
+
+from django.db import DataError
 from django.http import Http404, HttpRequest, HttpResponse
+from django.http.multipartparser import MultiPartParserError
 from ninja import NinjaAPI
 from ninja.errors import AuthenticationError, HttpError, Throttled, ValidationError
+from ninja.openapi.schema import OpenAPISchema
 
 from maalem.accounts.api import me_router
 from maalem.accounts.api import router as auth_router
@@ -16,6 +22,7 @@ from maalem.bookings.api import quotes_router
 from maalem.bookings.api import router as bookings_router
 from maalem.catalog.api import router as catalog_router
 from maalem.core.errors import ApiError
+from maalem.core.schemas import ErrorOut
 from maalem.disputes.api import router as disputes_router
 from maalem.messaging.api import router as messaging_router
 from maalem.notifications.api import router as notifications_router
@@ -24,6 +31,8 @@ from maalem.payments.api import router as payments_router
 from maalem.providers.api import router as providers_router
 from maalem.providers.pro_api import router as pro_router
 from maalem.reviews.api import router as reviews_router
+
+logger = logging.getLogger(__name__)
 
 DESCRIPTION = """
 API of **Maalem**, the open-source marketplace to find, book and pay local service
@@ -39,7 +48,33 @@ time zone.
   Clients should switch on `code`, which is stable, and localise the message.
 """
 
-api = NinjaAPI(
+
+class MaalemAPI(NinjaAPI):
+    """The API, whose schema says once what every operation can answer when it fails."""
+
+    def get_openapi_schema(self, *args: Any, **kwargs: Any) -> OpenAPISchema:
+        """The OpenAPI schema, with the shared error body as every operation's default response."""
+        schema = super().get_openapi_schema(*args, **kwargs)
+        error = ErrorOut.model_json_schema()
+        schema["components"].setdefault("schemas", {})["ErrorOut"] = error
+        for path in schema["paths"].values():
+            for operation in path.values():
+                # Text keys only: the export sorts them, and "default" does not sort with numbers.
+                responses = {str(status): answer for status, answer in operation["responses"].items()}
+                responses.setdefault(
+                    "default",
+                    {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {"schema": {"$ref": "#/components/schemas/ErrorOut"}}
+                        },
+                    },
+                )
+                operation["responses"] = responses
+        return schema
+
+
+api = MaalemAPI(
     title="Maalem API",
     version="1.0.0",
     description=DESCRIPTION,
@@ -91,6 +126,18 @@ def handle_validation_error(request: HttpRequest, exc: ValidationError) -> HttpR
         for e in exc.errors
     ]
     return _error(request, 422, "validation_error", "Some fields are invalid.", errors)
+
+
+@api.exception_handler(DataError)
+def handle_data_error(request: HttpRequest, exc: DataError) -> HttpResponse:
+    """A value the database cannot hold, such as an id or a page number beyond 64 bits."""
+    logger.warning("Value refused by the database on %s %s: %s", request.method, request.path, exc)
+    return _error(request, 422, "invalid_value", "A value is out of range or not valid text.")
+
+
+@api.exception_handler(MultiPartParserError)
+def handle_multipart_error(request: HttpRequest, exc: MultiPartParserError) -> HttpResponse:
+    return _error(request, 400, "bad_request", "The uploaded form could not be read.")
 
 
 @api.exception_handler(AuthenticationError)

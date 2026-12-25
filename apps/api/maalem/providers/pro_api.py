@@ -120,7 +120,8 @@ def update_profile(request: HttpRequest, payload: ProviderProfileUpdateIn):
     profile = _profile(request)
     data = payload.dict(exclude_unset=True)
     categories = _categories(data.pop("categories")) if data.get("categories") else None
-    districts = _districts(profile.city, data.pop("districts")) if "districts" in data else None
+    # An empty list clears the districts (the whole city); null leaves them as they are.
+    districts = _districts(profile.city, data["districts"]) if data.get("districts") is not None else None
     data.pop("districts", None)
     data.pop("categories", None)
     if data.get("payout_rib"):
@@ -201,7 +202,9 @@ def update_service(request: HttpRequest, service_id: int, payload: ServiceUpdate
     """
     service = _own_service(request, service_id)
     for field, value in payload.dict(exclude_unset=True).items():
-        setattr(service, field, value)
+        # Only the price can be cleared; null leaves the other fields as they are.
+        if value is not None or field == "price_amount":
+            setattr(service, field, value)
     if service.pricing_unit == "on_quote":
         service.price_amount = None
     elif not service.price_amount:
