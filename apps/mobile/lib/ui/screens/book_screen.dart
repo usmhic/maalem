@@ -67,6 +67,8 @@ class _BookScreenState extends State<BookScreen> {
     _category ??= provider.categories.firstOrNull?.slug;
     if (provider.consultationMode == 'remote') _mode = 'remote';
     _loadSlots();
+    // The title carries the professional's name.
+    if (mounted) setState(() {});
     return (provider, districts);
   }
 
@@ -329,14 +331,15 @@ class _BookScreenState extends State<BookScreen> {
               ),
             ],
             const SizedBox(height: 8),
-            Row(
+            // Side by side when both fit, one under the other with large text.
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
               children: [
                 TextButton.icon(
                   onPressed: _start.isAfter(DateTime.now().add(const Duration(hours: 1))) ? () => _shift(-7) : null,
                   icon: const Icon(Icons.chevron_left),
                   label: Text(l.bookEarlier),
                 ),
-                const Spacer(),
                 TextButton.icon(
                   onPressed: () => _shift(7),
                   icon: const Icon(Icons.chevron_right),

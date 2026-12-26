@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:maalem/ui/widgets/common.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_backend.dart';
 import 'support/harness.dart';
 
 const _phones = TargetPlatformVariant({TargetPlatform.android, TargetPlatform.iOS});
@@ -162,5 +163,24 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -80));
     await tester.pumpAndSettle();
     expect(tester.testTextInput.isVisible, isFalse);
+  });
+
+  testWidgets('the language picker shows the language just chosen', variant: _phones, (tester) async {
+    final app = await pumpApp(tester, signedIn: true);
+    await app.go(tester, '/account');
+    await tester.scrollUntilVisible(find.text('العربية'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('العربية'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('العربية'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Segments<String>>(find.byType(Segments<String>)).value, 'ar');
+  });
+
+  testWidgets('the booking page is titled with the professional', (tester) async {
+    final backend = FakeBackend();
+    backend.routes['GET /providers/youssef-plomberie/availability'] = (_) => <Object?>[];
+    final app = await pumpApp(tester, signedIn: true, backend: backend);
+    await app.go(tester, '/pros/youssef-plomberie/book?kind=consultation');
+    expect(tester.widget<AppBar>(find.byType(AppBar).last).title.toString(), contains('Youssef'));
   });
 }

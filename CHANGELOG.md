@@ -35,7 +35,8 @@ First public version.
 ### Fixed
 
 - Mobile: an app opened without signal finds the account again when it comes back to the front, instead
-  of looking signed out. Counts follow each language's plural ("1 job", not "1 jobs").
+  of looking signed out. The language picker shows the language just chosen, the booking page its title
+  right away, and the clock and battery are white on the blue home page. Counts follow each language's plural ("1 job", not "1 jobs").
 - Mobile: phone numbers no longer read backwards in Arabic.
 - Signing in, signing up, refreshing a session and sending messages shared one rate limit, so using
   one could block another. Each now has its own.

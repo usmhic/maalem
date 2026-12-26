@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -131,47 +132,51 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return Container(
-      decoration: const BoxDecoration(
-        color: Brand.blue700,
-        border: Border(bottom: BorderSide(color: Brand.rule400, width: 6)),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Readable(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Image.asset('assets/brand/mark.png', width: 36, height: 36, excludeFromSemantics: true),
-                    const SizedBox(width: 6),
-                    Text(
-                      l.appName,
-                      style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      tooltip: l.navNotifications,
-                      color: Colors.white,
-                      onPressed: () => context.push('/notifications'),
-                      icon: const Icon(Icons.notifications_none),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  l.homeTitle,
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.2),
-                ),
-                const SizedBox(height: 8),
-                Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
-                const SizedBox(height: 16),
-                SearchField(controller: controller, hint: l.homeSearchPlaceholder, onSubmit: onSubmit),
-              ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      // White clock and battery on the blue.
+      value: SystemUiOverlayStyle.light,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: Brand.blue700,
+          border: Border(bottom: BorderSide(color: Brand.rule400, width: 6)),
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Readable(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Image.asset('assets/brand/mark.png', width: 36, height: 36, excludeFromSemantics: true),
+                      const SizedBox(width: 6),
+                      Text(
+                        l.appName,
+                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
+                      ),
+                      const Spacer(),
+                      IconButton(
+                        tooltip: l.navNotifications,
+                        color: Colors.white,
+                        onPressed: () => context.push('/notifications'),
+                        icon: const Icon(Icons.notifications_none),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l.homeTitle,
+                    style: Theme.of(context).textTheme.headlineSmall
+                        ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.2),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
+                  const SizedBox(height: 16),
+                  SearchField(controller: controller, hint: l.homeSearchPlaceholder, onSubmit: onSubmit),
+                ],
+              ),
             ),
           ),
         ),
@@ -191,6 +196,7 @@ class _CategoryGrid extends StatelessWidget {
       builder: (context, constraints) {
         final columns = (constraints.maxWidth / 110).floor().clamp(3, 6);
         return GridView.count(
+          padding: EdgeInsets.zero,
           crossAxisCount: columns,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

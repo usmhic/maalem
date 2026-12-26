@@ -230,7 +230,8 @@ class _LanguagePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return Segments<String>(
       options: {for (final code in LanguageController.supported) code: LanguageController.names[code]!},
-      value: context.language.code,
+      // From the texts on screen, so the choice moves when they change.
+      value: context.lang,
       onChanged: (code) => _set(context, code),
     );
   }

@@ -180,6 +180,7 @@ class _ProProfileScreenState extends State<ProProfileScreen> {
           child: profile.portfolio.isEmpty
               ? Text(l.proCheckPortfolio, style: TextStyle(color: muted))
               : GridView.count(
+                  padding: EdgeInsets.zero,
                   crossAxisCount: 3,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
