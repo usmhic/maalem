@@ -19,5 +19,8 @@ name: In Arabic
 - waitForAnimationToEnd
 - takeScreenshot: 23-account-ar
 - launchApp
+- extendedWaitUntil:
+    visible: '.*استكشاف.*'
+    timeout: 60000
 - waitForAnimationToEnd
 - takeScreenshot: 24-home-ar

@@ -20,6 +20,8 @@ for walk in book arabic; do
   "$RUNNER_TEMP/maestro/bin/maestro" test --env PASSWORD="$SEED_DEMO_PASSWORD" \
     --debug-output "debug-$walk" --flatten-debug-output "../apps/mobile/walkthrough/$walk.yaml" || failed=1
 done
+# What the app asked the API, and what it answered.
+tail -n 60 "$RUNNER_TEMP/api.log" | cut -c 1-300
 # Why the app closed, if it did.
 if [ "$(uname)" = Linux ]; then
   adb logcat -b crash -d | tail -n 150

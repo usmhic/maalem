@@ -66,7 +66,9 @@ name: Book a professional
 - scrollUntilVisible:
     element: 'Send the request'
 - tapOn: 'Send the request'
+# If it does not work, this shows what the app said about it.
+- takeScreenshot: 09-sending
 - extendedWaitUntil:
     visible: '.*Waiting for the pro.*'
     timeout: 20000
-- takeScreenshot: 09-sent
+- takeScreenshot: 10-sent
