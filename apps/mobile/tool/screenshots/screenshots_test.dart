@@ -4,7 +4,8 @@
 //
 //   flutter test tool/screenshots --update-goldens
 //
-// The pictures land in docs/images/mobile/ at the repository root.
+// The pictures land in docs/images/mobile/ at the repository root, and the phones of the
+// website in docs/site/shots/<language>/, where `npm run app-pictures` packs them.
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -120,4 +121,31 @@ void main() {
     await app.go(tester, '/pros/youssef-plomberie');
     await _shot(tester, '10-provider-ar');
   });
+
+  // The website's phones: the same five screens in each language.
+  for (final language in ['fr', 'en', 'ar', 'es']) {
+    testWidgets('website, $language', (tester) async {
+      Future<void> shot(String name) => _shot(tester, '../../site/shots/$language/$name');
+
+      final customer = await start(tester, signedIn: true, language: language);
+      tester.view.devicePixelRatio = 2;
+      tester.view.physicalSize = const Size(780, 1688);
+      final ref = (fixture('booking_awaiting_payment')! as Map<String, Object?>)['reference'];
+      await shot('phone-home');
+      await customer.go(tester, '/pros');
+      await shot('phone-search');
+      await customer.go(tester, '/pros/youssef-plomberie');
+      await shot('phone-pro');
+      await customer.go(tester, '/bookings/$ref');
+      await shot('phone-booking');
+    });
+
+    testWidgets('website, dashboard, $language', (tester) async {
+      final pro = await start(tester, signedIn: true, provider: true, language: language);
+      tester.view.devicePixelRatio = 2;
+      tester.view.physicalSize = const Size(780, 1688);
+      await pro.go(tester, '/pro');
+      await _shot(tester, '../../site/shots/$language/phone-dashboard');
+    });
+  }
 }

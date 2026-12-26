@@ -40,16 +40,24 @@ The build fails when a language lacks a text of the pitch that another one has. 
 market section names its source: update both together.
 
 The other files (`build.mjs`, `check.mjs`, `pages.mjs`, `parts.mjs`, `ui.mjs`, `base.css`, `base.js`,
-`screenshots.mjs`, `share.mjs`) are the site's engine: they hold no words or colours of this project.
+`screenshots.mjs`, `app-pictures.mjs`, `share.mjs`) are the site's engine: they hold no words or colours of this project.
 
 ## Screenshots
 
-They are taken from the running app with its demo data, in the four languages. Start the app as
+The wide ones are taken from the running website with its demo data, in the four languages. Start the app as
 `shots.mjs` says, then:
 
 ```sh
 npx playwright install chromium
 npm run screenshots
+```
+
+The phones of the "how it works" section show the mobile app itself, drawn from its own code
+with the demo data. From `apps/mobile`, then from this folder:
+
+```sh
+flutter test tool/screenshots --update-goldens
+npm run app-pictures
 ```
 
 ## The address
