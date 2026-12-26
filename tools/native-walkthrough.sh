@@ -29,7 +29,7 @@ if [ "$(uname)" = Linux ]; then
   adb logcat -b crash -d | tail -n 150
 else
   xcrun simctl spawn booted log show --last 10m --style compact --predicate 'process == "Runner"' 2> /dev/null |
-    grep -iE 'flutter|exception|hang|fault' | tail -n 120 | cut -c 1-400
+    grep -E '\(Flutter\)' | tail -n 150 | cut -c 1-400
   find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; 2> /dev/null
 fi
 # A small contact sheet in the log, for those who cannot download the artifact.

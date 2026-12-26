@@ -28,9 +28,6 @@ name: Book a professional
 - inputText: ${PASSWORD}
 - takeScreenshot: 04-log-in
 - pressKey: Enter
-- extendedWaitUntil:
-    visible: '09:00'
-    timeout: 20000
 # The iPhone offers to keep the password, a moment later.
 - runFlow:
     when:
@@ -43,6 +40,9 @@ name: Book a professional
       - tapOn:
           text: 'Not Now'
           optional: true
+- extendedWaitUntil:
+    visible: '09:00'
+    timeout: 20000
 - takeScreenshot: 05-times
 - tapOn:
     text: '09:00'
