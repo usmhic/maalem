@@ -73,6 +73,36 @@ class Segments<T extends Object> extends StatelessWidget {
   }
 }
 
+/// Tabs under a screen's title, for a [DefaultTabController]: segments on an iPhone, Material tabs on Android.
+class ScreenTabs extends StatelessWidget implements PreferredSizeWidget {
+  const ScreenTabs({super.key, required this.labels});
+
+  final List<String> labels;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kTextTabBarHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isApple(context)) return TabBar(tabs: [for (final label in labels) Tab(text: label)]);
+    final controller = DefaultTabController.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: SizedBox(
+        width: double.infinity,
+        child: ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => Segments<int>(
+            options: {for (final (i, label) in labels.indexed) i: label},
+            value: controller.index,
+            onChanged: controller.animateTo,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A search box: iOS's rounded grey field, or Material 3's search bar.
 class SearchField extends StatelessWidget {
   const SearchField({super.key, required this.controller, required this.hint, required this.onSubmit, this.onClear});

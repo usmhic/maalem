@@ -226,6 +226,7 @@ class _ServiceFormState extends State<_ServiceForm> {
             const SizedBox(height: 12),
             TextField(
               controller: _title,
+              textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(labelText: l.proServiceTitle),
             ),
@@ -252,6 +253,7 @@ class _ServiceFormState extends State<_ServiceForm> {
                   Expanded(
                     child: TextField(
                       controller: _price,
+                      textInputAction: TextInputAction.next,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(labelText: l.proPrice, suffixText: 'MAD'),

@@ -25,6 +25,7 @@ class MaalemApp extends StatefulWidget {
 }
 
 class _MaalemAppState extends State<MaalemApp> {
+  late final AppLifecycleListener _lifecycle;
   late final GoRouter _router = widget.router ?? buildRouter(widget.session);
 
   @override
@@ -32,11 +33,14 @@ class _MaalemAppState extends State<MaalemApp> {
     super.initState();
     widget.api.client.language = widget.language.code;
     widget.language.addListener(_onLanguage);
+    // Opened without signal: find the account again when they come back to the app.
+    _lifecycle = AppLifecycleListener(onResume: widget.session.resume);
   }
 
   @override
   void dispose() {
     widget.language.removeListener(_onLanguage);
+    _lifecycle.dispose();
     super.dispose();
   }
 
@@ -62,11 +66,28 @@ class _MaalemAppState extends State<MaalemApp> {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
           routerConfig: _router,
-          builder: (context, child) => widget.session.restored ? child! : const _Splash(),
+          scrollBehavior: const _Scrolling(),
+          builder: (context, child) => widget.session.restored
+              // A tap beside a field closes the keyboard: the iPhone's number pad has no key for it.
+              ? GestureDetector(
+                  onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+                  excludeFromSemantics: true,
+                  child: child,
+                )
+              : const _Splash(),
         ),
       ),
     );
   }
+}
+
+/// Scrolling a page puts the keyboard away, on every screen.
+class _Scrolling extends MaterialScrollBehavior {
+  const _Scrolling();
+
+  @override
+  ScrollViewKeyboardDismissBehavior getKeyboardDismissBehavior(BuildContext context) =>
+      ScrollViewKeyboardDismissBehavior.onDrag;
 }
 
 class _Splash extends StatelessWidget {

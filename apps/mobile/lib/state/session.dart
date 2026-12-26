@@ -41,6 +41,11 @@ class Session extends ChangeNotifier {
     }
   }
 
+  /// Try [restore] again if the phone had no signal when the app started.
+  Future<void> resume() async {
+    if (_restored && !isSignedIn && await api.client.tokens.read() != null) await restore();
+  }
+
   Future<void> login(String email, String password) async {
     _user = await api.login(email.trim(), password);
     notifyListeners();

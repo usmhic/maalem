@@ -186,6 +186,7 @@ class _ProfileFormState extends State<_ProfileForm> {
       children: [
         TextField(
           controller: _name,
+          textInputAction: TextInputAction.next,
           textCapitalization: TextCapitalization.words,
           decoration: InputDecoration(labelText: l.accountFullName),
         ),
@@ -274,6 +275,7 @@ class _PasswordFormState extends State<_PasswordForm> {
       children: [
         TextField(
           controller: _current,
+          textInputAction: TextInputAction.next,
           obscureText: true,
           autofillHints: const [AutofillHints.password],
           decoration: InputDecoration(labelText: l.accountCurrentPassword),

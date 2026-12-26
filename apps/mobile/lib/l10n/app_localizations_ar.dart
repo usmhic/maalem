@@ -83,17 +83,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String commonReviews(int n) {
-    return '$n تقييم';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n تقييم',
+      many: '$n تقييمًا',
+      few: '$n تقييمات',
+      two: 'تقييمان',
+      one: 'تقييم واحد',
+      zero: 'لا تقييمات بعد',
+    );
+    return '$_temp0';
   }
 
   @override
   String commonJobs(int n) {
-    return '$n خدمة منجزة';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n خدمة منجزة',
+      few: '$n خدمات منجزة',
+      two: 'خدمتان منجزتان',
+      one: 'خدمة منجزة واحدة',
+      zero: 'لا خدمات منجزة بعد',
+    );
+    return '$_temp0';
   }
 
   @override
   String commonYears(int n) {
-    return '$n سنوات خبرة';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n سنة خبرة',
+      few: '$n سنوات خبرة',
+      two: 'سنتان من الخبرة',
+      one: 'سنة خبرة واحدة',
+      zero: 'أقل من سنة خبرة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -291,7 +319,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String searchResults(int n) {
-    return '$n مهني';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n مهني',
+      few: '$n مهنيين',
+      two: 'مهنيان',
+      one: 'مهني واحد',
+      zero: 'لا يوجد مهنيون',
+    );
+    return '$_temp0';
   }
 
   @override

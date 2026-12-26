@@ -134,4 +134,33 @@ void main() {
     expect(form.currentState!.validate(), isTrue);
     expect(find.text('Quartier 27'), findsOneWidget);
   });
+
+  testWidgets('bookings change list with segments on iPhone and tabs on Android', variant: _phones, (tester) async {
+    final app = await pumpApp(tester, signedIn: true);
+    await app.go(tester, '/bookings');
+    expect(find.byType(TabBar), _iPhone ? findsNothing : findsOneWidget);
+
+    await tester.tap(find.text('Historique'));
+    await tester.pumpAndSettle();
+    expect(app.backend.requests.last.url.queryParameters['scope'], 'past');
+  });
+
+  testWidgets('a tap beside the field, or a scroll, closes the keyboard', variant: _phones, (tester) async {
+    final app = await pumpApp(tester, signedIn: true);
+    await app.go(tester, '/account');
+
+    await tester.tap(find.byType(TextField).at(1));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.tapAt(tester.getTopLeft(find.byType(AppBar)) + const Offset(8, 8));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isFalse);
+
+    await tester.tap(find.byType(TextField).at(1));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -80));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
 }

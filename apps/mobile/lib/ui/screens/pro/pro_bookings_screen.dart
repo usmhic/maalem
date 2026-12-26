@@ -25,7 +25,7 @@ class ProBookingsScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.proBookings),
-          bottom: TabBar(tabs: [for (final (label, _, _) in tabs) Tab(text: label)]),
+          bottom: ScreenTabs(labels: [for (final (label, _, _) in tabs) label]),
         ),
         body: TabBarView(
           children: [

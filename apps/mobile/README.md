@@ -78,6 +78,11 @@ Screenshots of the main screens, rendered from the same data, live in
 flutter test tool/screenshots --update-goldens
 ```
 
+On GitHub, `.github/workflows/mobile-native.yml` also installs the app on an iPhone simulator and an Android
+emulator and follows the steps in `walkthrough/`: find a plumber, book, then switch to Arabic. Change them when a
+screen or an English text they use changes. The pictures are in the run's artifacts, and in small at the end of
+each job's log.
+
 ## Layout
 
 ```

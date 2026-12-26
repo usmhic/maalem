@@ -40,6 +40,9 @@ apps/mobile/android/.gradle/
 apps/mobile/android/local.properties
 *.iml
 
+# Pictures from tools/native-walkthrough.sh
+/walkthrough/
+
 # Editors and OS
 .idea/
 .DS_Store

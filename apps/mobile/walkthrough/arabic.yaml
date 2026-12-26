@@ -1,0 +1,23 @@
+# The same person, still logged in: bookings, account, then everything in Arabic. Runs after book.yaml.
+appId: ma.maalem.app
+name: In Arabic
+---
+- launchApp
+- extendedWaitUntil:
+    visible: '.*Bookings.*'
+    timeout: 60000
+- tapOn: '.*Bookings.*'
+- waitForAnimationToEnd
+- takeScreenshot: 20-bookings
+- tapOn: '.*History.*'
+- waitForAnimationToEnd
+- takeScreenshot: 21-history
+- tapOn: '.*Account.*'
+- waitForAnimationToEnd
+- takeScreenshot: 22-account
+- tapOn: 'العربية'
+- waitForAnimationToEnd
+- takeScreenshot: 23-account-ar
+- launchApp
+- waitForAnimationToEnd
+- takeScreenshot: 24-home-ar

@@ -33,12 +33,7 @@ class BookingsScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.bookingsTitle),
-          bottom: TabBar(
-            tabs: [
-              Tab(text: l.bookingsActive),
-              Tab(text: l.bookingsPast),
-            ],
-          ),
+          bottom: ScreenTabs(labels: [l.bookingsActive, l.bookingsPast]),
         ),
         body: TabBarView(
           children: [

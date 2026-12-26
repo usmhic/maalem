@@ -244,13 +244,13 @@ abstract class AppLocalizations {
   /// No description provided for @commonJobs.
   ///
   /// In fr, this message translates to:
-  /// **'{n} interventions'**
+  /// **'{n, plural, one{{n} intervention} other{{n} interventions}}'**
   String commonJobs(int n);
 
   /// No description provided for @commonYears.
   ///
   /// In fr, this message translates to:
-  /// **'{n} ans d’expérience'**
+  /// **'{n, plural, one{{n} an d’expérience} other{{n} ans d’expérience}}'**
   String commonYears(int n);
 
   /// No description provided for @commonMinutes.
@@ -634,7 +634,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchResults.
   ///
   /// In fr, this message translates to:
-  /// **'{n} professionnel(s)'**
+  /// **'{n, plural, one{{n} professionnel} other{{n} professionnels}}'**
   String searchResults(int n);
 
   /// No description provided for @searchEmpty.

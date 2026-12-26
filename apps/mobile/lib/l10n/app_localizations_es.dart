@@ -83,17 +83,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String commonReviews(int n) {
-    return '$n opiniones';
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n opiniones', one: '$n opinión');
+    return '$_temp0';
   }
 
   @override
   String commonJobs(int n) {
-    return '$n trabajos';
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n trabajos', one: '$n trabajo');
+    return '$_temp0';
   }
 
   @override
   String commonYears(int n) {
-    return '$n años de experiencia';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n años de experiencia',
+      one: '$n año de experiencia',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -295,7 +303,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String searchResults(int n) {
-    return '$n profesional(es)';
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n profesionales', one: '$n profesional');
+    return '$_temp0';
   }
 
   @override

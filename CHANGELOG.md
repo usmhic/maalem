@@ -28,10 +28,14 @@ First public version.
 - The mobile app follows each phone's own style: Cupertino tab bar, search box, segments, date wheel,
   switches and questions on an iPhone, Material 3 on Android, with haptics on both. Lists open in a
   sheet, with a search box when they are long, and the city has its own button next to the trades.
+- Mobile: a tap beside a field or a scroll puts the keyboard away, its key goes from one field to the
+  next, bookings change list with segments on an iPhone, and quiet buttons wear the brand's light blue.
 - The menu works without JavaScript, and the footer stays at the bottom of short pages.
 
 ### Fixed
 
+- Mobile: an app opened without signal finds the account again when it comes back to the front, instead
+  of looking signed out. Counts follow each language's plural ("1 job", not "1 jobs").
 - Mobile: phone numbers no longer read backwards in Arabic.
 - Signing in, signing up, refreshing a session and sending messages shared one rate limit, so using
   one could block another. Each now has its own.
@@ -50,6 +54,8 @@ First public version.
 
 ### Added
 
+- On GitHub, a robot books a professional with the real app on an iPhone simulator and an Android
+  emulator each time the app changes on `main`, and keeps the pictures.
 - "Forgot your password?" in the web and mobile apps: an email in the user's language with a link
   that sets a new password. The link works once, for an hour, and signs out every device.
 - A brand identity shared by the web and mobile apps: a folding-rule logo in Latin and Arabic

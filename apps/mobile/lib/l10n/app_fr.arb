@@ -32,7 +32,7 @@
       }
     }
   },
-  "commonJobs": "{n} interventions",
+  "commonJobs": "{n, plural, one{{n} intervention} other{{n} interventions}}",
   "@commonJobs": {
     "placeholders": {
       "n": {
@@ -40,7 +40,7 @@
       }
     }
   },
-  "commonYears": "{n} ans d’expérience",
+  "commonYears": "{n, plural, one{{n} an d’expérience} other{{n} ans d’expérience}}",
   "@commonYears": {
     "placeholders": {
       "n": {
@@ -125,7 +125,7 @@
   "searchConsultations": "Propose des consultations",
   "searchVerified": "Identité vérifiée",
   "searchApply": "Filtrer",
-  "searchResults": "{n} professionnel(s)",
+  "searchResults": "{n, plural, one{{n} professionnel} other{{n} professionnels}}",
   "@searchResults": {
     "placeholders": {
       "n": {

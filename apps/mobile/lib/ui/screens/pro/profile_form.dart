@@ -90,6 +90,7 @@ class ProfileFields extends StatelessWidget {
       children: [
         TextField(
           controller: d.displayName,
+          textInputAction: TextInputAction.next,
           textCapitalization: TextCapitalization.words,
           onChanged: (_) => onChanged(),
           decoration: InputDecoration(labelText: l.proDisplayName),
@@ -97,6 +98,7 @@ class ProfileFields extends StatelessWidget {
         gap,
         TextField(
           controller: d.headline,
+          textInputAction: TextInputAction.next,
           maxLength: 160,
           decoration: InputDecoration(labelText: l.proHeadline),
         ),
@@ -181,6 +183,7 @@ class ProfileFields extends StatelessWidget {
               Expanded(
                 child: TextField(
                   controller: d.consultationPrice,
+                  textInputAction: TextInputAction.next,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(labelText: l.proConsultationPrice, suffixText: 'MAD'),
                 ),

@@ -57,6 +57,11 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
     primary: dark ? Brand.blue100 : Brand.blue700,
     onPrimary: dark ? Brand.blue900 : Colors.white,
     secondary: Brand.amber600,
+    // Quieter buttons, chosen chips and highlighted cards wear the brand's own light blue.
+    secondaryContainer: dark ? Brand.blue900 : Brand.blue100,
+    onSecondaryContainer: dark ? Brand.blue100 : Brand.blue900,
+    primaryContainer: dark ? Brand.blue900 : Brand.blue100,
+    onPrimaryContainer: dark ? Brand.blue100 : Brand.blue900,
     error: Brand.clay600,
     surface: dark ? const Color(0xFF0F172A) : Brand.gray50,
   );

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:maalem/ui/l10n.dart';
 
 import 'support/fake_backend.dart';
 import 'support/harness.dart';
@@ -136,5 +137,36 @@ void main() {
     await app.session.logout();
     await tester.pumpAndSettle();
     expect(find.text('Connectez-vous pour gérer votre compte.'), findsOneWidget);
+  });
+
+  testWidgets('an app opened without signal finds the account when it comes back', (tester) async {
+    final backend = FakeBackend();
+    final me = backend.routes['GET /me']!;
+    backend.routes['GET /me'] = (_) => throw FakeError(503, 'unavailable');
+    final app = await pumpApp(tester, signedIn: true, backend: backend);
+    expect(app.session.isSignedIn, isFalse);
+
+    backend.routes['GET /me'] = me;
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    expect(app.session.isSignedIn, isTrue);
+  });
+
+  testWidgets('counts follow the plural of the language', (tester) async {
+    final en = await AppLocalizations.delegate.load(const Locale('en'));
+    final fr = await AppLocalizations.delegate.load(const Locale('fr'));
+    final ar = await AppLocalizations.delegate.load(const Locale('ar'));
+    expect([en.commonJobs(1), en.commonJobs(2)], ['1 job', '2 jobs']);
+    expect([fr.commonJobs(0), fr.commonJobs(2)], ['0 intervention', '2 interventions']);
+    expect([ar.commonJobs(2), ar.commonJobs(5)], ['خدمتان منجزتان', '5 خدمات منجزة']);
   });
 }

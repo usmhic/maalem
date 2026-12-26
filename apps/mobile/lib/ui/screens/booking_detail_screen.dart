@@ -619,6 +619,7 @@ class _AcceptSheetState extends State<_AcceptSheet> {
         if (widget.needsPrice)
           TextField(
             controller: _price,
+            textInputAction: TextInputAction.next,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(labelText: l.proAcceptPrice, suffixText: 'MAD'),
@@ -672,6 +673,7 @@ class _QuoteSheetState extends State<_QuoteSheet> {
       children: [
         TextField(
           controller: _title,
+          textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l.proQuoteTitle),
         ),
@@ -683,6 +685,7 @@ class _QuoteSheetState extends State<_QuoteSheet> {
         ),
         TextField(
           controller: _amount,
+          textInputAction: TextInputAction.next,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(labelText: l.proQuoteAmount, suffixText: 'MAD'),
@@ -692,6 +695,7 @@ class _QuoteSheetState extends State<_QuoteSheet> {
             Expanded(
               child: TextField(
                 controller: _duration,
+                textInputAction: TextInputAction.next,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: l.proQuoteDuration),
               ),

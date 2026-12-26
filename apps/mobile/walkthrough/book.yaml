@@ -1,0 +1,60 @@
+# From the first look to a request sent to a plumber.
+appId: ma.maalem.app
+name: Book a professional
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: '.*Plumbing.*'
+    timeout: 60000
+- takeScreenshot: 01-home
+- tapOn: '.*Plumbing.*'
+- extendedWaitUntil:
+    visible: '.*Youssef Plomberie.*'
+    timeout: 20000
+- takeScreenshot: 02-search
+- tapOn: '.*Youssef Plomberie.*'
+- extendedWaitUntil:
+    visible: 'Book'
+    timeout: 20000
+- takeScreenshot: 03-professional
+- tapOn:
+    text: 'Book'
+    index: 0
+- tapOn: 'Email'
+- inputText: 'amina@demo.maalem.ma'
+- pressKey: Enter
+- inputText: ${PASSWORD}
+- takeScreenshot: 04-log-in
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: '09:00'
+    timeout: 20000
+- takeScreenshot: 05-times
+- tapOn:
+    text: '09:00'
+    index: 0
+- scrollUntilVisible:
+    element: '.*Neighbourhood.*'
+    centerElement: true
+- tapOn: '.*Neighbourhood.*'
+- waitForAnimationToEnd
+- takeScreenshot: 06-neighbourhoods
+- tapOn: 'Iberia'
+- tapOn: 'Address'
+- inputText: '12 rue de la Liberte'
+- waitForAnimationToEnd
+- takeScreenshot: 07-address
+- scrollUntilVisible:
+    element: 'Send the request'
+- takeScreenshot: 08-problem
+- tapOn: '.*more precise your description.*'
+- inputText: 'The kitchen tap has been leaking since this morning'
+- scrollUntilVisible:
+    element: 'Send the request'
+- tapOn: 'Send the request'
+- extendedWaitUntil:
+    visible: '.*Waiting for the pro.*'
+    timeout: 20000
+- takeScreenshot: 09-sent
