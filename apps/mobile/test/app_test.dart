@@ -3,9 +3,12 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:maalem/ui/l10n.dart';
+import 'package:maalem/ui/widgets/adaptive.dart';
 
 import 'support/fake_backend.dart';
 import 'support/harness.dart';
+
+const _phones = TargetPlatformVariant({TargetPlatform.android, TargetPlatform.iOS});
 
 void main() {
   testWidgets('home shows categories and recommended pros to a visitor', (tester) async {
@@ -72,6 +75,57 @@ void main() {
     expect(asked, {'email': 'amina@demo.maalem.ma'});
     expect(find.textContaining('amina@demo.maalem.ma'), findsOneWidget);
     expect(find.byType(TextFormField), findsNothing);
+  });
+
+  testWidgets('a customer sends a booking and lands on it', variant: _phones, (tester) async {
+    final app = await pumpApp(tester, signedIn: true);
+    final booking = fixture('booking_awaiting_payment')! as Map<String, Object?>;
+    Object? sent;
+    app.backend.routes['GET /providers/youssef-plomberie/availability'] = (_) => [
+      for (final day in ['2027-01-04', '2027-01-05'])
+        {
+          'date': day,
+          'slots': ['${day}T09:00:00+01:00', '${day}T09:30:00+01:00'],
+        },
+    ];
+    app.backend.routes['POST /bookings/estimate'] = (_) => {
+      'title': 'Réparation de fuite',
+      'on_quote': false,
+      'duration_minutes': 60,
+      'fees': booking['fees'],
+    };
+    app.backend.routes['POST /bookings'] = (request) {
+      sent = jsonDecode(request.body);
+      return booking;
+    };
+    final page = find.byType(Scrollable).first;
+
+    await app.go(tester, '/pros/youssef-plomberie/book?service=1');
+    await tester.tap(find.byType(ChoiceChip).first);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Quartier'), 200, scrollable: page);
+    await tester.tap(find.byType(ChoiceField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('California'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, 'Adresse'), '12 rue de la Liberté');
+    final submit = find.widgetWithText(FilledButton, 'Envoyer la demande');
+    await tester.scrollUntilVisible(submit, 200, scrollable: page);
+    await tester.enterText(find.byType(TextFormField).last, 'Le robinet fuit depuis ce matin');
+    tester.view.viewInsets = const FakeViewPadding(bottom: 900);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpAndSettle();
+    await tester.drag(page, const Offset(0, -400));
+    tester.view.resetViewInsets();
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(submit, 200, scrollable: page);
+    await tester.pumpAndSettle();
+    expect(find.semantics.byLabel('Envoyer la demande'), findsOne);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+
+    expect(sent, containsPair('description', 'Le robinet fuit depuis ce matin'));
+    expect(app.router.state.uri.path, '/bookings/${booking['reference']}');
   });
 
   testWidgets('a provider accepts a pending request', (tester) async {

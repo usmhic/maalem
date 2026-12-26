@@ -7,6 +7,8 @@ curl --silent --show-error --fail --location --output "$RUNNER_TEMP/maestro.zip"
   "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
 unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
 mkdir -p walkthrough && cd walkthrough
+# A busy emulator reports its own home screen as frozen, over the app. That is not about the app.
+[ "$(uname)" = Linux ] && adb shell settings put global hide_error_dialogs 1
 # Maestro can miss its first launch while a phone that just started is still busy, so it warms up first.
 printf 'appId: ma.maalem.app\n---\n- launchApp\n' > warm-up.yaml
 for try in 1 2 3; do
@@ -26,6 +28,8 @@ tail -n 60 "$RUNNER_TEMP/api.log" | cut -c 1-300
 if [ "$(uname)" = Linux ]; then
   adb logcat -b crash -d | tail -n 150
 else
+  xcrun simctl spawn booted log show --last 10m --style compact --predicate 'process == "Runner"' 2> /dev/null |
+    grep -iE 'flutter|exception|hang|fault' | tail -n 120 | cut -c 1-400
   find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec head -c 6000 {} \; 2> /dev/null
 fi
 # A small contact sheet in the log, for those who cannot download the artifact.

@@ -63,6 +63,7 @@ name: Book a professional
 - takeScreenshot: 08-problem
 - tapOn: '.*more precise your description.*'
 - inputText: 'The kitchen tap has been leaking since this morning'
+- takeScreenshot: 08-described
 - scrollUntilVisible:
     element: 'Send the request'
 - tapOn: 'Send the request'
