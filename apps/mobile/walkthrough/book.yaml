@@ -31,6 +31,10 @@ name: Book a professional
 - extendedWaitUntil:
     visible: '09:00'
     timeout: 20000
+# The iPhone offers to keep the password.
+- tapOn:
+    text: 'Not Now'
+    optional: true
 - takeScreenshot: 05-times
 - tapOn:
     text: '09:00'
