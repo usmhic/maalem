@@ -112,6 +112,22 @@ class _BookScreenState extends State<BookScreen> {
     });
   }
 
+  /// The reference of the booking when it was made after all: on a bad connection the answer can get
+  /// lost, and a second try then finds the time taken, by the customer's own booking.
+  Future<String?> _alreadySent(ApiException e) async {
+    if (e.code != 'network_error' && e.code != 'slot_unavailable') return null;
+    final start = DateTime.parse(_slot!);
+    try {
+      final mine = await context.api.bookings().timeout(const Duration(seconds: 8));
+      return mine.items
+          .where((b) => b.counterpart.slug == widget.slug && b.scheduledStart.isAtSameMomentAs(start))
+          .firstOrNull
+          ?.reference;
+    } on Exception {
+      return null;
+    }
+  }
+
   Future<void> _submit() async {
     final l = context.l;
     if (_slot == null) {
@@ -134,7 +150,9 @@ class _BookScreenState extends State<BookScreen> {
       });
       if (mounted) context.pushReplacement('/bookings/${booking.reference}');
     } on ApiException catch (e) {
+      final sent = await _alreadySent(e);
       if (!mounted) return;
+      if (sent != null) return context.pushReplacement('/bookings/$sent');
       setState(() => _fieldErrors = e.fields);
       showMessage(context, errorMessage(l, e), error: true);
       if (e.code == 'slot_unavailable') setState(_loadSlots);

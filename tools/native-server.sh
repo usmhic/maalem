@@ -7,6 +7,8 @@ SEED_DEMO_PASSWORD=$(openssl rand -hex 12)
 echo "::add-mask::$SEED_DEMO_PASSWORD"
 echo "SEED_DEMO_PASSWORD=$SEED_DEMO_PASSWORD" >> "$GITHUB_ENV"
 export MAALEM_ENV=development
+# Without real emails: on GitHub's Macs, preparing one took longer than the app waits for an answer.
+export EMAIL_URL=dummymail://
 uv sync --locked --quiet
 uv run python manage.py migrate --noinput > /dev/null
 uv run python manage.py seed_demo --password "$SEED_DEMO_PASSWORD" > /dev/null

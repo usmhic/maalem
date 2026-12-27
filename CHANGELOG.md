@@ -34,6 +34,8 @@ First public version.
 
 ### Fixed
 
+- Mobile: when the answer to a booking request gets lost on a bad connection, the app opens the booking
+  that was made, instead of showing an error and then calling the time taken.
 - Mobile: an app opened without signal finds the account again when it comes back to the front, instead
   of looking signed out. The language picker shows the language just chosen, the booking page its title
   right away, and the clock and battery are white on the blue home page. Counts follow each language's plural ("1 job", not "1 jobs").
