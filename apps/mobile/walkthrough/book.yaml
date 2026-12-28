@@ -28,6 +28,19 @@ name: Book a professional
 - inputText: ${PASSWORD}
 - takeScreenshot: 04-log-in
 - pressKey: Enter
+# On a busy Mac the answer can take longer than the app waits. It then says so, and a person tries again.
+- extendedWaitUntil:
+    visible: '09:00|Not Now|.*be reached.*'
+    timeout: 90000
+    optional: true
+- runFlow:
+    when:
+      visible: '.*be reached.*'
+    commands:
+      - takeScreenshot: 04-too-slow
+      - tapOn:
+          text: 'Log in'
+          index: 1
 # Logged in, the iPhone offers to keep the password, sometimes a minute later and over the form.
 # Starting the app again takes that window away.
 - runFlow:
