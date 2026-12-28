@@ -249,17 +249,19 @@ class InfoRow extends StatelessWidget {
     final style = bold ? const TextStyle(fontWeight: FontWeight.w700) : null;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 12,
-        children: [
-          Flexible(flex: 2, child: Text(label, style: style)),
-          Flexible(
-            flex: 3,
-            child: Text(value, style: style, textAlign: TextAlign.end),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 12,
+          children: [
+            Expanded(child: Text(label, style: style)),
+            // As wide as it needs, but the label keeps a third of the line.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.65),
+              child: Text(value, style: style, textAlign: TextAlign.end),
+            ),
+          ],
+        ),
       ),
     );
   }
