@@ -6,6 +6,8 @@ import '../l10n.dart';
 import 'adaptive.dart';
 
 export 'adaptive.dart';
+export 'layout.dart';
+export 'sheet.dart';
 
 /// The direction of text that people wrote themselves (a bio, a review, a message), taken from
 /// its own letters: a French bio reads left to right even when the app is in Arabic.
@@ -118,14 +120,13 @@ class Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          // The action goes below the title when the two do not fit on one line.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
             children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-                ),
-              ),
+              Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               ?trailing,
             ],
           ),
@@ -145,40 +146,40 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg) = switch (status) {
-      'pending' || 'awaiting_payment' => (Brand.amber100, Brand.amber600),
-      'confirmed' || 'in_progress' => (Brand.blue100, Brand.blue700),
-      'completed' => (Brand.green100, Brand.green700),
-      'disputed' => (Brand.clay100, Brand.clay600),
-      _ => (Brand.gray200, Brand.ink500),
+    final tones = context.tones;
+    final tone = switch (status) {
+      'pending' || 'awaiting_payment' => tones.waiting,
+      'confirmed' || 'in_progress' => tones.info,
+      'completed' => tones.done,
+      'disputed' => tones.problem,
+      _ => tones.quiet,
     };
-    return Pill(label: statusLabel(context.l, status), background: bg, foreground: fg);
+    return Pill(label: statusLabel(context.l, status), tone: tone);
   }
 }
 
 class Pill extends StatelessWidget {
-  const Pill({super.key, required this.label, required this.background, required this.foreground, this.icon});
+  const Pill({super.key, required this.label, required this.tone, this.icon});
 
   final String label;
-  final Color background;
-  final Color foreground;
+  final Tone tone;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: tone.background, borderRadius: BorderRadius.circular(999)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, size: 14, color: foreground), const SizedBox(width: 4)],
+          if (icon != null) ...[Icon(icon, size: 14, color: tone.foreground), const SizedBox(width: 4)],
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: foreground, fontSize: 12.5, fontWeight: FontWeight.w600),
+              style: TextStyle(color: tone.foreground, fontSize: 12.5, fontWeight: FontWeight.w600),
             ),
           ),
         ],
@@ -204,7 +205,7 @@ class Stars extends StatelessWidget {
                 ? Icons.star_rounded
                 : (rating >= i - 0.5 ? Icons.star_half_rounded : Icons.star_outline_rounded),
             size: size,
-            color: Brand.amber600,
+            color: context.tones.star,
           ),
       ],
     );
@@ -224,8 +225,8 @@ class Avatar extends StatelessWidget {
     final initials = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).take(2).map((p) => p[0]).join();
     return CircleAvatar(
       radius: radius,
-      backgroundColor: Brand.blue100,
-      foregroundColor: Brand.blue900,
+      backgroundColor: context.tones.info.background,
+      foregroundColor: context.tones.info.foreground,
       foregroundImage: url == null ? null : NetworkImage(url!),
       child: Text(
         initials.toUpperCase(),
@@ -235,7 +236,7 @@ class Avatar extends StatelessWidget {
   }
 }
 
-/// Label on the left, value on the right; used for prices and details.
+/// Label at the start, value at the end; used for prices and details.
 class InfoRow extends StatelessWidget {
   const InfoRow(this.label, this.value, {super.key, this.bold = false});
 
@@ -249,11 +250,13 @@ class InfoRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
         children: [
-          Expanded(child: Text(label, style: style)),
-          const SizedBox(width: 12),
+          Flexible(flex: 2, child: Text(label, style: style)),
           Flexible(
+            flex: 3,
             child: Text(value, style: style, textAlign: TextAlign.end),
           ),
         ],
@@ -275,24 +278,6 @@ class Panel extends StatelessWidget {
     color: color,
     child: Padding(padding: padding, child: child),
   );
-}
-
-/// Constrains content width on tablets and in landscape.
-class Readable extends StatelessWidget {
-  const Readable({super.key, required this.child, this.maxWidth = 720});
-
-  final Widget child;
-  final double maxWidth;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: child,
-      ),
-    );
-  }
 }
 
 void showMessage(BuildContext context, String message, {bool error = false}) {

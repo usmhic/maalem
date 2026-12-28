@@ -7,6 +7,7 @@ import '../../format.dart';
 import '../../state/scope.dart';
 import '../../theme.dart';
 import '../l10n.dart';
+import '../layout.dart';
 import '../widgets/common.dart';
 import '../widgets/provider_tile.dart';
 
@@ -71,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (context, data) {
                   final (categories, cities, providers) = data;
                   return Readable(
+                    wide: true,
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
                       child: Column(
@@ -97,13 +99,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           Section(
                             title: l.homeTopPros,
                             trailing: TextButton(onPressed: () => context.push('/pros'), child: Text(l.commonSeeAll)),
-                            child: Column(
-                              children: [
-                                for (final p in providers.items.take(5))
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 10),
-                                    child: ProviderTile(provider: p),
-                                  ),
+                            child: CardGrid(
+                              builder: (columns) => [
+                                for (final p in providers.items.take(columns == 1 ? 5 : 2 * columns))
+                                  ProviderTile(provider: p),
                               ],
                             ),
                           ),
@@ -143,6 +142,7 @@ class _Hero extends StatelessWidget {
         child: SafeArea(
           bottom: false,
           child: Readable(
+            wide: true,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
               child: Column(
@@ -171,8 +171,11 @@ class _Hero extends StatelessWidget {
                     style: Theme.of(context).textTheme.headlineSmall
                         ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.2),
                   ),
-                  const SizedBox(height: 8),
-                  Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
+                  // A phone on its side has room for the search, not for a second line.
+                  if (!Layout.short(MediaQuery.sizeOf(context))) ...[
+                    const SizedBox(height: 8),
+                    Text(l.homeSubtitle, style: const TextStyle(color: Brand.blue100)),
+                  ],
                   const SizedBox(height: 16),
                   SearchField(controller: controller, hint: l.homeSearchPlaceholder, onSubmit: onSubmit),
                 ],
@@ -194,7 +197,7 @@ class _CategoryGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = (constraints.maxWidth / 110).floor().clamp(3, 6);
+        final columns = (constraints.maxWidth / 110).floor().clamp(3, 8);
         return GridView.count(
           padding: EdgeInsets.zero,
           crossAxisCount: columns,
@@ -252,29 +255,30 @@ class _HowItWorks extends StatelessWidget {
       (Icons.compare_arrows, l.homeStep2, l.homeStep2Text),
       (Icons.verified_user_outlined, l.homeStep3, l.homeStep3Text),
     ];
-    return Column(
-      children: [
+    return CardGrid(
+      builder: (_) => [
         for (final (icon, title, text) in steps)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Panel(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(backgroundColor: Brand.blue100, foregroundColor: Brand.blue900, child: Icon(icon)),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 2),
-                        Text(text),
-                      ],
-                    ),
+          Panel(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  backgroundColor: context.tones.info.background,
+                  foregroundColor: context.tones.info.foreground,
+                  child: Icon(icon),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      Text(text),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
       ],
@@ -289,16 +293,16 @@ class _BecomePro extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     return Panel(
-      color: Brand.amber100,
+      color: context.tones.waiting.background,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l.homeBecomePro,
-            style: const TextStyle(fontWeight: FontWeight.w800, color: Brand.ink900, fontSize: 16),
+            style: TextStyle(fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.onSurface, fontSize: 16),
           ),
           const SizedBox(height: 4),
-          Text(l.homeBecomeProText, style: const TextStyle(color: Brand.ink700)),
+          Text(l.homeBecomeProText, style: TextStyle(color: Theme.of(context).colorScheme.onSurface)),
           const SizedBox(height: 12),
           FilledButton(onPressed: () => context.push('/pro/onboarding'), child: Text(l.homeBecomeProCta)),
         ],

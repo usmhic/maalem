@@ -79,11 +79,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       children: [
         if (!approved)
           Panel(
-            color: d.status == 'pending' ? Brand.amber100 : Brand.clay100,
+            color: (d.status == 'pending' ? context.tones.waiting : context.tones.problem).background,
             padding: const EdgeInsets.all(12),
             child: Text(
               providerStatusMessage(l, d.status),
-              style: TextStyle(color: d.status == 'pending' ? Brand.amber600 : Brand.clay600),
+              style: TextStyle(
+                color: (d.status == 'pending' ? context.tones.waiting : context.tones.problem).foreground,
+              ),
             ),
           ),
         const SizedBox(height: 12),
@@ -124,7 +126,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ListTile(
                       leading: Icon(
                         item.value ? Icons.check_circle : Icons.radio_button_unchecked,
-                        color: item.value ? Brand.green700 : Brand.ink500,
+                        color: item.value
+                            ? context.tones.done.foreground
+                            : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       title: Text(_checklistLabel(item.key)),
                       trailing: item.value ? null : const Icon(Icons.chevron_right),

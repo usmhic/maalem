@@ -37,8 +37,15 @@ flutter run --dart-define=API_URL=http://localhost:8000    # iOS simulator
 | `API_URL` | `http://10.0.2.2:8000`  | Base URL of the API, without a trailing slash   |
 | `WEB_URL` | `http://localhost:5173` | Public web app, for pages that only exist there |
 
-Plain `http` is only allowed to the emulator's host (`10.0.2.2`) and `localhost`.
-Release builds should use an `https` API.
+## Talking to the API safely
+
+- `API_URL` must be `https`. The only exceptions are the developer's own computer (`localhost`, `127.0.0.1` and
+  the emulator's `10.0.2.2`). With any other address the app stops at once: see `lib/api/address.dart`.
+  [docs/deployment.md](../../docs/deployment.md) sets up a server with a certificate.
+- The session is kept encrypted by the Android Keystore or in the iOS Keychain, readable while the phone is
+  unlocked, and is never part of a backup or moved to another phone.
+- A request gives up after 20 seconds (a minute for pictures), redirects are not followed, and only a refusal
+  by the API ends the session: a server in trouble or a lost signal does not sign anyone out.
 
 Demo accounts (password `maalem-demo`): `amina@demo.maalem.ma` (customer) and
 `youssef.plombier@demo.maalem.ma` (professional).
@@ -54,6 +61,27 @@ Material 3 on Android, light or dark as the phone is set. `lib/ui/widgets/adapti
 that differs (search box, segments, choice lists, date and time, questions, haptics) and `lib/routing/shell.dart`
 the tab bar. Screens use those and never check the platform themselves. Spinners, pull to refresh and switches use
 Flutter's own `.adaptive` widgets.
+
+## Every screen size
+
+`lib/ui/layout.dart` holds the rules, and `lib/ui/widgets/layout.dart` the pieces that follow them:
+
+| Window | What changes |
+| --- | --- |
+| Phone | One column, tabs below |
+| Phone on its side | Tabs at the side, two columns, a shorter header |
+| Tablet, upright | Cards and long pages in two columns |
+| Tablet on its side | Tabs at the side under the logo, up to three cards on a line |
+
+`Readable` keeps text and forms at a comfortable width, `TwoColumns` splits a long page, `CardGrid` and
+`PagedList(cards: true)` put cards side by side. `test/layout_test.dart` opens every screen on each size, in French
+and Arabic, and fails when something does not fit.
+
+## Colours
+
+`Brand` in `lib/theme.dart` has the brand's colours, and `context.tones` the ones with a meaning (waiting, done,
+problem...) for day and night. Screens use those or the theme, never a colour of their own.
+`test/theme_test.dart` checks that text stays easy to read on each of them.
 
 ## Checks
 
@@ -79,7 +107,8 @@ flutter test tool/screenshots --update-goldens
 ```
 
 On GitHub, `.github/workflows/mobile-native.yml` also installs the app on an iPhone simulator and an Android
-emulator and follows the steps in `walkthrough/`: find a plumber, book, then switch to Arabic. Change them when a
+emulator and follows the steps in `walkthrough/`: find a plumber, book, switch to Arabic, then the main screens on
+a small phone, a phone on its side and a tablet. Change them when a
 screen or an English text they use changes. The pictures are in the run's artifacts, and in small at the end of
 each job's log.
 
@@ -87,14 +116,17 @@ each job's log.
 
 ```
 lib/
-  api/        HTTP client, token storage, typed models and endpoints
+  api/        HTTP client, address check, token storage, typed models and endpoints
   state/      session, language and the scope that shares them
-  routing/    routes (the web app's URLs) and the tab shell
-  ui/         screens, widgets and translations helpers
+  ui/         screens, and widgets/ with the pieces they share; layout.dart for screen sizes
+  routing/    routes (the web app's URLs) and the tabs
   l10n/       app_{fr,ar,en,es}.arb (texts shared with the web app) and generated code
   format.dart money, dates in Moroccan time, category icons
   theme.dart  colours, fonts and component styles
 ```
+
+A folder only uses the ones above it, which `test/layers_test.dart` checks. The long screens are folders of their
+own: `ui/screens/{auth,booking,pro}`.
 
 Texts come from the web app's dictionaries; add a key to all four `app_*.arb` files
 (French is the template), then `flutter gen-l10n` (or any build) regenerates the code.
@@ -120,5 +152,5 @@ testing but not for the Play Store. On iOS, set your team in Xcode
 (Runner > Signing & Capabilities). The app ids are `ma.maalem.app` on both
 platforms; change them if you publish your own build.
 
-App icons are drawn from the logo files in `brand/` by `tool/make_icons.py`; see
+App icons and start screens are drawn from the logo files in `brand/` by `tool/make_icons.py`; see
 [docs/brand.md](../../docs/brand.md).

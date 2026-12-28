@@ -16,7 +16,7 @@ joints; the notches on the outer legs are the graduations.
 | `logo.svg`, `logo-dark.svg` | The name beside the mark, on light and dark backgrounds |
 | `logo-ar.svg`, `logo-ar-dark.svg` | The same in Arabic, with the mark on the right |
 | `icon.svg` | The mark on its tile: app icon, favicon, avatar |
-| `mark.svg` | The mark alone, on `blue-700` only: the pins and notches are that blue |
+| `mark.svg` | The mark alone, on `blue-700` only: the pins and notches are that blue. `make_icons.py` changes them for the night |
 | `social.svg` | The picture shown when a page is shared |
 
 - The name is *Maalem* in French, English and Spanish, and *معلم* in Arabic.
@@ -24,6 +24,15 @@ joints; the notches on the outer legs are the graduations.
   high.
 - Do not change its colours, turn it, or close the rule.
 - The letters in the files are outlines, so they need no font installed.
+
+### On phones
+
+| Where | What |
+| --- | --- |
+| Android icon | The mark on the brand's blue, cut to the phone's own shape; in one colour for themed icons |
+| iPhone and iPad icon | Light, dark (`blue-900`) and tinted |
+| While the app starts | The mark on `blue-700`, or `blue-900` at night. The joints of the rule take the same blue |
+| In the app | The mark on the blue header, the icon on the sign-in pages and above the tabs of a tablet |
 
 After changing a file, redraw the icons with the command in
 [development](development.md#generated-files).
@@ -46,6 +55,10 @@ The values live in [`apps/web/src/app.css`](../apps/web/src/app.css) and
 Contrast, for [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA (4.5:1): white on `blue-700` is
 9.5:1, `ink-900` on `rule-400` is 11.3:1, `blue-900` on `blue-100` is 11.3:1. Never write
 yellow on white.
+
+The mobile app also has a night version of each. Red and amber are too dark to read there, so problems use
+`#ffb4a9`, waiting and stars `rule-400`, and pages, bars and cards `#020617`, `#0f172a` and `#1e293b`.
+A test checks the contrast of every pair.
 
 ## Type
 

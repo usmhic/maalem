@@ -6,7 +6,11 @@
 	<array>
 		<string>fr</string>
 		<string>ar</string>
+		<string>en</string>
+		<string>es</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Maalem uses your photos for your profile picture and the examples of your work.</string>
 	<key>NSCameraUsageDescription</key>

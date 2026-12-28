@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../api/models.dart';
 import '../../format.dart';
+import '../../theme.dart';
 import '../l10n.dart';
 import 'common.dart';
 
@@ -28,23 +29,34 @@ class BookingTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(categoryIcon(b.category.icon), size: 24, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
+              // The status sits beside the title, or below it when the two do not fit.
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 10,
                       children: [
-                        Text(b.title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                        Text(l.bookingsWith(b.counterpart.name), style: TextStyle(color: muted)),
+                        Icon(categoryIcon(b.category.icon), size: 24, color: Theme.of(context).colorScheme.primary),
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(b.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                              Text(l.bookingsWith(b.counterpart.name), style: TextStyle(color: muted)),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  StatusBadge(b.status),
-                ],
+                    StatusBadge(b.status),
+                  ],
+                ),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -62,7 +74,7 @@ class BookingTile extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
                     l.bookingsExpiresAt(Fmt.dateTime(b.expiresAt, lang)),
-                    style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 13),
+                    style: TextStyle(color: context.tones.waiting.foreground, fontSize: 13),
                   ),
                 ),
             ],
@@ -87,7 +99,9 @@ class _Meta extends StatelessWidget {
       children: [
         Icon(icon, size: 15, color: muted),
         const SizedBox(width: 4),
-        Text(text, style: TextStyle(fontSize: 13, color: muted)),
+        Flexible(
+          child: Text(text, style: TextStyle(fontSize: 13, color: muted)),
+        ),
       ],
     );
   }

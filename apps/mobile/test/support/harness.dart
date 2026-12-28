@@ -30,19 +30,30 @@ class TestApp {
   List<String> get sent => [for (final r in backend.requests) '${r.method} ${r.url.path.replaceFirst('/api/v1', '')}'];
 }
 
-/// Start the app on a phone-sized screen, signed in or not, in [language].
+/// Screens to try the app on, in the units Flutter lays out in.
+const phone = Size(390, 844);
+const smallPhone = Size(320, 568);
+const phoneOnItsSide = Size(844, 390);
+const tablet = Size(800, 1280);
+const tabletOnItsSide = Size(1366, 1024);
+
+/// Start the app in a [window], signed in or not, in [language].
 Future<TestApp> pumpApp(
   WidgetTester tester, {
   bool signedIn = false,
   bool provider = false,
   String language = 'fr',
   FakeBackend? backend,
+  Size window = phone,
+  bool dark = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   await initializeDateFormatting('fr_MA');
   await initializeDateFormatting('ar_MA');
-  tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
+  tester.view.physicalSize = window * 3;
+  tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
+  addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   addTearDown(tester.view.reset);
 
   final fake = backend ?? FakeBackend(signedInAsProvider: provider);

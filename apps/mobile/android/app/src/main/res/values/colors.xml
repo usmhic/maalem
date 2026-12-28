@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind the logo, in the icon and while the app starts: blue700 in lib/theme.dart. -->
+    <color name="brand_ground">#233F94</color>
+</resources>

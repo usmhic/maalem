@@ -47,7 +47,7 @@ class ProviderTile extends StatelessWidget {
                           const SizedBox(width: 6),
                           Tooltip(
                             message: l.commonVerified,
-                            child: const Icon(Icons.verified_rounded, size: 18, color: Brand.blue600),
+                            child: Icon(Icons.verified_rounded, size: 18, color: context.tones.verified),
                           ),
                         ],
                       ],
@@ -70,11 +70,13 @@ class ProviderTile extends StatelessWidget {
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.star_rounded, size: 16, color: Brand.amber600),
+                              Icon(Icons.star_rounded, size: 16, color: context.tones.star),
                               const SizedBox(width: 2),
-                              Text(
-                                '${p.ratingAvg.toStringAsFixed(1)} · ${l.commonReviews(p.ratingCount)}',
-                                style: const TextStyle(fontSize: 13),
+                              Flexible(
+                                child: Text(
+                                  '${p.ratingAvg.toStringAsFixed(1)} · ${l.commonReviews(p.ratingCount)}',
+                                  style: const TextStyle(fontSize: 13),
+                                ),
                               ),
                             ],
                           ),

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'api/address.dart';
 import 'api/client.dart';
 import 'api/maalem_api.dart';
 import 'api/token_store.dart';
@@ -16,7 +17,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait(Fmt.locales.map(initializeDateFormatting));
 
-  final api = MaalemApi(ApiClient(baseUrl: AppConfig.apiUrl, tokens: SecureTokenStore()));
+  final api = MaalemApi(ApiClient(baseUrl: checkedAddress(AppConfig.apiUrl), tokens: SecureTokenStore()));
   final language = await LanguageController.load();
   final session = Session(api);
 

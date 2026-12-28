@@ -1,0 +1,46 @@
+# The main screens on whatever size the simulator has now. NAME says which, in the names of the pictures.
+appId: ma.maalem.app
+name: Every size
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow:
+    when:
+      true: ${ORIENTATION == 'landscape'}
+    commands:
+      - setOrientation: LANDSCAPE_LEFT
+- extendedWaitUntil:
+    visible: '.*Trusted pros.*'
+    timeout: 90000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-1-home
+- scrollUntilVisible:
+    element: '.*Plumbing.*'
+    centerElement: true
+    timeout: 60000
+- tapOn: '.*Plumbing.*'
+- extendedWaitUntil:
+    visible: '.*Youssef Plomberie.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-2-search
+- tapOn: '.*Youssef Plomberie.*'
+- extendedWaitUntil:
+    visible: '.*Send a message.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-3-professional
+- launchApp
+- extendedWaitUntil:
+    visible: '.*Account.*'
+    timeout: 60000
+- tapOn: '.*Account.*'
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-4-account
+- tapOn: 'Log in'
+- extendedWaitUntil:
+    visible: 'Email'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-5-log-in

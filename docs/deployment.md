@@ -188,6 +188,10 @@ flutter build appbundle --release --dart-define=API_URL=https://maalem.example.c
 flutter build ipa --release --dart-define=API_URL=https://maalem.example.com --dart-define=WEB_URL=https://maalem.example.com
 ```
 
+The phones need an address with a valid certificate: set `DOMAIN` in the server's `.env` and Caddy gets one
+by itself (see above). The apps refuse to start with a plain `http` address. Check it from a phone, away from
+your own Wi-Fi, by opening `https://<your domain>/health/`.
+
 Signing and store publication are described in [apps/mobile/README.md](../apps/mobile/README.md).
 
 ## Checklist before going live

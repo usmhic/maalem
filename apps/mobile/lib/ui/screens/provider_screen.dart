@@ -74,9 +74,9 @@ class _ProviderScreenState extends State<ProviderScreen> {
           final lang = context.lang;
           final muted = Theme.of(context).colorScheme.onSurfaceVariant;
           return Readable(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-              children: [
+            wide: true,
+            child: TwoColumns(
+              main: [
                 _Header(provider: p, onMessage: () => _message(p)),
                 const SizedBox(height: 20),
                 if (p.bio.isNotEmpty)
@@ -101,7 +101,7 @@ class _ProviderScreenState extends State<ProviderScreen> {
                   Section(
                     title: l.kindConsultation,
                     child: Panel(
-                      color: Brand.blue50,
+                      color: context.tones.info.background,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -109,10 +109,10 @@ class _ProviderScreenState extends State<ProviderScreen> {
                             l.providerConsultationPrice(
                               p.consultationPrice == 0 ? l.commonFree : Fmt.mad(p.consultationPrice, lang),
                             ),
-                            style: const TextStyle(fontWeight: FontWeight.w700, color: Brand.ink900),
+                            style: TextStyle(fontWeight: FontWeight.w700, color: context.tones.info.foreground),
                           ),
                           const SizedBox(height: 4),
-                          Text(l.providerConsultationHint, style: const TextStyle(color: Brand.ink700)),
+                          Text(l.providerConsultationHint, style: TextStyle(color: context.tones.info.foreground)),
                           const SizedBox(height: 10),
                           OutlinedButton(
                             onPressed: () => context.push('/pros/${p.slug}/book?kind=consultation'),
@@ -138,12 +138,13 @@ class _ProviderScreenState extends State<ProviderScreen> {
                             child: AspectRatio(
                               aspectRatio: 1,
                               child: item.imageUrl == null
-                                  ? const ColoredBox(color: Brand.gray200)
+                                  ? ColoredBox(color: context.tones.quiet.background)
                                   : Image.network(
                                       item.imageUrl!,
                                       fit: BoxFit.cover,
                                       semanticLabel: item.caption,
-                                      errorBuilder: (_, _, _) => const ColoredBox(color: Brand.gray200),
+                                      errorBuilder: (context, _, _) =>
+                                          ColoredBox(color: context.tones.quiet.background),
                                     ),
                             ),
                           );
@@ -151,6 +152,8 @@ class _ProviderScreenState extends State<ProviderScreen> {
                       ),
                     ),
                   ),
+              ],
+              side: [
                 Section(
                   title: l.providerHours,
                   child: _Hours(rules: p.availability),
@@ -211,12 +214,7 @@ class _Header extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (p.isVerified)
-                        Pill(
-                          label: l.commonVerified,
-                          icon: Icons.verified_rounded,
-                          background: Brand.blue100,
-                          foreground: Brand.blue700,
-                        ),
+                        Pill(label: l.commonVerified, icon: Icons.verified_rounded, tone: context.tones.info),
                       if (p.ratingCount > 0)
                         Row(
                           mainAxisSize: MainAxisSize.min,

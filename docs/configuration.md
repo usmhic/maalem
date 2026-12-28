@@ -127,7 +127,7 @@ Compiled into the app at build time, so never put secrets here. Copy
 
 | Name | Default | Meaning |
 | --- | --- | --- |
-| `API_URL` | `http://10.0.2.2:8000` | Base URL of the API, without a trailing slash. Release builds must use `https`. |
+| `API_URL` | `http://10.0.2.2:8000` | Base URL of the API. Must be `https`, except for the computer the app is developed on (`localhost`, `127.0.0.1`, `10.0.2.2`): the app refuses to start with any other address. |
 | `WEB_URL` | `http://localhost:5173` | Public web app, for pages that only exist there. |
 
 ## Docker Compose (root `.env`)

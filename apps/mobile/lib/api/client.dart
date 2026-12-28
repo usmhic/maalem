@@ -46,7 +46,7 @@ class ApiClient {
   final Duration timeout;
   final http.Client _http;
 
-  /// Language sent with every request (`fr` or `ar`).
+  /// Language sent with every request (`fr`, `ar`, `en` or `es`).
   String language = 'fr';
 
   /// Called when the session can no longer be refreshed (signed out elsewhere).
@@ -111,13 +111,19 @@ class ApiClient {
       }
       request = r;
     }
+    // The API never redirects. Following one could take the token to another server.
+    request.followRedirects = false;
     request.headers['accept'] = 'application/json';
     request.headers['accept-language'] = language;
     if (pair != null) request.headers['authorization'] = 'Bearer ${pair.accessToken}';
 
     final http.Response response;
     try {
-      response = await http.Response.fromStream(await _http.send(request).timeout(timeout));
+      // The time is for the whole answer: a connection can also stall halfway. Pictures get longer.
+      response = await _http
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(multipart == null ? timeout : timeout * 3);
     } on TimeoutException catch (e) {
       throw ApiException.network(e);
     } on http.ClientException catch (e) {
@@ -134,6 +140,8 @@ class ApiClient {
   }
 
   /// Refresh the tokens once, even when several requests fail at the same time.
+  ///
+  /// Null when the API refused, which ends the session. Throws when it could not answer.
   Future<String?> _refresh(String refreshToken) {
     return _refreshing ??= () async {
       try {
@@ -144,6 +152,10 @@ class ApiClient {
               body: jsonEncode({'refresh_token': refreshToken}),
             )
             .timeout(timeout);
+        // Only a refusal ends the session. A server that is busy or in trouble says nothing about it.
+        if (response.statusCode >= 500 || response.statusCode == 429) {
+          throw ApiException(response.statusCode, 'unknown_error', 'The session could not be refreshed');
+        }
         if (response.statusCode != 200) {
           await tokens.clear();
           onSessionExpired?.call();
@@ -153,8 +165,10 @@ class ApiClient {
         final pair = TokenPair.fromJson(data);
         await tokens.write(pair);
         return pair.accessToken;
-      } on Exception {
-        return null;
+      } on ApiException {
+        rethrow;
+      } on Exception catch (e) {
+        throw ApiException.network(e);
       } finally {
         _refreshing = null;
       }

@@ -37,12 +37,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
   }
 
   Future<void> _edit(List<Category> categories, [Service? service]) async {
-    final saved = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (context) => _ServiceForm(categories: categories, service: service),
-    );
+    final saved = await openSheet<bool>(context, (_) => _ServiceForm(categories: categories, service: service));
     if (saved == true) await _reload();
   }
 
@@ -208,80 +203,68 @@ class _ServiceFormState extends State<_ServiceForm> {
   Widget build(BuildContext context) {
     final l = context.l;
     final editing = widget.service != null;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return SheetFrame(
+      title: editing ? l.commonEdit : l.proAddService,
+      children: [
+        ChoiceField<String>(
+          label: l.bookCategory,
+          value: _category,
+          options: {for (final c in widget.categories) c.slug: c.name},
+          // The category of an existing service cannot be changed.
+          onChanged: editing ? null : (v) => setState(() => _category = v),
+        ),
+        TextField(
+          controller: _title,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(labelText: l.proServiceTitle),
+        ),
+        TextField(
+          controller: _description,
+          minLines: 2,
+          maxLines: 5,
+          decoration: InputDecoration(labelText: l.proServiceDescription),
+        ),
+        ChoiceField<String>(
+          label: l.proPricingUnit,
+          value: _unit,
+          options: {
+            for (final unit in const ['fixed', 'hourly', 'per_sqm', 'on_quote']) unit: unitLabel(l, unit),
+          },
+          onChanged: (v) => setState(() => _unit = v),
+        ),
+        Row(
           children: [
-            Text(editing ? l.commonEdit : l.proAddService, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 12),
-            ChoiceField<String>(
-              label: l.bookCategory,
-              value: _category,
-              options: {for (final c in widget.categories) c.slug: c.name},
-              // The category of an existing service cannot be changed.
-              onChanged: editing ? null : (v) => setState(() => _category = v),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _title,
-              textInputAction: TextInputAction.next,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(labelText: l.proServiceTitle),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _description,
-              minLines: 2,
-              maxLines: 5,
-              decoration: InputDecoration(labelText: l.proServiceDescription),
-            ),
-            const SizedBox(height: 12),
-            ChoiceField<String>(
-              label: l.proPricingUnit,
-              value: _unit,
-              options: {
-                for (final unit in const ['fixed', 'hourly', 'per_sqm', 'on_quote']) unit: unitLabel(l, unit),
-              },
-              onChanged: (v) => setState(() => _unit = v),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                if (_unit != 'on_quote') ...[
-                  Expanded(
-                    child: TextField(
-                      controller: _price,
-                      textInputAction: TextInputAction.next,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(labelText: l.proPrice, suffixText: 'MAD'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                ],
-                Expanded(
-                  child: TextField(
-                    controller: _duration,
-                    keyboardType: TextInputType.number,
-                    onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(labelText: l.proDuration, suffixText: l.proAreaMinutesShort),
-                  ),
+            if (_unit != 'on_quote') ...[
+              Expanded(
+                child: TextField(
+                  controller: _price,
+                  textInputAction: TextInputAction.next,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(labelText: l.proPrice, suffixText: 'MAD'),
                 ),
-              ],
+              ),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
+              child: TextField(
+                controller: _duration,
+                keyboardType: TextInputType.number,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(labelText: l.proDuration, suffixText: l.proAreaMinutesShort),
+              ),
             ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              value: _active,
-              onChanged: (v) => setState(() => _active = v),
-              title: Text(l.proActive),
-            ),
-            const SizedBox(height: 8),
-            FilledButton(onPressed: _busy || !_valid ? null : _save, child: Text(l.commonSave)),
           ],
         ),
-      ),
+        SwitchListTile.adaptive(
+          contentPadding: EdgeInsets.zero,
+          value: _active,
+          onChanged: (v) => setState(() => _active = v),
+          title: Text(l.proActive),
+        ),
+        FilledButton(onPressed: _busy || !_valid ? null : _save, child: Text(l.commonSave)),
+      ],
     );
   }
 }

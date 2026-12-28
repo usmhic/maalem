@@ -122,6 +122,20 @@ void main() {
     await _shot(tester, '10-provider-ar');
   });
 
+  testWidgets('home on a tablet', (tester) async {
+    final app = await pumpApp(tester, window: tabletOnItsSide);
+    tester.view.devicePixelRatio = 2;
+    tester.view.physicalSize = tabletOnItsSide * 2;
+    await app.go(tester, '/');
+    await _shot(tester, '11-home-tablet');
+  });
+
+  testWidgets('provider at night', (tester) async {
+    final app = await pumpApp(tester, dark: true);
+    await app.go(tester, '/pros/youssef-plomberie');
+    await _shot(tester, '12-provider-night');
+  });
+
   // The website's phones: the same five screens in each language.
   for (final language in ['fr', 'en', 'ar', 'es']) {
     testWidgets('website, $language', (tester) async {

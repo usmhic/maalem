@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../api/models.dart';
 import '../../../state/scope.dart';
+import '../../../theme.dart';
 import '../../l10n.dart';
 import '../../widgets/common.dart';
 import 'profile_form.dart';
@@ -194,7 +195,7 @@ class _ProProfileScreenState extends State<ProProfileScreen> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10),
                             child: p.imageUrl == null
-                                ? const ColoredBox(color: Colors.black12)
+                                ? ColoredBox(color: context.tones.quiet.background)
                                 : Image.network(p.imageUrl!, fit: BoxFit.cover, semanticLabel: p.caption),
                           ),
                           PositionedDirectional(

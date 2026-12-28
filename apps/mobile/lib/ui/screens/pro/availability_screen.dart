@@ -150,6 +150,7 @@ class _AvailabilityScreenState extends State<AvailabilityScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 Text(l.proHoursHint, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                const SizedBox(height: 16),
                 Section(
                   title: l.proWeeklyHours,
                   child: Column(children: [for (var day = 0; day < 7; day++) _day(day)]),
@@ -196,49 +197,43 @@ class _AvailabilityScreenState extends State<AvailabilityScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Panel(
-        padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-        child: Row(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 4, 4),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: 92,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(weekdayLabel(l, day), style: const TextStyle(fontWeight: FontWeight.w700)),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(weekdayLabel(l, day), style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+                if (periods.isEmpty)
+                  Text(l.proAreaClosedDay, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                IconButton(
+                  tooltip: l.proAddPeriod,
+                  onPressed: () => _addPeriod(day),
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
             ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (periods.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(
-                        l.proAreaClosedDay,
-                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            // As many periods beside each other as the screen has room for.
+            Wrap(
+              spacing: 8,
+              children: [
+                for (var i = 0; i < periods.length; i++)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextButton(onPressed: () => _editPeriod(day, i, start: true), child: Text(periods[i].$1)),
+                      const Text('–'),
+                      TextButton(onPressed: () => _editPeriod(day, i, start: false), child: Text(periods[i].$2)),
+                      IconButton(
+                        tooltip: l.proAreaRemove,
+                        onPressed: () => _removePeriod(day, i),
+                        icon: const Icon(Icons.close, size: 18),
                       ),
-                    ),
-                  for (var i = 0; i < periods.length; i++)
-                    Row(
-                      children: [
-                        TextButton(onPressed: () => _editPeriod(day, i, start: true), child: Text(periods[i].$1)),
-                        const Text('–'),
-                        TextButton(onPressed: () => _editPeriod(day, i, start: false), child: Text(periods[i].$2)),
-                        IconButton(
-                          tooltip: l.proAreaRemove,
-                          onPressed: () => _removePeriod(day, i),
-                          icon: const Icon(Icons.close, size: 18),
-                        ),
-                      ],
-                    ),
-                ],
-              ),
-            ),
-            IconButton(
-              tooltip: l.proAddPeriod,
-              onPressed: () => _addPeriod(day),
-              icon: const Icon(Icons.add_circle_outline),
+                    ],
+                  ),
+              ],
             ),
           ],
         ),

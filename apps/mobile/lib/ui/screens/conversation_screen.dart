@@ -203,37 +203,41 @@ class _Bubble extends StatelessWidget {
     final mine = message.mine;
     return Align(
       alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 3),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: mine ? scheme.primary : scheme.surfaceContainerHighest,
-            borderRadius: BorderRadiusDirectional.only(
-              topStart: const Radius.circular(16),
-              topEnd: const Radius.circular(16),
-              bottomStart: Radius.circular(mine ? 16 : 4),
-              bottomEnd: Radius.circular(mine ? 4 : 16),
+      child: FractionallySizedBox(
+        widthFactor: 0.78,
+        alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+        child: Align(
+          alignment: mine ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+          child: Container(
+            margin: const EdgeInsets.symmetric(vertical: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: mine ? scheme.primary : scheme.surfaceContainerHighest,
+              borderRadius: BorderRadiusDirectional.only(
+                topStart: const Radius.circular(16),
+                topEnd: const Radius.circular(16),
+                bottomStart: Radius.circular(mine ? 16 : 4),
+                bottomEnd: Radius.circular(mine ? 4 : 16),
+              ),
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                message.body,
-                textDirection: contentDirection(message.body),
-                style: TextStyle(color: mine ? scheme.onPrimary : scheme.onSurface),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                Fmt.time(message.createdAt, context.lang),
-                style: TextStyle(
-                  fontSize: 11,
-                  color: (mine ? scheme.onPrimary : scheme.onSurfaceVariant).withValues(alpha: 0.8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  message.body,
+                  textDirection: contentDirection(message.body),
+                  style: TextStyle(color: mine ? scheme.onPrimary : scheme.onSurface),
                 ),
-              ),
-            ],
+                const SizedBox(height: 2),
+                Text(
+                  Fmt.time(message.createdAt, context.lang),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: (mine ? scheme.onPrimary : scheme.onSurfaceVariant).withValues(alpha: 0.8),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

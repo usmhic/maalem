@@ -6,9 +6,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/scope.dart';
 import '../ui/l10n.dart';
+import '../ui/layout.dart';
 import '../ui/widgets/adaptive.dart';
 
-/// Bottom navigation around the main tabs, with unread-message badges.
+/// Navigation between the main tabs, with unread-message badges: below the screen on phones, at its side
+/// on tablets and phones on their side.
 ///
 /// Branch indexes: 0 home, 1 bookings, 2 messages, 3 professional area, 4 account.
 /// The professional tab is only shown to professionals.
@@ -100,6 +102,26 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         ];
         final index = current < 0 ? 0 : current;
         final scheme = Theme.of(context).colorScheme;
+        final window = MediaQuery.sizeOf(context);
+        if (Layout.sideTabs(window)) {
+          return Scaffold(
+            body: Row(
+              children: [
+                _SideTabs(tabs: tabs, index: index, onOpen: open, short: Layout.short(window)),
+                const VerticalDivider(width: 1),
+                Expanded(
+                  // The tabs already keep this side clear of the camera.
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeLeft: Directionality.of(context) == TextDirection.ltr,
+                    removeRight: Directionality.of(context) == TextDirection.rtl,
+                    child: widget.shell,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
         return Scaffold(
           body: widget.shell,
           bottomNavigationBar: isApple(context)
@@ -117,6 +139,15 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   ],
                 )
               : NavigationBar(
+                  // Five tabs on a small phone leave little room for long words.
+                  labelTextStyle: window.width / tabs.length < 76
+                      ? WidgetStateProperty.resolveWith(
+                          (states) =>
+                              Theme.of(context).navigationBarTheme.labelTextStyle!
+                                  .resolve(states)!
+                                  .copyWith(fontSize: 10.5),
+                        )
+                      : null,
                   selectedIndex: index,
                   onDestinationSelected: open,
                   destinations: [
@@ -130,6 +161,43 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                 ),
         );
       },
+    );
+  }
+}
+
+/// The tabs at the side of a tablet or of a phone on its side, below the logo.
+class _SideTabs extends StatelessWidget {
+  const _SideTabs({required this.tabs, required this.index, required this.onOpen, required this.short});
+
+  final List<_Tab> tabs;
+  final int index;
+  final ValueChanged<int> onOpen;
+  final bool short;
+
+  @override
+  Widget build(BuildContext context) {
+    final apple = isApple(context);
+    return NavigationRail(
+      selectedIndex: index,
+      onDestinationSelected: onOpen,
+      scrollable: true,
+      minWidth: 96,
+      labelType: NavigationRailLabelType.all,
+      leading: short
+          ? null
+          : Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Image.asset('assets/brand/icon.png', width: 44, height: 44, excludeFromSemantics: true),
+            ),
+      destinations: [
+        for (final tab in tabs)
+          NavigationRailDestination(
+            icon: tab.icon(apple ? tab.apple : tab.material),
+            selectedIcon: tab.icon(apple ? tab.appleSelected : tab.materialSelected),
+            label: Text(tab.label),
+            padding: EdgeInsets.symmetric(vertical: short ? 0 : 4),
+          ),
+      ],
     );
   }
 }

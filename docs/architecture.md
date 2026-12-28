@@ -63,7 +63,9 @@ every API call are generated from `openapi/openapi.json`. See
 Flutter for Android and iOS. It calls the API directly with a bearer token stored in the
 platform's secure storage, and uses the same screen paths as the web app so a
 notification's link opens the right screen. Payments open the API's checkout page in an
-in-app browser. See [apps/mobile/README.md](../apps/mobile/README.md).
+in-app browser. It only talks to the API over HTTPS, and its screens adapt to small phones,
+phones on their side and tablets. Its layers (`api`, `state`, `ui`, `routing`) only use the ones
+below them, which a test checks. See [apps/mobile/README.md](../apps/mobile/README.md).
 
 ## Booking and payment flow
 

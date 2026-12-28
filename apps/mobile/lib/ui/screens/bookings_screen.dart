@@ -2,7 +2,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/models.dart';
-
 import '../../state/scope.dart';
 import '../l10n.dart';
 import '../widgets/booking_tile.dart';
@@ -40,6 +39,7 @@ class BookingsScreen extends StatelessWidget {
             for (final scope in ['active', 'past'])
               PagedList<BookingSummary>(
                 key: PageStorageKey(scope),
+                cards: true,
                 load: (page) => context.api.bookings(scope: scope, page: page),
                 itemBuilder: (context, b) => BookingTile(booking: b),
                 empty: EmptyState(

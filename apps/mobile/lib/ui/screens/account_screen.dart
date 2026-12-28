@@ -22,11 +22,13 @@ class AccountScreen extends StatelessWidget {
         builder: (context, _) {
           final user = context.session.user;
           if (user == null) {
-            return ListView(
-              children: [
-                SignInPrompt(message: l.appSignInToAccount, next: '/account', icon: Icons.person_outline),
-                const Padding(padding: EdgeInsets.all(16), child: _LanguagePicker()),
-              ],
+            return Readable(
+              child: ListView(
+                children: [
+                  SignInPrompt(message: l.appSignInToAccount, next: '/account', icon: Icons.person_outline),
+                  const Padding(padding: EdgeInsets.all(16), child: _LanguagePicker()),
+                ],
+              ),
             );
           }
           return Readable(child: _SignedIn(user: user));

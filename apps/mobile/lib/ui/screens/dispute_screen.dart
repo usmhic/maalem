@@ -92,11 +92,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
               ),
             ),
-            Pill(
-              label: disputeStatusLabel(l, d.status),
-              background: resolved ? Brand.green100 : Brand.amber100,
-              foreground: resolved ? Brand.green700 : Brand.amber600,
-            ),
+            Pill(label: disputeStatusLabel(l, d.status), tone: resolved ? context.tones.done : context.tones.waiting),
           ],
         ),
         TextButton.icon(
@@ -122,18 +118,19 @@ class _DisputeScreenState extends State<DisputeScreen> {
           Section(
             title: l.disputesResolution,
             child: Panel(
-              color: Brand.green100,
+              color: context.tones.done.background,
               padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
                     resolutionLabel(l, d.resolution),
-                    style: const TextStyle(fontWeight: FontWeight.w700, color: Brand.ink900),
+                    style: TextStyle(fontWeight: FontWeight.w700, color: context.tones.done.foreground),
                   ),
                   if (d.refundAmount > 0)
-                    Text(Fmt.mad(d.refundAmount, lang), style: const TextStyle(color: Brand.ink900)),
-                  if (d.resolutionNote.isNotEmpty) Text(d.resolutionNote, style: const TextStyle(color: Brand.ink900)),
+                    Text(Fmt.mad(d.refundAmount, lang), style: TextStyle(color: context.tones.done.foreground)),
+                  if (d.resolutionNote.isNotEmpty)
+                    Text(d.resolutionNote, style: TextStyle(color: context.tones.done.foreground)),
                 ],
               ),
             ),
@@ -148,7 +145,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Panel(
                     padding: const EdgeInsets.all(12),
-                    color: m.fromStaff ? Brand.blue50 : null,
+                    color: m.fromStaff ? context.tones.info.background : null,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -159,7 +156,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
                                 m.mine ? l.messagesYou : (m.fromStaff ? l.disputesTeam : m.authorName),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  color: m.fromStaff ? Brand.blue700 : null,
+                                  color: m.fromStaff ? context.tones.info.foreground : null,
                                 ),
                               ),
                             ),
@@ -167,7 +164,7 @@ class _DisputeScreenState extends State<DisputeScreen> {
                           ],
                         ),
                         const SizedBox(height: 4),
-                        Text(m.body, style: m.fromStaff ? const TextStyle(color: Brand.ink900) : null),
+                        Text(m.body, style: m.fromStaff ? TextStyle(color: context.tones.info.foreground) : null),
                       ],
                     ),
                   ),

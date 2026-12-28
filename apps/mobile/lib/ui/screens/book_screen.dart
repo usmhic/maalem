@@ -5,7 +5,6 @@ import '../../api/client.dart';
 import '../../api/models.dart';
 import '../../format.dart';
 import '../../state/scope.dart';
-import '../../theme.dart';
 import '../l10n.dart';
 import '../widgets/common.dart';
 
@@ -401,10 +400,13 @@ class _BookScreenState extends State<BookScreen> {
         const SizedBox(height: 6),
         Row(
           children: [
-            const Icon(Icons.lock_outline, size: 16, color: Brand.ink500),
+            Icon(Icons.lock_outline, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
             const SizedBox(width: 6),
             Expanded(
-              child: Text(l.bookAddressPrivacy, style: const TextStyle(fontSize: 13, color: Brand.ink500)),
+              child: Text(
+                l.bookAddressPrivacy,
+                style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
             ),
           ],
         ),

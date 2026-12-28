@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- From Android 12 the phone draws the start screen itself, from these two. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/brand_ground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/brand_mark</item>
+        <item name="android:windowBackground">@color/brand_ground</item>
+    </style>
+</resources>

@@ -22,9 +22,13 @@ abstract interface class TokenStore {
   Future<void> clear();
 }
 
-/// Keeps tokens in the Android Keystore / iOS Keychain.
+/// Keeps tokens encrypted by the Android Keystore, or in the iOS Keychain: readable while the phone is
+/// unlocked, and never copied to a backup or another phone.
 class SecureTokenStore implements TokenStore {
-  SecureTokenStore([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
+  SecureTokenStore([FlutterSecureStorage? storage])
+    : _storage = storage ?? const FlutterSecureStorage(iOptions: iosOptions);
+
+  static const iosOptions = IOSOptions(accessibility: KeychainAccessibility.unlocked_this_device);
 
   static const _key = 'maalem.tokens';
   final FlutterSecureStorage _storage;

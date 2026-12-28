@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoThemeData;
 import 'package:material_ui/material_ui.dart';
 
 /// Maalem's palette, shared with the web app (apps/web/src/app.css).
@@ -23,6 +24,73 @@ abstract final class Brand {
   static const amber100 = Color(0xFFFFF4D6);
   static const green700 = Color(0xFF166534);
   static const green100 = Color(0xFFE3F6E9);
+
+  /// The page, bars and cards at night.
+  static const night950 = Color(0xFF020617);
+  static const night900 = Color(0xFF0F172A);
+  static const night800 = Color(0xFF1E293B);
+  static const night700 = Color(0xFF334155);
+  static const night600 = Color(0xFF475569);
+
+  /// The blue behind the logo while the app starts, the same as in the phone's own start screen.
+  static Color ground(Brightness brightness) => brightness == Brightness.dark ? blue900 : blue700;
+}
+
+/// A quiet background with a text colour that reads well on it.
+typedef Tone = ({Color background, Color foreground});
+
+/// Colours that mean something, by day and by night. Always shown with words.
+class Tones extends ThemeExtension<Tones> {
+  const Tones._({
+    required this.info,
+    required this.done,
+    required this.waiting,
+    required this.problem,
+    required this.quiet,
+    required this.star,
+    required this.verified,
+  });
+
+  static const day = Tones._(
+    info: (background: Brand.blue100, foreground: Brand.blue900),
+    done: (background: Brand.green100, foreground: Brand.green700),
+    waiting: (background: Brand.amber100, foreground: Brand.amber600),
+    problem: (background: Brand.clay100, foreground: Brand.clay600),
+    quiet: (background: Brand.gray200, foreground: Brand.ink500),
+    star: Brand.amber600,
+    verified: Brand.blue600,
+  );
+
+  static const night = Tones._(
+    info: (background: Brand.blue900, foreground: Brand.blue100),
+    done: (background: Color(0xFF123524), foreground: Color(0xFFB4E6C5)),
+    waiting: (background: Color(0xFF3D2C08), foreground: Brand.rule400),
+    problem: (background: Color(0xFF4A1712), foreground: _clayAtNight),
+    quiet: (background: Brand.night700, foreground: Brand.gray200),
+    star: Brand.rule400,
+    verified: Color(0xFFA9BDF3),
+  );
+
+  final Tone info;
+  final Tone done;
+  final Tone waiting;
+  final Tone problem;
+  final Tone quiet;
+  final Color star;
+  final Color verified;
+
+  @override
+  Tones copyWith() => this;
+
+  @override
+  Tones lerp(Tones? other, double t) => other == null || t < 0.5 ? this : other;
+}
+
+/// The brand's red is too dark to read on a night background.
+const _clayAtNight = Color(0xFFFFB4A9);
+
+extension TonesOf on BuildContext {
+  Tones get tones => Theme.of(this).extension<Tones>()!;
 }
 
 /// The bundled font (assets/fonts): IBM Plex Sans Arabic, which draws both the
@@ -62,18 +130,20 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
     onSecondaryContainer: dark ? Brand.blue100 : Brand.blue900,
     primaryContainer: dark ? Brand.blue900 : Brand.blue100,
     onPrimaryContainer: dark ? Brand.blue100 : Brand.blue900,
-    error: Brand.clay600,
-    surface: dark ? const Color(0xFF0F172A) : Brand.gray50,
+    error: dark ? _clayAtNight : Brand.clay600,
+    onError: dark ? const Color(0xFF4A1712) : Colors.white,
+    surface: dark ? Brand.night900 : Brand.gray50,
   );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: brightness, fontFamily: brandFont);
   final textTheme = _tune(base.textTheme, arabic: arabic);
   const radius = BorderRadius.all(Radius.circular(14));
   return base.copyWith(
+    extensions: [dark ? Tones.night : Tones.day],
     textTheme: textTheme,
     primaryTextTheme: _tune(base.primaryTextTheme, arabic: arabic),
-    scaffoldBackgroundColor: dark ? const Color(0xFF020617) : Brand.gray100,
+    scaffoldBackgroundColor: dark ? Brand.night950 : Brand.gray100,
     appBarTheme: AppBarTheme(
-      backgroundColor: dark ? const Color(0xFF020617) : Brand.gray100,
+      backgroundColor: dark ? Brand.night950 : Brand.gray100,
       foregroundColor: dark ? Brand.gray50 : Brand.ink900,
       elevation: 0,
       scrolledUnderElevation: 1,
@@ -81,19 +151,19 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
     cardTheme: CardThemeData(
       elevation: 0,
       margin: EdgeInsets.zero,
-      color: dark ? const Color(0xFF1E293B) : Colors.white,
+      color: dark ? Brand.night800 : Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: BorderSide(color: dark ? const Color(0xFF334155) : Brand.gray200),
+        side: BorderSide(color: dark ? Brand.night700 : Brand.gray200),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: dark ? const Color(0xFF1E293B) : Colors.white,
+      fillColor: dark ? Brand.night800 : Colors.white,
       border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
       enabledBorder: OutlineInputBorder(
         borderRadius: const BorderRadius.all(Radius.circular(10)),
-        borderSide: BorderSide(color: dark ? const Color(0xFF475569) : Brand.gray300),
+        borderSide: BorderSide(color: dark ? Brand.night600 : Brand.gray300),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -111,11 +181,31 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
     ),
     chipTheme: base.chipTheme.copyWith(
       shape: const StadiumBorder(),
-      side: BorderSide(color: dark ? const Color(0xFF475569) : Brand.gray300),
+      side: BorderSide(color: dark ? Brand.night600 : Brand.gray300),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: dark ? const Color(0xFF0F172A) : Colors.white,
+      backgroundColor: dark ? Brand.night900 : Colors.white,
       indicatorColor: dark ? Brand.blue900 : Brand.blue100,
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return textTheme.labelMedium!.copyWith(
+          fontSize: 12,
+          letterSpacing: 0,
+          color: selected ? scheme.primary : scheme.onSurfaceVariant,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        );
+      }),
     ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: dark ? Brand.night900 : Colors.white,
+      indicatorColor: dark ? Brand.blue900 : Brand.blue100,
+      selectedLabelTextStyle: textTheme.labelMedium?.copyWith(
+        fontSize: 12,
+        color: scheme.primary,
+        fontWeight: FontWeight.w700,
+      ),
+      unselectedLabelTextStyle: textTheme.labelMedium?.copyWith(fontSize: 12, color: scheme.onSurfaceVariant),
+    ),
+    cupertinoOverrideTheme: CupertinoThemeData(primaryColor: scheme.primary, brightness: brightness),
   );
 }

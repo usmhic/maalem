@@ -32,8 +32,18 @@ First public version.
   next, bookings change list with segments on an iPhone, and quiet buttons wear the brand's light blue.
 - The menu works without JavaScript, and the footer stays at the bottom of short pages.
 
+- Mobile: every screen fits small phones, phones on their side and tablets. Where there is room, tabs move to
+  the side under the logo, cards sit side by side and long pages take two columns.
+- Mobile: badges, notices, stars and errors have their own colours at night, easier to read. The icon has dark
+  and tinted versions on iPhone, follows the phone's shape and theme on Android, and the app starts on the
+  logo instead of a white page.
+- Mobile: the app only talks to an `https` API, except to the developer's own computer. A build with a plain
+  `http` address for a server stops when it opens. The session is no longer part of a phone's backup.
+
 ### Fixed
 
+- Mobile: a server in trouble while a session is renewed no longer signs people out, and an answer that stalls
+  halfway is given up like one that never came.
 - Mobile: when the answer to a booking request gets lost on a bad connection, the app opens the booking
   that was made, instead of showing an error and then calling the time taken.
 - Mobile: an app opened without signal finds the account again when it comes back to the front, instead

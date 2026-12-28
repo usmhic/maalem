@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android cuts this to the shape of the phone's other icons, and tints the last layer for themed icons. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/brand_ground" />
+    <foreground android:drawable="@drawable/brand_mark" />
+    <monochrome android:drawable="@drawable/brand_mark_mono" />
+</adaptive-icon>

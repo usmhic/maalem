@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../api/models.dart';
 import '../../state/scope.dart';
 import '../l10n.dart';
+import '../layout.dart';
 import '../widgets/common.dart';
 import '../widgets/provider_tile.dart';
 
@@ -151,79 +152,66 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Future<void> _openFilters() async {
     final l = context.l;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (context) => StatefulBuilder(
+    await openSheet<void>(
+      context,
+      (context) => StatefulBuilder(
         builder: (context, setSheet) {
           void update(VoidCallback change) {
             setSheet(change);
             setState(() {});
           }
 
-          return SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ChoiceField<String?>(
-                    label: l.searchCity,
-                    value: _city,
-                    options: _cityOptions(l),
-                    onChanged: (v) async {
-                      update(() => _setCity(v));
-                      final districts = await _loadDistricts(v);
-                      if (mounted && _city == v) update(() => _districts = districts);
-                    },
-                  ),
-                  if (_districts.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    ChoiceField<String?>(
-                      label: l.searchDistrict,
-                      value: _district,
-                      options: {null: l.searchAllDistricts, for (final d in _districts) d.slug: d.name},
-                      onChanged: (v) => update(() => _district = v),
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  ChoiceField<String>(
-                    label: l.searchSort,
-                    value: _sort,
-                    options: {
-                      'recommended': l.searchSortRecommended,
-                      'rating': l.searchSortRating,
-                      'price': l.searchSortPrice,
-                      'reviews': l.searchSortReviews,
-                      'newest': l.searchSortNewest,
-                    },
-                    onChanged: (v) => update(() => _sort = v),
-                  ),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l.searchConsultations),
-                    value: _consultations,
-                    onChanged: (v) => update(() => _consultations = v),
-                  ),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l.searchVerified),
-                    value: _verified,
-                    onChanged: (v) => update(() => _verified = v),
-                  ),
-                  const SizedBox(height: 8),
-                  FilledButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      _reload();
-                    },
-                    child: Text(l.searchApply),
-                  ),
-                ],
+          return SheetFrame(
+            children: [
+              ChoiceField<String?>(
+                label: l.searchCity,
+                value: _city,
+                options: _cityOptions(l),
+                onChanged: (v) async {
+                  update(() => _setCity(v));
+                  final districts = await _loadDistricts(v);
+                  if (mounted && _city == v) update(() => _districts = districts);
+                },
               ),
-            ),
+              if (_districts.isNotEmpty)
+                ChoiceField<String?>(
+                  label: l.searchDistrict,
+                  value: _district,
+                  options: {null: l.searchAllDistricts, for (final d in _districts) d.slug: d.name},
+                  onChanged: (v) => update(() => _district = v),
+                ),
+              ChoiceField<String>(
+                label: l.searchSort,
+                value: _sort,
+                options: {
+                  'recommended': l.searchSortRecommended,
+                  'rating': l.searchSortRating,
+                  'price': l.searchSortPrice,
+                  'reviews': l.searchSortReviews,
+                  'newest': l.searchSortNewest,
+                },
+                onChanged: (v) => update(() => _sort = v),
+              ),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.searchConsultations),
+                value: _consultations,
+                onChanged: (v) => update(() => _consultations = v),
+              ),
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.searchVerified),
+                value: _verified,
+                onChanged: (v) => update(() => _verified = v),
+              ),
+              FilledButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _reload();
+                },
+                child: Text(l.searchApply),
+              ),
+            ],
           );
         },
       ),
@@ -254,6 +242,7 @@ class _SearchScreenState extends State<SearchScreen> {
       body: RefreshIndicator.adaptive(
         onRefresh: _reload,
         child: Readable(
+          wide: true,
           child: CustomScrollView(
             controller: _scroll,
             slivers: [
@@ -332,14 +321,28 @@ class _SearchScreenState extends State<SearchScreen> {
               else
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                  sliver: SliverList.separated(
-                    itemCount: _items.length + (_loading ? 1 : 0),
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (context, i) => i < _items.length
-                        ? ProviderTile(provider: _items[i])
-                        : const Center(
-                            child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator.adaptive()),
-                          ),
+                  sliver: SliverLayoutBuilder(
+                    builder: (context, constraints) {
+                      final columns = Layout.columns(constraints.crossAxisExtent);
+                      final lines = CardRow.lines(_items.length, columns);
+                      return SliverList.separated(
+                        itemCount: lines + (_loading ? 1 : 0),
+                        separatorBuilder: (_, _) => const SizedBox(height: Layout.gap),
+                        itemBuilder: (context, line) => line < lines
+                            ? CardRow(
+                                columns: columns,
+                                children: [
+                                  for (final p in _items.skip(line * columns).take(columns)) ProviderTile(provider: p),
+                                ],
+                              )
+                            : const Center(
+                                child: Padding(
+                                  padding: EdgeInsets.all(16),
+                                  child: CircularProgressIndicator.adaptive(),
+                                ),
+                              ),
+                      );
+                    },
                   ),
                 ),
             ],

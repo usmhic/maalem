@@ -8,6 +8,7 @@ abstract final class AppConfig {
   ///
   /// The default reaches a development server on the host machine from the
   /// Android emulator (`10.0.2.2`). On the iOS simulator use `http://localhost:8000`.
+  /// Any other address must be `https`: see `checkedAddress` in `api/address.dart`.
   static const String apiUrl = String.fromEnvironment('API_URL', defaultValue: 'http://10.0.2.2:8000');
 
   /// Public URL of the web app, used for links that only exist on the web.

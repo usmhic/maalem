@@ -1,7 +1,7 @@
 name: Mobile walkthrough
 
 # Books a professional with the real app on an Android emulator and an iPhone simulator, like a person
-# would, then opens it in Arabic. The pictures are in the run's artifacts, with a small sheet of them at
+# would, then opens it in Arabic, and on small phones and tablets. The pictures are in the run's artifacts, with a small sheet of them at
 # the end of each job's log. It is slow, so it runs when the app changes on main, or when asked.
 on:
   workflow_dispatch:
@@ -119,7 +119,10 @@ jobs:
           phone=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 17 \(' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
           xcrun simctl install "$phone" apps/mobile/build/ios/iphonesimulator/Runner.app
-          tools/native-walkthrough.sh
+          tablet=$(xcrun simctl list devices available | grep -m1 -E 'iPad Pro 13' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$tablet" && xcrun simctl bootstatus "$tablet"
+          xcrun simctl install "$tablet" apps/mobile/build/ios/iphonesimulator/Runner.app
+          DEVICE=$phone TABLET=$tablet tools/native-walkthrough.sh
       - uses: actions/upload-artifact@v7
         if: always()
         with:

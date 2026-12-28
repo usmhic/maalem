@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:maalem/api/client.dart';
 import 'package:maalem/api/token_store.dart';
+import 'package:maalem/state/session.dart';
 
 import 'support/fake_backend.dart';
 
@@ -48,6 +53,55 @@ void main() {
     await expectLater(api.me(), throwsA(isA<ApiException>().having((e) => e.isUnauthorized, 'unauthorized', true)));
     expect(expired, isTrue);
     expect(await api.client.tokens.read(), isNull);
+  });
+
+  for (final (what, failure) in [
+    ('the server is in trouble', FakeError(503, 'unavailable')),
+    ('the server is busy', FakeError(429, 'throttled')),
+    ('the signal drops', http.ClientException('Connection closed')),
+  ]) {
+    test('stays signed in when $what while refreshing', () async {
+      final backend = FakeBackend();
+      final api = await backend.api();
+      backend.validAccessToken = 'other';
+      backend.routes['POST /auth/refresh'] = (_) => throw failure;
+      final session = Session(api);
+      await session.restore();
+      expect(await api.client.tokens.read(), isNotNull);
+
+      // Back to normal: the same tokens still work.
+      backend.validAccessToken = 'access-1';
+      await session.resume();
+      expect(session.isSignedIn, isTrue);
+    });
+  }
+
+  test('gives up on an answer that stalls halfway', () async {
+    final client = MockClient.streaming(
+      (_, _) async => http.StreamedResponse(StreamController<List<int>>().stream, 200),
+    );
+    final api = ApiClient(
+      baseUrl: 'https://api.test',
+      tokens: MemoryTokenStore(),
+      httpClient: client,
+      timeout: const Duration(milliseconds: 20),
+    );
+    await expectLater(api.get('/me'), throwsA(isA<ApiException>().having((e) => e.code, 'code', 'network_error')));
+  });
+
+  test('never follows a redirect, which could take the token elsewhere', () async {
+    http.BaseRequest? sent;
+    final client = MockClient.streaming((request, _) async {
+      sent = request;
+      return http.StreamedResponse(const Stream.empty(), 302, headers: {'location': 'http://other.test/'});
+    });
+    final api = ApiClient(
+      baseUrl: 'https://api.test',
+      tokens: MemoryTokenStore(const TokenPair(accessToken: 'a', refreshToken: 'r')),
+      httpClient: client,
+    );
+    await expectLater(api.get('/me'), throwsA(isA<ApiException>()));
+    expect(sent!.followRedirects, isFalse);
   });
 
   test('maps error responses, with field messages', () async {

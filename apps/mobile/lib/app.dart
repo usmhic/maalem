@@ -90,14 +90,29 @@ class _Scrolling extends MaterialScrollBehavior {
       ScrollViewKeyboardDismissBehavior.onDrag;
 }
 
+/// The phone's own start screen, carried on while the session is found.
 class _Splash extends StatelessWidget {
   const _Splash();
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(
-      color: Brand.blue700,
-      child: Center(child: CircularProgressIndicator(color: Colors.white)),
+    final brightness = MediaQuery.platformBrightnessOf(context);
+    final night = brightness == Brightness.dark ? '_night' : '';
+    return ColoredBox(
+      color: Brand.ground(brightness),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Image.asset('assets/brand/mark$night.png', width: 160, height: 160, excludeFromSemantics: true),
+          const Align(
+            alignment: Alignment(0, 0.6),
+            child: CircularProgressIndicator.adaptive(
+              backgroundColor: Colors.white,
+              valueColor: AlwaysStoppedAnimation(Colors.white),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

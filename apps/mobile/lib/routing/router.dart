@@ -2,9 +2,11 @@ import 'package:go_router/go_router.dart';
 
 import '../state/session.dart';
 import '../ui/screens/account_screen.dart';
-import '../ui/screens/auth_screens.dart';
+import '../ui/screens/auth/forgot_password_screen.dart';
+import '../ui/screens/auth/login_screen.dart';
+import '../ui/screens/auth/register_screen.dart';
 import '../ui/screens/book_screen.dart';
-import '../ui/screens/booking_detail_screen.dart';
+import '../ui/screens/booking/booking_detail_screen.dart';
 import '../ui/screens/bookings_screen.dart';
 import '../ui/screens/conversation_screen.dart';
 import '../ui/screens/conversations_screen.dart';

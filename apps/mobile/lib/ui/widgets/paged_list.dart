@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/models.dart';
+import '../layout.dart';
 import 'common.dart';
 
 /// An infinitely scrolling list over a paginated API endpoint.
@@ -11,6 +12,7 @@ class PagedList<T> extends StatefulWidget {
     required this.itemBuilder,
     required this.empty,
     this.header,
+    this.cards = false,
     this.padding = const EdgeInsets.fromLTRB(16, 8, 16, 24),
   });
 
@@ -18,6 +20,9 @@ class PagedList<T> extends StatefulWidget {
   final Widget Function(BuildContext context, T item) itemBuilder;
   final Widget empty;
   final Widget? header;
+
+  /// The items are cards: side by side where there is room.
+  final bool cards;
   final EdgeInsets padding;
 
   @override
@@ -85,27 +90,38 @@ class PagedListState<T> extends State<PagedList<T>> {
           if (n.metrics.extentAfter < 300) _more();
           return false;
         },
-        child: ListView.separated(
-          padding: widget.padding,
-          physics: const AlwaysScrollableScrollPhysics(),
-          itemCount: _items.length + (hasHeader ? 1 : 0) + (_loading ? 1 : 0),
-          separatorBuilder: (_, _) => const SizedBox(height: 10),
-          itemBuilder: (context, i) {
-            if (hasHeader && i == 0) return widget.header!;
-            final index = i - (hasHeader ? 1 : 0);
-            if (index >= _items.length) {
-              return const Center(
-                child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator.adaptive()),
-              );
-            }
-            return widget.itemBuilder(context, _items[index]);
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = widget.cards ? Layout.columns(constraints.maxWidth - widget.padding.horizontal) : 1;
+            final lines = CardRow.lines(_items.length, columns);
+            return ListView.separated(
+              padding: widget.padding,
+              physics: const AlwaysScrollableScrollPhysics(),
+              itemCount: lines + (hasHeader ? 1 : 0) + (_loading ? 1 : 0),
+              separatorBuilder: (_, _) => const SizedBox(height: Layout.gap),
+              itemBuilder: (context, i) {
+                if (hasHeader && i == 0) return widget.header!;
+                final line = i - (hasHeader ? 1 : 0);
+                if (line >= lines) {
+                  return const Center(
+                    child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator.adaptive()),
+                  );
+                }
+                return CardRow(
+                  columns: columns,
+                  children: [
+                    for (final item in _items.skip(line * columns).take(columns)) widget.itemBuilder(context, item),
+                  ],
+                );
+              },
+            );
           },
         ),
       );
     }
     return RefreshIndicator.adaptive(
       onRefresh: reload,
-      child: Readable(child: body),
+      child: Readable(wide: widget.cards, child: body),
     );
   }
 }
