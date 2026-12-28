@@ -74,6 +74,15 @@ export default {
       ],
     ],
   },
+  screens: {
+    title: 'Une application, tous les écrans',
+    text: 'Sur iPhone, iPad et Android, à l’atelier ou sur le canapé. Maalem garde partout son bleu et son jaune.',
+    points: [
+      'Les professionnels côte à côte sur une tablette, ou sur un téléphone tenu à l’horizontale',
+      'Clair ou sombre, comme votre téléphone',
+      'Votre connexion reste chiffrée sur votre téléphone',
+    ],
+  },
   play: {
     title: 'Faites glisser une réservation sur le mètre',
     text: 'Une fuite à réparer, 250 MAD. Déplacez le curseur pour voir qui agit et où se trouve l’argent à chaque étape.',
@@ -129,7 +138,7 @@ export default {
       [
         'Recherche, réservation, devis, avis et litiges',
         'Paiement en ligne avec CMI, conservé jusqu’à la fin des travaux',
-        'Un site web et une application mobile',
+        'Un site web, et une application pour iPhone, iPad et Android',
         'Six villes, quatre langues et un back-office',
       ],
     ],

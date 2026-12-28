@@ -44,6 +44,7 @@ export default {
       id: 'build',
       pages: [
         ['development', 'docs/development.md'],
+        ['mobile', 'apps/mobile/README.md'],
         ['configuration', 'docs/configuration.md'],
         ['deployment', 'docs/deployment.md'],
       ],
@@ -98,8 +99,8 @@ export default {
     [['Python 3.14', 'Django 6.1', 'Django Ninja', 'Gunicorn'], 'api'],
     [['PostgreSQL 19', 'django-tasks-db', 'Redis'], 'db'],
     [['SvelteKit 3', 'Svelte 5'], 'web'],
-    [['Flutter 3.50', 'Android', 'iOS'], 'mobile'],
-    [['pytest', 'Vitest', 'flutter test'], 'tests'],
+    [['Flutter 3.50', 'Material 3', 'Cupertino'], 'mobile'],
+    [['pytest', 'Vitest', 'flutter test', 'Maestro'], 'tests'],
     [['Docker', 'Caddy', 'GitHub Actions', 'GHCR'], 'ops'],
   ],
   sample: {

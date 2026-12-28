@@ -70,6 +70,15 @@ export default {
       ],
     ],
   },
+  screens: {
+    title: 'One app, every screen',
+    text: 'On iPhone, iPad and Android, at the workshop or on the sofa. Maalem keeps its blue and yellow everywhere.',
+    points: [
+      'Professionals side by side on a tablet, or on a phone held sideways',
+      'Light or dark, as your phone is set',
+      'Your sign-in stays encrypted on your phone',
+    ],
+  },
   play: {
     title: 'Slide a booking along the rule',
     text: 'A leak to repair, 250 MAD. Drag the slider to see who acts and where the money is at each step.',
@@ -122,7 +131,7 @@ export default {
       [
         'Search, booking, quotes, reviews and disputes',
         'Online payment through CMI, held until the job is done',
-        'A website and a mobile app',
+        'A website, and an app for iPhone, iPad and Android',
         'Six cities, four languages and a back office',
       ],
     ],

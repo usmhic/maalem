@@ -123,11 +123,11 @@ export default {
         ],
         mobile: [
           'Mobile app',
-          'One codebase, tokens in the phone’s secure storage, and the same paths as the web.',
+          'One codebase that looks at home on iPhone, iPad and Android, with the same paths as the web.',
         ],
         tests: [
           'Tests',
-          'Against a real PostgreSQL for the API, and through real screens for the mobile app.',
+          'Against a real PostgreSQL for the API, and through every screen of the mobile app, on simulators too.',
         ],
         ops: [
           'Delivery',
@@ -152,6 +152,43 @@ export default {
         [
           'Your app',
           'The API is public and documented. The example books a plumber in a few lines.',
+        ],
+      ],
+    },
+    app: {
+      title: 'Inside the mobile app',
+      text: 'Pages at the top, the API at the bottom. A folder may only use the ones below it, and a test checks every import.',
+      layers: [
+        ['routing', 'The web app’s addresses, and the tabs'],
+        ['ui', 'Screens, and the widgets they share'],
+        ['state', 'Session and language'],
+        ['l10n', 'Texts, shared with the web app'],
+        ['api', 'Requests, their address, the stored sign-in'],
+      ],
+      items: [
+        [
+          'HTTPS, or nothing',
+          'With any other address the app stops at once. Only a developer’s own computer may do without.',
+        ],
+        [
+          'The sign-in stays put',
+          'The Keychain or the Android Keystore encrypts it, for this phone only. It is in no backup.',
+        ],
+        [
+          'No endless wait',
+          'A request gives up after 20 seconds, a minute for photos. A lost signal signs nobody out.',
+        ],
+        [
+          'Sizes under test',
+          'One column on a phone, two on its side, tabs at the side on a wide tablet. A test opens every screen on each size, in French and Arabic.',
+        ],
+        [
+          'The brand, by day and night',
+          'One set of colours for the whole app. A test checks that text stays readable on each, and the icon has light, dark and tinted versions.',
+        ],
+        [
+          'Walked through, not only compiled',
+          'Maestro finds a plumber and books on an Android emulator and an iPhone simulator, then opens a small phone and an iPad, both ways up.',
         ],
       ],
     },
@@ -289,6 +326,7 @@ export default {
     design: ['Brand guide', 'Logo, colours, type and icons'],
     scaling: ['Scaling and hosting', 'Three stages, costs, and going beyond Morocco'],
     development: ['Development', 'Set up, run and test each app'],
+    mobile: ['Mobile app', 'The Flutter app: how to run it and how it is built'],
     configuration: ['Configuration', 'Every setting, its default and when you need it'],
     deployment: ['Deployment', 'Go live with HTTPS, backups and updates'],
     api: ['Using the API', 'Sign in, book, handle errors and page through results'],

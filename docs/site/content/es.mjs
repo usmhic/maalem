@@ -73,6 +73,15 @@ export default {
       ],
     ],
   },
+  screens: {
+    title: 'Una aplicación, todas las pantallas',
+    text: 'En iPhone, iPad y Android, en el taller o en el sofá. Maalem mantiene su azul y su amarillo en todas partes.',
+    points: [
+      'Los profesionales uno al lado del otro en una tableta, o en un móvil en horizontal',
+      'Claro u oscuro, como tengas el móvil',
+      'Tu sesión se guarda cifrada en tu móvil',
+    ],
+  },
   play: {
     title: 'Desliza una reserva por el metro',
     text: 'Una fuga que reparar, 250 MAD. Mueve el cursor para ver quién actúa y dónde está el dinero en cada paso.',
@@ -125,7 +134,7 @@ export default {
       [
         'Búsqueda, reservas, presupuestos, opiniones y disputas',
         'Pago en línea con CMI, guardado hasta terminar el trabajo',
-        'Un sitio web y una aplicación móvil',
+        'Un sitio web y una aplicación para iPhone, iPad y Android',
         'Seis ciudades, cuatro idiomas y un panel de gestión',
       ],
     ],

@@ -52,7 +52,7 @@ npx playwright install chromium
 npm run screenshots
 ```
 
-The phones of the "how it works" section show the mobile app itself, drawn from its own code
+The phones and the tablet show the mobile app itself, drawn from its own code
 with the demo data. From `apps/mobile`, then from this folder:
 
 ```sh

@@ -4,7 +4,7 @@
 //
 //   flutter test tool/screenshots --update-goldens
 //
-// The pictures land in docs/images/mobile/ at the repository root, and the phones of the
+// The pictures land in docs/images/mobile/ at the repository root, and the phones and tablet of the
 // website in docs/site/shots/<language>/, where `npm run app-pictures` packs them.
 import 'dart:io';
 
@@ -136,7 +136,7 @@ void main() {
     await _shot(tester, '12-provider-night');
   });
 
-  // The website's phones: the same five screens in each language.
+  // The website's phones and its tablet: the same screens in each language.
   for (final language in ['fr', 'en', 'ar', 'es']) {
     testWidgets('website, $language', (tester) async {
       Future<void> shot(String name) => _shot(tester, '../../site/shots/$language/$name');
@@ -152,6 +152,14 @@ void main() {
       await shot('phone-pro');
       await customer.go(tester, '/bookings/$ref');
       await shot('phone-booking');
+    });
+
+    testWidgets('website, tablet, $language', (tester) async {
+      final app = await pumpApp(tester, window: const Size(1280, 800), dark: true, language: language);
+      tester.view.devicePixelRatio = 2;
+      tester.view.physicalSize = const Size(2560, 1600);
+      await app.go(tester, '/');
+      await _shot(tester, '../../site/shots/$language/tablet-home');
     });
 
     testWidgets('website, dashboard, $language', (tester) async {
