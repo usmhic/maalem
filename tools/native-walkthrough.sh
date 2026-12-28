@@ -10,11 +10,18 @@ mkdir -p walkthrough && cd walkthrough
 # A busy emulator reports its own home screen as frozen, over the app. That is not about the app.
 [ "$(uname)" = Linux ] && adb shell settings put global hide_error_dialogs 1
 walk() { # name, file, extra options of maestro
+  # A busy emulator can drop its connection for a moment.
+  [ "$(uname)" = Linux ] && timeout 60 adb wait-for-device
   # The home screen may have frozen before that setting; closing it takes its message away.
   [ "$(uname)" = Linux ] && adb shell am force-stop com.google.android.apps.nexuslauncher
   "$RUNNER_TEMP/maestro/bin/maestro" ${DEVICE:+--device "$DEVICE"} test --debug-output "$PWD/debug-$1" \
     --flatten-debug-output "${@:3}" "$2" && return
   tail -n 30 "$PWD/debug-$1/maestro.log" | cut -c 1-400
+  # The connection to the emulator broke, which says nothing about the app: once more, from the start.
+  if [ -z "${again:-}" ] && grep -q 'device offline' "$PWD/debug-$1/maestro.log"; then
+    again=1 walk "$@"
+    return
+  fi
   return 1
 }
 
