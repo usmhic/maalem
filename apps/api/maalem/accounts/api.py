@@ -22,7 +22,7 @@ from maalem.core.throttling import VisitorLimit
 from maalem.geo.models import City
 
 from . import password_reset, tokens
-from .models import User
+from .models import DELETED_EMAIL_DOMAIN, User
 
 router = Router(tags=["auth"])
 me_router = Router(tags=["account"], auth=jwt_auth)
@@ -187,9 +187,15 @@ def register(request: HttpRequest, payload: RegisterIn):
 
 @router.post("/login", response=TokenOut, throttle=[VisitorLimit("login", "10/m")], summary="Log in")
 def login(request: HttpRequest, payload: LoginIn):
-    """Exchange an email and password for an access token and a refresh token."""
-    user = authenticate(request, username=payload.email.strip().lower(), password=payload.password)
+    """Exchange an email and password for an access token and a refresh token. A suspended account
+    gets ``account_suspended`` (403), and only once its password is right.
+    """
+    email = payload.email.strip().lower()
+    user = authenticate(request, username=email, password=payload.password)
     if user is None:
+        suspended = User.objects.filter(email=email, is_active=False).first()
+        if suspended is not None and suspended.check_password(payload.password):
+            raise ApiError("account_suspended", "This account is suspended.", status=403)
         raise ApiError("invalid_credentials", "Incorrect email or password.", status=401)
     User.objects.filter(pk=user.pk).update(last_login=timezone.now())
     return _token_response(user, tokens.issue_tokens(user, _user_agent(request)))
@@ -314,7 +320,7 @@ def delete_me(request: HttpRequest):
     with transaction.atomic():
         tokens.revoke_all_sessions(user)
         user.is_active = False
-        user.email = f"deleted-{user.pk}@deleted.maalem.invalid"
+        user.email = f"deleted-{user.pk}@{DELETED_EMAIL_DOMAIN}"
         user.full_name = "Utilisateur supprimé"
         user.phone = ""
         user.set_unusable_password()

@@ -1,10 +1,11 @@
 """Demo data for local development and staging. Refuses to run in production.
 
-Creates a staff account, two customers and approved professionals with services
-and weekly hours, spread over several Moroccan cities. Unless ``--no-activity`` is
-given, it also creates bookings in several states (a request waiting for an
-answer, one waiting for payment, a confirmed job and a finished, paid and reviewed
-one), with messages, so every screen of the apps has something to show. Every demo account uses the password
+Creates an administrator, a staff account, two customers and approved professionals
+with services and weekly hours, spread over several Moroccan cities. Unless
+``--no-activity`` is given, it also creates bookings in several states (a request
+waiting for an answer, one waiting for payment, a confirmed job and a finished, paid
+and reviewed one), with messages, and a month of business for the back office, so every
+screen of the apps has something to show. Every demo account uses the password
 given with ``--password`` (default: ``maalem-demo``). Running it again changes nothing.
 """
 
@@ -27,6 +28,8 @@ from maalem.providers.availability import available_slots
 from maalem.providers.models import AvailabilityRule, ProviderProfile, ProviderService, ProviderStatus
 from maalem.providers.services import unique_slug
 from maalem.reviews.services import create_review, reply_to_review
+
+from ._demo_month import seed_month
 
 PROS: list[dict[str, Any]] = [
     {
@@ -188,6 +191,7 @@ class Command(BaseCommand):
                 user.save()
             return user
 
+        account("admin@demo.maalem.ma", "Direction Maalem", is_staff=True, is_superuser=True)
         account("staff@demo.maalem.ma", "Équipe Maalem", is_staff=True)
         account("amina@demo.maalem.ma", "Amina Customer", phone="+212612345678")
         account("omar@demo.maalem.ma", "Omar Client", phone="+212698765432", preferred_language="ar")
@@ -230,8 +234,14 @@ class Command(BaseCommand):
                     AvailabilityRule.objects.create(
                         provider=profile, weekday=weekday, start_time=time(15), end_time=time(19)
                     )
-        if activity:
-            seed_activity()
+        if activity and seed_activity():
+            others = [
+                account("leila@demo.maalem.ma", "Leïla Berrada", city=cities["casablanca"]),
+                account("mehdi@demo.maalem.ma", "Mehdi Chraïbi", city=cities["rabat"]),
+                account("sofia@demo.maalem.ma", "Sofia Naciri", city=cities["marrakech"]),
+            ]
+            applicant = account("samira.serrures@demo.maalem.ma", "Samira Idrissi", city=cities["casablanca"])
+            seed_month(others, applicant)
         self.stdout.write(self.style.SUCCESS(f"Demo data ready. Password for every demo account: {password}"))
 
 
@@ -278,12 +288,14 @@ def _pay(booking: Booking) -> Booking:
     return booking
 
 
-def seed_activity() -> None:
-    """Bookings in several states between the demo customers and professionals."""
+def seed_activity() -> bool:
+    """Bookings in several states between the demo customers and professionals. False when they were
+    already there.
+    """
     amina = User.objects.get(email="amina@demo.maalem.ma")
     omar = User.objects.get(email="omar@demo.maalem.ma")
     if Booking.objects.filter(customer__in=[amina, omar]).exists():
-        return
+        return False
     youssef = User.objects.get(email="youssef.plombier@demo.maalem.ma")
     karim = User.objects.get(email="karim.elec@demo.maalem.ma")
     hamid = User.objects.get(email="hamid.peinture@demo.maalem.ma")
@@ -314,3 +326,4 @@ def seed_activity() -> None:
     conversation = get_or_create_conversation(amina, done.provider)
     send_message(conversation, amina, "Bonjour Youssef, pouvez-vous aussi regarder la chasse d'eau ?")
     send_message(conversation, youssef, "Bien sûr, je prendrai le kit de réparation. Dites-moi quand.")
+    return True

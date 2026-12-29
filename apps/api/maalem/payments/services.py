@@ -26,6 +26,7 @@ from .gateways import enabled_gateways, get_gateway, get_gateway_for_callback
 from .models import (
     Earning,
     EarningStatus,
+    FeePolicy,
     Payment,
     PaymentStatus,
     Payout,
@@ -184,6 +185,21 @@ def mark_payment_failed(reference: str, reason: str, payload: dict[str, Any]) ->
     return payment
 
 
+# --- Fee policies ---------------------------------------------------------------------
+
+
+def save_fee_policy(policy: FeePolicy, data: dict[str, Any]) -> FeePolicy:
+    """Create or change the terms of future payments. Payments already made keep theirs."""
+    for field, value in data.items():
+        setattr(policy, field, value)
+    if policy.customer_fee_max is not None and policy.customer_fee_max < policy.customer_fee_min:
+        raise ApiError("invalid_fee_policy", "The highest fee is below the lowest.")
+    if policy.valid_until is not None and policy.valid_until <= policy.valid_from:
+        raise ApiError("invalid_fee_policy", "The policy ends before it starts.")
+    policy.save()
+    return policy
+
+
 # --- Refunds ----------------------------------------------------------------------
 
 
@@ -219,6 +235,18 @@ def refund_payment(payment: Payment, amount: int, reason: str, actor: User | Non
     )
     if result.status == RefundStatus.MANUAL_REQUIRED:
         logger.warning("Refund %s requires manual processing at the gateway", refund.pk)
+    return refund
+
+
+def mark_refund_done(refund: Refund, reference: str = "") -> Refund:
+    """Record that staff made a refund by hand, at the gateway or by bank transfer."""
+    with transaction.atomic():
+        refund = Refund.objects.select_for_update().get(pk=refund.pk)
+        if refund.status != RefundStatus.MANUAL_REQUIRED:
+            raise InvalidTransition("This refund does not wait for anyone.")
+        refund.status = RefundStatus.SUCCEEDED
+        refund.gateway_reference = reference[:64] or refund.gateway_reference
+        refund.save(update_fields=["status", "gateway_reference", "updated_at"])
     return refund
 
 
@@ -363,4 +391,12 @@ def reject_payout(payout: Payout, staff: User, note: str) -> Payout:
         payout.note = note
         payout.save()
         payout.earnings.update(payout=None)
+        notify(
+            payout.provider.user,
+            "payout_rejected",
+            data={"path": "/pro/earnings"},
+            reference=payout.reference,
+            amount=payout.amount,
+            note=note,
+        )
     return payout

@@ -5,6 +5,9 @@ from django.db import models
 
 from maalem.core.models import TimeStampedModel
 
+# A deleted account keeps its bookings under an address at this domain.
+DELETED_EMAIL_DOMAIN = "deleted.maalem.invalid"
+
 
 class Language(models.TextChoices):
     """Language of a user's emails and notifications."""
@@ -41,7 +44,8 @@ class UserManager(BaseUserManager["User"]):
 
 class User(AbstractUser):
     """A Maalem account. Every account can book services; an account with a
-    provider profile can also sell services; staff accounts run the back office."""
+    provider profile can also sell services; staff accounts run the back office, and
+    administrators (superusers) also choose the staff and set cities, categories and fees."""
 
     username = None  # type: ignore[assignment]
     first_name = None  # type: ignore[assignment]
@@ -75,6 +79,8 @@ class User(AbstractUser):
             roles.append("provider")
         if self.is_staff:
             roles.append("staff")
+        if self.is_superuser:
+            roles.append("admin")
         return roles
 
 

@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "maalem.messaging",
     "maalem.notifications",
     "maalem.disputes",
+    "maalem.backoffice",
 ]
 
 MIDDLEWARE = [

@@ -47,7 +47,8 @@ def render(kind: str, language: str, context: dict[str, Any]) -> tuple[str, str]
     for key, value in list(values.items()):
         if isinstance(value, dict) and lang in value:
             values[key] = value[lang]
-    return title.format(**values), body.format(**values)
+    # Some texts end with an optional note.
+    return title.format(**values), body.format(**values).strip()
 
 
 def notify(user, kind: str, data: dict[str, Any] | None = None, **context: Any) -> Notification:

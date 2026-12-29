@@ -15,7 +15,8 @@ export interface paths {
         put?: never;
         /**
          * Log in
-         * @description Exchange an email and password for an access token and a refresh token.
+         * @description Exchange an email and password for an access token and a refresh token. A suspended account
+         *     gets ``account_suspended`` (403), and only once its password is right.
          */
         post: operations["maalem_accounts_api_login"];
         delete?: never;
@@ -1135,6 +1136,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pro/profile/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a rejected profile again
+         * @description Send a rejected profile back for review, once it is corrected.
+         */
+        post: operations["maalem_providers_pro_api_submit_profile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pro/reviews": {
         parameters: {
             query?: never;
@@ -1390,6 +1411,220 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/staff/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What staff did
+         * @description What staff members did in the back office, latest first. Paginated.
+         */
+        get: operations["maalem_backoffice_api_activity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every booking
+         * @description Every booking, latest first. ``q`` looks in references, titles and the names and emails of
+         *     both sides. Paginated.
+         */
+        get: operations["maalem_backoffice_api_list_bookings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/bookings/{reference}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Everything about a booking
+         * @description A booking with both sides' contacts, its payments and its history.
+         */
+        get: operations["maalem_backoffice_api_get_booking"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/bookings/{reference}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel a booking
+         * @description Cancel a booking that has not started. The customer gets everything back and both sides are
+         *     told.
+         */
+        post: operations["maalem_backoffice_api_cancel_booking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every category, offered or not
+         * @description Every service category, offered or not, with how many professionals work in it.
+         */
+        get: operations["maalem_backoffice_setup_api_list_categories"];
+        put?: never;
+        /**
+         * Add a category
+         * @description Add a service category. Professionals can choose it at once.
+         */
+        post: operations["maalem_backoffice_setup_api_add_category"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/categories/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Offer, close or change a category
+         * @description Offer a category, stop offering it, or change its texts, icon or highest consultation price.
+         */
+        patch: operations["maalem_backoffice_setup_api_update_category"];
+        trace?: never;
+    };
+    "/api/v1/staff/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every city, open or not
+         * @description Every city, open to users or not, with how many professionals work there.
+         */
+        get: operations["maalem_backoffice_setup_api_list_cities"];
+        put?: never;
+        /**
+         * Add a city
+         * @description Add a city. It opens to users later, once it has a district.
+         */
+        post: operations["maalem_backoffice_setup_api_add_city"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/cities/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A city and its districts
+         * @description A city with its districts, open or not.
+         */
+        get: operations["maalem_backoffice_setup_api_get_city"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Open, close or change a city
+         * @description Open a city to users, close it, or change its names, place in the list or time zone.
+         */
+        patch: operations["maalem_backoffice_setup_api_update_city"];
+        trace?: never;
+    };
+    "/api/v1/staff/cities/{slug}/districts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a district
+         * @description Add a district to a city, where customers can then ask for a visit.
+         */
+        post: operations["maalem_backoffice_setup_api_add_district"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/cities/{slug}/districts/{district_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Open, close or rename a district
+         * @description Open or close a district, or change its names.
+         */
+        patch: operations["maalem_backoffice_setup_api_update_district"];
+        trace?: never;
+    };
     "/api/v1/staff/disputes": {
         parameters: {
             query?: never;
@@ -1425,6 +1660,50 @@ export interface paths {
          *     professional.
          */
         post: operations["maalem_backoffice_api_resolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/fees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fee policies
+         * @description Every fee policy. The most precise active one applies to a payment.
+         */
+        get: operations["maalem_backoffice_setup_api_list_fees"];
+        put?: never;
+        /**
+         * Add a fee policy
+         * @description Add a fee policy, which applies to payments from its start on.
+         */
+        post: operations["maalem_backoffice_setup_api_add_fee"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/fees/{policy_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a fee policy
+         * @description Replace the terms of a fee policy. Payments already made keep the terms they had.
+         */
+        put: operations["maalem_backoffice_setup_api_update_fee"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1482,7 +1761,8 @@ export interface paths {
         put?: never;
         /**
          * Reject a payout request
-         * @description Reject a payout request. Its earnings become available again.
+         * @description Reject a payout request. Its earnings become available again, and the note is sent to the
+         *     professional.
          */
         post: operations["maalem_backoffice_api_payout_reject"];
         delete?: never;
@@ -1500,7 +1780,8 @@ export interface paths {
         };
         /**
          * Professionals by status
-         * @description Professionals with a given status, oldest first, for review by staff. Paginated.
+         * @description Professionals with a given status, oldest first, for review by staff. ``q`` looks in names,
+         *     emails and phones. Paginated.
          */
         get: operations["maalem_backoffice_api_list_providers"];
         put?: never;
@@ -1542,7 +1823,7 @@ export interface paths {
         put?: never;
         /**
          * Reject or suspend
-         * @description Reject or suspend a professional's profile.
+         * @description Reject or suspend a professional's profile. The note is sent to them.
          */
         post: operations["maalem_backoffice_api_set_status"];
         delete?: never;
@@ -1565,6 +1846,68 @@ export interface paths {
          * @description Mark a professional's identity as verified, or remove the mark.
          */
         post: operations["maalem_backoffice_api_verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Refunds
+         * @description Refunds with a given status, oldest first: by default those the gateway cannot make, which
+         *     staff make by hand. Paginated.
+         */
+        get: operations["maalem_backoffice_api_list_refunds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/refunds/{refund_id}/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm a refund made by hand
+         * @description Record that a refund was made at the gateway or by bank transfer. The note keeps its
+         *     reference.
+         */
+        post: operations["maalem_backoffice_api_refund_done"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every review
+         * @description Reviews, latest first, hidden ones included. ``q`` looks in the texts and names. Paginated.
+         */
+        get: operations["maalem_backoffice_api_list_reviews"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1600,12 +1943,114 @@ export interface paths {
         };
         /**
          * Key figures
-         * @description Key figures for staff: professionals to review, bookings and revenue over 30 days, open
-         *     disputes and requested payouts.
+         * @description Key figures for staff: what waits for someone (professionals to review, open disputes,
+         *     requested payouts, refunds to make by hand), and accounts, bookings and revenue over 30 days.
          */
         get: operations["maalem_backoffice_api_stats"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/trend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Figures day by day
+         * @description Bookings asked for, new accounts, money paid and the platform's share, one line per day up to
+         *     today.
+         */
+        get: operations["maalem_backoffice_api_trend"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Accounts
+         * @description Accounts, newest first, found by name, email or phone. ``customer`` leaves out professionals
+         *     and staff. Paginated.
+         */
+        get: operations["maalem_backoffice_people_api_list_users"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/users/{user_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore a suspended account
+         * @description Let a suspended user sign in again.
+         */
+        post: operations["maalem_backoffice_people_api_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/users/{user_id}/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Choose who is staff
+         * @description Make someone staff, or no longer staff. Administrators only. They sign in again.
+         */
+        post: operations["maalem_backoffice_people_api_set_staff"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/users/{user_id}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suspend an account
+         * @description Sign someone out everywhere and refuse them until they are restored. The note is sent to them.
+         */
+        post: operations["maalem_backoffice_people_api_suspend"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1880,6 +2325,66 @@ export interface components {
             total_amount: number | null;
         };
         /**
+         * BookingStatus
+         * @description Lifecycle of a booking: pending, awaiting payment, confirmed, in progress, completed, or one
+         *     of the end states.
+         * @enum {string}
+         */
+        BookingStatus: "pending" | "awaiting_payment" | "confirmed" | "in_progress" | "completed" | "disputed" | "cancelled" | "declined" | "expired" | "refunded";
+        /** CategoryIn */
+        CategoryIn: {
+            /**
+             * Consultation Price Max
+             * @description Centimes
+             * @default 20000
+             */
+            consultation_price_max: number;
+            /**
+             * Description Ar
+             * @default
+             */
+            description_ar: string;
+            /**
+             * Description En
+             * @default
+             */
+            description_en: string;
+            /**
+             * Description Es
+             * @default
+             */
+            description_es: string;
+            /**
+             * Description Fr
+             * @default
+             */
+            description_fr: string;
+            /**
+             * Icon
+             * @description Icon key understood by the clients
+             */
+            icon: string;
+            /** Name Ar */
+            name_ar: string;
+            /**
+             * Name En
+             * @default
+             */
+            name_en: string;
+            /**
+             * Name Es
+             * @default
+             */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+        };
+        /**
          * CategoryOut
          * @description A service category, in the request's language.
          */
@@ -1893,6 +2398,33 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /** CategoryUpdateIn */
+        CategoryUpdateIn: {
+            /** Consultation Price Max */
+            consultation_price_max?: number | null;
+            /** Description Ar */
+            description_ar?: string | null;
+            /** Description En */
+            description_en?: string | null;
+            /** Description Es */
+            description_es?: string | null;
+            /** Description Fr */
+            description_fr?: string | null;
+            /** Icon */
+            icon?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name Ar */
+            name_ar?: string | null;
+            /** Name En */
+            name_en?: string | null;
+            /** Name Es */
+            name_es?: string | null;
+            /** Name Fr */
+            name_fr?: string | null;
+            /** Sort Order */
+            sort_order?: number | null;
+        };
         /** CheckoutOut */
         CheckoutOut: {
             /** Checkout Url */
@@ -1903,6 +2435,38 @@ export interface components {
             payment_reference: string;
             /** Total Amount */
             total_amount: number;
+        };
+        /** CityIn */
+        CityIn: {
+            /**
+             * Country
+             * @default MA
+             */
+            country: string;
+            /** Name Ar */
+            name_ar: string;
+            /**
+             * Name En
+             * @default
+             */
+            name_en: string;
+            /**
+             * Name Es
+             * @default
+             */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /**
+             * Timezone
+             * @default Africa/Casablanca
+             */
+            timezone: string;
         };
         /**
          * CityOut
@@ -1917,6 +2481,23 @@ export interface components {
             slug: string;
             /** Timezone */
             timezone: string;
+        };
+        /** CityUpdateIn */
+        CityUpdateIn: {
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name Ar */
+            name_ar?: string | null;
+            /** Name En */
+            name_en?: string | null;
+            /** Name Es */
+            name_es?: string | null;
+            /** Name Fr */
+            name_fr?: string | null;
+            /** Sort Order */
+            sort_order?: number | null;
+            /** Timezone */
+            timezone?: string | null;
         };
         /** CompleteIn */
         CompleteIn: {
@@ -1988,6 +2569,22 @@ export interface components {
             status: string;
             /** Upcoming */
             upcoming: number;
+        };
+        /** DayOut */
+        DayOut: {
+            /** Accounts */
+            accounts: number;
+            /** Bookings */
+            bookings: number;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Gross Volume */
+            gross_volume: number;
+            /** Platform Revenue */
+            platform_revenue: number;
         };
         /** DeviceIn */
         DeviceIn: {
@@ -2087,6 +2684,19 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /** DistrictUpdateIn */
+        DistrictUpdateIn: {
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name Ar */
+            name_ar?: string | null;
+            /** Name En */
+            name_en?: string | null;
+            /** Name Es */
+            name_es?: string | null;
+            /** Name Fr */
+            name_fr?: string | null;
+        };
         /** EarningOut */
         EarningOut: {
             /** Amount */
@@ -2169,6 +2779,128 @@ export interface components {
             note: string;
             /** To Status */
             to_status: string;
+        };
+        /**
+         * FeePolicyIn
+         * @description A whole fee policy: whatever is left out takes its default. Amounts are in centimes.
+         */
+        FeePolicyIn: {
+            /**
+             * Booking Kind
+             * @default
+             * @enum {string}
+             */
+            booking_kind: "" | "consultation" | "service";
+            /**
+             * Category
+             * @description Category slug; every category when empty
+             */
+            category?: string | null;
+            /**
+             * City
+             * @description City slug; every city when empty
+             */
+            city?: string | null;
+            /**
+             * Customer Fee Fixed
+             * @default 0
+             */
+            customer_fee_fixed: number;
+            /** Customer Fee Max */
+            customer_fee_max?: number | null;
+            /**
+             * Customer Fee Min
+             * @default 0
+             */
+            customer_fee_min: number;
+            /**
+             * Customer Fee Percent
+             * @default 0
+             */
+            customer_fee_percent: number | string;
+            /**
+             * Dispute Window Hours
+             * @default 48
+             */
+            dispute_window_hours: number;
+            /**
+             * Free Cancellation Hours
+             * @default 24
+             */
+            free_cancellation_hours: number;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /**
+             * Late Cancellation Provider Percent
+             * @default 20
+             */
+            late_cancellation_provider_percent: number | string;
+            /** Name */
+            name: string;
+            /**
+             * Priority
+             * @default 0
+             */
+            priority: number;
+            /**
+             * Provider Commission Fixed
+             * @default 0
+             */
+            provider_commission_fixed: number;
+            /**
+             * Provider Commission Percent
+             * @default 0
+             */
+            provider_commission_percent: number | string;
+            /** Valid From */
+            valid_from?: string | null;
+            /** Valid Until */
+            valid_until?: string | null;
+        };
+        /** FeePolicyOut */
+        FeePolicyOut: {
+            /** Booking Kind */
+            booking_kind: string;
+            /** Category */
+            category: string | null;
+            /** City */
+            city: string | null;
+            /** Customer Fee Fixed */
+            customer_fee_fixed: number;
+            /** Customer Fee Max */
+            customer_fee_max: number | null;
+            /** Customer Fee Min */
+            customer_fee_min: number;
+            /** Customer Fee Percent */
+            customer_fee_percent: string;
+            /** Dispute Window Hours */
+            dispute_window_hours: number;
+            /** Free Cancellation Hours */
+            free_cancellation_hours: number;
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Late Cancellation Provider Percent */
+            late_cancellation_provider_percent: string;
+            /** Name */
+            name: string;
+            /** Priority */
+            priority: number;
+            /** Provider Commission Fixed */
+            provider_commission_fixed: number;
+            /** Provider Commission Percent */
+            provider_commission_percent: string;
+            /**
+             * Valid From
+             * Format: date-time
+             */
+            valid_from: string;
+            /** Valid Until */
+            valid_until: string | null;
         };
         /** FeesOut */
         FeesOut: {
@@ -2280,6 +3012,26 @@ export interface components {
             limit: number;
         };
         /**
+         * NamesIn
+         * @description Names in the four languages. English and Spanish fall back to French.
+         */
+        NamesIn: {
+            /** Name Ar */
+            name_ar: string;
+            /**
+             * Name En
+             * @default
+             */
+            name_en: string;
+            /**
+             * Name Es
+             * @default
+             */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+        };
+        /**
          * NoteIn
          * @description Optional note attached to an action.
          */
@@ -2379,6 +3131,20 @@ export interface components {
             /** Items */
             items: components["schemas"]["ReviewPublicOut"][];
         };
+        /** PagedStaffActionOut */
+        PagedStaffActionOut: {
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["StaffActionOut"][];
+        };
+        /** PagedStaffBookingOut */
+        PagedStaffBookingOut: {
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["StaffBookingOut"][];
+        };
         /** PagedStaffPayoutOut */
         PagedStaffPayoutOut: {
             /** Count */
@@ -2392,6 +3158,20 @@ export interface components {
             count: number;
             /** Items */
             items: components["schemas"]["StaffProviderOut"][];
+        };
+        /** PagedStaffRefundOut */
+        PagedStaffRefundOut: {
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["StaffRefundOut"][];
+        };
+        /** PagedStaffUserOut */
+        PagedStaffUserOut: {
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["StaffUserOut"][];
         };
         /** PartyOut */
         PartyOut: {
@@ -2826,6 +3606,12 @@ export interface components {
             /** Refresh Token */
             refresh_token: string;
         };
+        /**
+         * RefundStatus
+         * @description State of a refund at the gateway.
+         * @enum {string}
+         */
+        RefundStatus: "succeeded" | "manual_required" | "failed";
         /** RegisterIn */
         RegisterIn: {
             /** Email */
@@ -2864,6 +3650,18 @@ export interface components {
              */
             refund_amount: number;
             resolution: components["schemas"]["DisputeResolution"];
+        };
+        /** ReviewFilters */
+        ReviewFilters: {
+            /** Max Rating */
+            max_rating?: number | null;
+            /** Published */
+            published?: boolean | null;
+            /**
+             * Q
+             * @default
+             */
+            q: string;
         };
         /** ReviewIn */
         ReviewIn: {
@@ -2999,6 +3797,281 @@ export interface components {
             /** Slots */
             slots: string[];
         };
+        /** StaffActionOut */
+        StaffActionOut: {
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: number;
+            /** Note */
+            note: string;
+            /** Target */
+            target: string;
+        };
+        /** StaffBookingDetailOut */
+        StaffBookingDetailOut: {
+            /** Actions */
+            actions: string[];
+            /** Address Details */
+            address_details: string | null;
+            /** Address Line */
+            address_line: string | null;
+            /** Can Cancel */
+            can_cancel: boolean;
+            /** Cancellation Reason */
+            cancellation_reason: string;
+            category: components["schemas"]["CategoryOut"];
+            /** Completed At */
+            completed_at: string | null;
+            /** Consultation Mode */
+            consultation_mode: string;
+            /** Consultation Reference */
+            consultation_reference: string | null;
+            /** Conversation Id */
+            conversation_id: number | null;
+            counterpart: components["schemas"]["PartyOut"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            customer: components["schemas"]["StaffPersonOut"];
+            /** Description */
+            description: string;
+            /** Dispute Id */
+            dispute_id: number | null;
+            district: components["schemas"]["DistrictOut"];
+            /** Events */
+            events: components["schemas"]["EventOut"][];
+            /** Expires At */
+            expires_at: string | null;
+            fees: components["schemas"]["FeesOut"];
+            /** Follow Up References */
+            follow_up_references: string[];
+            /** Kind */
+            kind: string;
+            /** Payment Status */
+            payment_status: string | null;
+            /** Payments */
+            payments: components["schemas"]["StaffPaymentOut"][];
+            /** Pricing Unit */
+            pricing_unit: string;
+            professional: components["schemas"]["StaffPersonOut"];
+            provider_earning: components["schemas"]["ProviderEarningOut"] | null;
+            /** Provider Note */
+            provider_note: string;
+            /** Quantity */
+            quantity: number;
+            /** Quotes */
+            quotes: components["schemas"]["QuoteOut"][];
+            /** Reference */
+            reference: string;
+            /** Release At */
+            release_at: string | null;
+            /** Review Id */
+            review_id: number | null;
+            /**
+             * Scheduled End
+             * Format: date-time
+             */
+            scheduled_end: string;
+            /**
+             * Scheduled Start
+             * Format: date-time
+             */
+            scheduled_start: string;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /** Total Amount */
+            total_amount: number | null;
+            /**
+             * Viewer Role
+             * @enum {string}
+             */
+            viewer_role: "customer" | "provider" | "staff";
+        };
+        /** StaffBookingOut */
+        StaffBookingOut: {
+            /** Base Amount */
+            base_amount: number | null;
+            /** Category */
+            category: string;
+            /** City */
+            city: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Customer Name */
+            customer_name: string;
+            /** Kind */
+            kind: string;
+            /** Provider Name */
+            provider_name: string;
+            /** Provider Slug */
+            provider_slug: string;
+            /** Reference */
+            reference: string;
+            /**
+             * Scheduled Start
+             * Format: date-time
+             */
+            scheduled_start: string;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+        };
+        /** StaffCategoryOut */
+        StaffCategoryOut: {
+            /** Consultation Price Max */
+            consultation_price_max: number;
+            /** Description Ar */
+            description_ar: string;
+            /** Description En */
+            description_en: string;
+            /** Description Es */
+            description_es: string;
+            /** Description Fr */
+            description_fr: string;
+            /** Icon */
+            icon: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Name
+             * @description In the request's language
+             */
+            name: string;
+            /** Name Ar */
+            name_ar: string;
+            /** Name En */
+            name_en: string;
+            /** Name Es */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+            /** Professionals */
+            professionals: number;
+            /** Slug */
+            slug: string;
+            /** Sort Order */
+            sort_order: number;
+        };
+        /** StaffCityDetailOut */
+        StaffCityDetailOut: {
+            /** Country */
+            country: string;
+            /** District List */
+            district_list: components["schemas"]["StaffDistrictOut"][];
+            /** Districts */
+            districts: number;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Name
+             * @description In the request's language
+             */
+            name: string;
+            /** Name Ar */
+            name_ar: string;
+            /** Name En */
+            name_en: string;
+            /** Name Es */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+            /** Professionals */
+            professionals: number;
+            /** Slug */
+            slug: string;
+            /** Sort Order */
+            sort_order: number;
+            /** Timezone */
+            timezone: string;
+        };
+        /** StaffCityOut */
+        StaffCityOut: {
+            /** Country */
+            country: string;
+            /** Districts */
+            districts: number;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Name
+             * @description In the request's language
+             */
+            name: string;
+            /** Name Ar */
+            name_ar: string;
+            /** Name En */
+            name_en: string;
+            /** Name Es */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+            /** Professionals */
+            professionals: number;
+            /** Slug */
+            slug: string;
+            /** Sort Order */
+            sort_order: number;
+            /** Timezone */
+            timezone: string;
+        };
+        /** StaffDistrictOut */
+        StaffDistrictOut: {
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Name
+             * @description In the request's language
+             */
+            name: string;
+            /** Name Ar */
+            name_ar: string;
+            /** Name En */
+            name_en: string;
+            /** Name Es */
+            name_es: string;
+            /** Name Fr */
+            name_fr: string;
+            /** Slug */
+            slug: string;
+        };
+        /** StaffPaymentOut */
+        StaffPaymentOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Gateway */
+            gateway: string;
+            /** Paid At */
+            paid_at: string | null;
+            /** Reference */
+            reference: string;
+            /** Refunded Amount */
+            refunded_amount: number;
+            /** Status */
+            status: string;
+            /** Total Amount */
+            total_amount: number;
+        };
         /** StaffPayoutOut */
         StaffPayoutOut: {
             /** Account Holder */
@@ -3024,6 +4097,15 @@ export interface components {
             rib: string;
             /** Status */
             status: string;
+        };
+        /** StaffPersonOut */
+        StaffPersonOut: {
+            /** Email */
+            email: string;
+            /** Name */
+            name: string;
+            /** Phone */
+            phone: string;
         };
         /** StaffProviderOut */
         StaffProviderOut: {
@@ -3055,6 +4137,69 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** StaffRefundOut */
+        StaffRefundOut: {
+            /** Amount */
+            amount: number;
+            /** Booking Reference */
+            booking_reference: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Customer Name */
+            customer_name: string;
+            /** Gateway */
+            gateway: string;
+            /** Gateway Reference */
+            gateway_reference: string;
+            /** Id */
+            id: number;
+            /** Payment Reference */
+            payment_reference: string;
+            /** Reason */
+            reason: string;
+            /** Status */
+            status: string;
+        };
+        /** StaffUserOut */
+        StaffUserOut: {
+            /**
+             * Bookings
+             * @description Bookings made as a customer
+             */
+            bookings: number;
+            /** City */
+            city: string | null;
+            /**
+             * Date Joined
+             * Format: date-time
+             */
+            date_joined: string;
+            /** Email */
+            email: string;
+            /** Full Name */
+            full_name: string;
+            /** Id */
+            id: number;
+            /** Is Active */
+            is_active: boolean;
+            /** Last Login */
+            last_login: string | null;
+            /** Phone */
+            phone: string;
+            /** Preferred Language */
+            preferred_language: string;
+            /** Provider Name */
+            provider_name: string | null;
+            /** Provider Slug */
+            provider_slug: string | null;
+            /** Provider Status */
+            provider_status: string | null;
+            /** Roles */
+            roles: string[];
+        };
         /** StartIn */
         StartIn: {
             /** Body */
@@ -3067,6 +4212,10 @@ export interface components {
         };
         /** StatsOut */
         StatsOut: {
+            /** Accounts */
+            accounts: number;
+            /** Accounts Last 30 Days */
+            accounts_last_30_days: number;
             /** Bookings Last 30 Days */
             bookings_last_30_days: number;
             /** Completed Last 30 Days */
@@ -3085,6 +4234,8 @@ export interface components {
             providers_approved: number;
             /** Providers Pending */
             providers_pending: number;
+            /** Refunds To Process */
+            refunds_to_process: number;
         };
         /** TimeOffIn */
         TimeOffIn: {
@@ -3132,6 +4283,14 @@ export interface components {
             /** Token Type */
             token_type: string;
             user: components["schemas"]["MeOut"];
+        };
+        /** TrendIn */
+        TrendIn: {
+            /**
+             * Days
+             * @default 30
+             */
+            days: number;
         };
     };
     responses: never;
@@ -5181,6 +6340,35 @@ export interface operations {
             };
         };
     };
+    maalem_providers_pro_api_submit_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderPrivateOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     maalem_reviews_api_received_reviews: {
         parameters: {
             query?: {
@@ -5682,6 +6870,434 @@ export interface operations {
             };
         };
     };
+    maalem_backoffice_api_activity: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedStaffActionOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_api_list_bookings: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["BookingStatus"] | null;
+                q?: string;
+                page?: number;
+                page_size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedStaffBookingOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_api_get_booking: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffBookingDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_api_cancel_booking: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffBookingDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_list_categories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCategoryOut"][];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_add_category: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCategoryOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_update_category: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCategoryOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_list_cities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCityOut"][];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_add_city: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CityIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCityDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_get_city: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCityDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_update_city: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CityUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCityDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_add_district: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NamesIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCityDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_update_district: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+                district_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DistrictUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffCityDetailOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     maalem_backoffice_api_list_disputes: {
         parameters: {
             query?: {
@@ -5735,6 +7351,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DisputeOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_list_fees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeePolicyOut"][];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_add_fee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeePolicyIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeePolicyOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_setup_api_update_fee: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                policy_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeePolicyIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeePolicyOut"];
                 };
             };
             /** @description An error */
@@ -5854,7 +7567,8 @@ export interface operations {
     maalem_backoffice_api_list_providers: {
         parameters: {
             query?: {
-                status?: "pending" | "approved" | "suspended" | "rejected";
+                status?: "pending" | "approved" | "suspended" | "rejected" | "all";
+                q?: string;
                 page?: number;
                 page_size?: number | null;
             };
@@ -5985,6 +7699,109 @@ export interface operations {
             };
         };
     };
+    maalem_backoffice_api_list_refunds: {
+        parameters: {
+            query?: {
+                status?: "succeeded" | "manual_required" | "failed";
+                page?: number;
+                page_size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedStaffRefundOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_api_refund_done: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                refund_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRefundOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_api_list_reviews: {
+        parameters: {
+            query?: {
+                q?: string;
+                max_rating?: number | null;
+                published?: boolean | null;
+                page?: number;
+                page_size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedReviewOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     maalem_backoffice_api_publish_review: {
         parameters: {
             query: {
@@ -6032,6 +7849,171 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StatsOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_api_trend: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayOut"][];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_people_api_list_users: {
+        parameters: {
+            query?: {
+                q?: string;
+                role?: "" | "customer" | "provider" | "staff";
+                state?: "" | "active" | "suspended";
+                page?: number;
+                page_size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedStaffUserOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_people_api_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUserOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_people_api_set_staff: {
+        parameters: {
+            query: {
+                is_staff: boolean;
+            };
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUserOut"];
+                };
+            };
+            /** @description An error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    maalem_backoffice_people_api_suspend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffUserOut"];
                 };
             };
             /** @description An error */

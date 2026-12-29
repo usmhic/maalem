@@ -17,6 +17,8 @@ from ninja.openapi.schema import OpenAPISchema
 from maalem.accounts.api import me_router
 from maalem.accounts.api import router as auth_router
 from maalem.backoffice.api import router as staff_router
+from maalem.backoffice.people_api import router as staff_people_router
+from maalem.backoffice.setup_api import router as staff_setup_router
 from maalem.bookings.api import pro_router as pro_bookings_router
 from maalem.bookings.api import quotes_router
 from maalem.bookings.api import router as bookings_router
@@ -96,6 +98,8 @@ api.add_router("/", disputes_router)
 api.add_router("/conversations", messaging_router)
 api.add_router("/notifications", notifications_router)
 api.add_router("/staff", staff_router)
+api.add_router("/staff/users", staff_people_router)
+api.add_router("/staff", staff_setup_router)
 
 
 def _error(

@@ -402,11 +402,7 @@ def cancel_booking(booking: Booking, user: User, reason: str = "") -> Booking:
         else:
             raise InvalidTransition()
 
-        transition(booking, BookingStatus.CANCELLED, user, reason)
-        booking.cancelled_at = timezone.now()
-        booking.cancelled_by = user
-        booking.cancellation_reason = reason
-        booking.save()
+        _record_cancellation(booking, user, reason)
         other, other_is_provider = (booking.provider.user, True) if is_customer else (booking.customer, False)
         notify(
             other,
@@ -415,6 +411,41 @@ def cancel_booking(booking: Booking, user: User, reason: str = "") -> Booking:
             reference=booking.reference,
         )
     return booking
+
+
+STAFF_CANCELLABLE = (BookingStatus.PENDING, BookingStatus.AWAITING_PAYMENT, BookingStatus.CONFIRMED)
+
+
+def cancel_booking_as_staff(booking: Booking, staff: User, reason: str = "") -> Booking:
+    """Cancel a booking that has not started, for its participants. The customer gets everything
+    back, fees included, whatever the policy says, and both sides are notified.
+    """
+    if not staff.is_staff:
+        raise Forbidden()
+    with transaction.atomic():
+        booking = _lock(booking)
+        if booking.status not in STAFF_CANCELLABLE:
+            raise InvalidTransition()
+        booking.payments.filter(status=PaymentStatus.PENDING).update(status=PaymentStatus.CANCELLED)
+        if booking.status == BookingStatus.CONFIRMED:
+            _settle_confirmed_cancellation(booking, staff, by_customer=False)
+        _record_cancellation(booking, staff, reason)
+        for recipient, for_provider in ((booking.customer, False), (booking.provider.user, True)):
+            notify(
+                recipient,
+                "booking_cancelled",
+                data=_booking_data(booking, for_provider=for_provider),
+                reference=booking.reference,
+            )
+    return booking
+
+
+def _record_cancellation(booking: Booking, actor: User, reason: str) -> None:
+    transition(booking, BookingStatus.CANCELLED, actor, reason)
+    booking.cancelled_at = timezone.now()
+    booking.cancelled_by = actor
+    booking.cancellation_reason = reason[:255]
+    booking.save()
 
 
 def _settle_confirmed_cancellation(booking: Booking, user: User, *, by_customer: bool) -> None:

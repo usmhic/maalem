@@ -59,6 +59,15 @@ def create_review(booking: Booking, user: User, rating: int, comment: str = "") 
     return review
 
 
+def set_review_published(review: Review, published: bool) -> Review:
+    """Hide an abusive review, or show it again, and update the professional's rating."""
+    with transaction.atomic():
+        review.is_published = published
+        review.save(update_fields=["is_published", "updated_at"])
+        refresh_provider_rating(review.provider_id)
+    return review
+
+
 def reply_to_review(review: Review, user: User, reply: str) -> Review:
     """Publish or replace the professional's reply to a review of them."""
     if review.provider.user_id != user.pk:

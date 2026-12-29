@@ -685,6 +685,104 @@
         "title": "BookingListOut",
         "type": "object"
       },
+      "BookingStatus": {
+        "description": "Lifecycle of a booking: pending, awaiting payment, confirmed, in progress, completed, or one\nof the end states.",
+        "enum": [
+          "pending",
+          "awaiting_payment",
+          "confirmed",
+          "in_progress",
+          "completed",
+          "disputed",
+          "cancelled",
+          "declined",
+          "expired",
+          "refunded"
+        ],
+        "title": "BookingStatus",
+        "type": "string"
+      },
+      "CategoryIn": {
+        "properties": {
+          "consultation_price_max": {
+            "default": 20000,
+            "description": "Centimes",
+            "maximum": 10000000,
+            "minimum": 0,
+            "title": "Consultation Price Max",
+            "type": "integer"
+          },
+          "description_ar": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Description Ar",
+            "type": "string"
+          },
+          "description_en": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Description En",
+            "type": "string"
+          },
+          "description_es": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Description Es",
+            "type": "string"
+          },
+          "description_fr": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Description Fr",
+            "type": "string"
+          },
+          "icon": {
+            "description": "Icon key understood by the clients",
+            "maxLength": 40,
+            "minLength": 2,
+            "title": "Icon",
+            "type": "string"
+          },
+          "name_ar": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name Fr",
+            "type": "string"
+          },
+          "sort_order": {
+            "default": 0,
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Sort Order",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name_fr",
+          "name_ar",
+          "icon"
+        ],
+        "title": "CategoryIn",
+        "type": "object"
+      },
       "CategoryOut": {
         "description": "A service category, in the request's language.",
         "properties": {
@@ -712,6 +810,160 @@
           "icon"
         ],
         "title": "CategoryOut",
+        "type": "object"
+      },
+      "CategoryUpdateIn": {
+        "properties": {
+          "consultation_price_max": {
+            "anyOf": [
+              {
+                "maximum": 10000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consultation Price Max"
+          },
+          "description_ar": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Ar"
+          },
+          "description_en": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description En"
+          },
+          "description_es": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Es"
+          },
+          "description_fr": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Fr"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
+          },
+          "name_es": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Es"
+          },
+          "name_fr": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Fr"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          }
+        },
+        "title": "CategoryUpdateIn",
         "type": "object"
       },
       "CheckoutOut": {
@@ -742,6 +994,58 @@
         "title": "CheckoutOut",
         "type": "object"
       },
+      "CityIn": {
+        "properties": {
+          "country": {
+            "default": "MA",
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "name_ar": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name Fr",
+            "type": "string"
+          },
+          "sort_order": {
+            "default": 0,
+            "maximum": 1000,
+            "minimum": 0,
+            "title": "Sort Order",
+            "type": "integer"
+          },
+          "timezone": {
+            "default": "Africa/Casablanca",
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name_fr",
+          "name_ar"
+        ],
+        "title": "CityIn",
+        "type": "object"
+      },
       "CityOut": {
         "description": "A city the platform serves.",
         "properties": {
@@ -769,6 +1073,97 @@
           "timezone"
         ],
         "title": "CityOut",
+        "type": "object"
+      },
+      "CityUpdateIn": {
+        "properties": {
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
+          },
+          "name_es": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Es"
+          },
+          "name_fr": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Fr"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timezone"
+          }
+        },
+        "title": "CityUpdateIn",
         "type": "object"
       },
       "CompleteIn": {
@@ -964,6 +1359,40 @@
           "profile_checklist"
         ],
         "title": "DashboardOut",
+        "type": "object"
+      },
+      "DayOut": {
+        "properties": {
+          "accounts": {
+            "title": "Accounts",
+            "type": "integer"
+          },
+          "bookings": {
+            "title": "Bookings",
+            "type": "integer"
+          },
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "gross_volume": {
+            "title": "Gross Volume",
+            "type": "integer"
+          },
+          "platform_revenue": {
+            "title": "Platform Revenue",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "bookings",
+          "accounts",
+          "gross_volume",
+          "platform_revenue"
+        ],
+        "title": "DayOut",
         "type": "object"
       },
       "DeviceIn": {
@@ -1205,6 +1634,73 @@
         "title": "DistrictOut",
         "type": "object"
       },
+      "DistrictUpdateIn": {
+        "properties": {
+          "is_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Active"
+          },
+          "name_ar": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Ar"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
+          },
+          "name_es": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Es"
+          },
+          "name_fr": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Fr"
+          }
+        },
+        "title": "DistrictUpdateIn",
+        "type": "object"
+      },
       "EarningOut": {
         "properties": {
           "amount": {
@@ -1395,6 +1891,310 @@
           "created_at"
         ],
         "title": "EventOut",
+        "type": "object"
+      },
+      "FeePolicyIn": {
+        "description": "A whole fee policy: whatever is left out takes its default. Amounts are in centimes.",
+        "properties": {
+          "booking_kind": {
+            "default": "",
+            "enum": [
+              "",
+              "consultation",
+              "service"
+            ],
+            "title": "Booking Kind",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Category slug; every category when empty",
+            "title": "Category"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City slug; every city when empty",
+            "title": "City"
+          },
+          "customer_fee_fixed": {
+            "default": 0,
+            "maximum": 10000000,
+            "minimum": 0,
+            "title": "Customer Fee Fixed",
+            "type": "integer"
+          },
+          "customer_fee_max": {
+            "anyOf": [
+              {
+                "maximum": 10000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Fee Max"
+          },
+          "customer_fee_min": {
+            "default": 0,
+            "maximum": 10000000,
+            "minimum": 0,
+            "title": "Customer Fee Min",
+            "type": "integer"
+          },
+          "customer_fee_percent": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Customer Fee Percent"
+          },
+          "dispute_window_hours": {
+            "default": 48,
+            "maximum": 720,
+            "minimum": 1,
+            "title": "Dispute Window Hours",
+            "type": "integer"
+          },
+          "free_cancellation_hours": {
+            "default": 24,
+            "maximum": 720,
+            "minimum": 0,
+            "title": "Free Cancellation Hours",
+            "type": "integer"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "late_cancellation_provider_percent": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "20",
+            "title": "Late Cancellation Provider Percent"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "priority": {
+            "default": 0,
+            "maximum": 1000,
+            "minimum": -1000,
+            "title": "Priority",
+            "type": "integer"
+          },
+          "provider_commission_fixed": {
+            "default": 0,
+            "maximum": 10000000,
+            "minimum": 0,
+            "title": "Provider Commission Fixed",
+            "type": "integer"
+          },
+          "provider_commission_percent": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Provider Commission Percent"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FeePolicyIn",
+        "type": "object"
+      },
+      "FeePolicyOut": {
+        "properties": {
+          "booking_kind": {
+            "title": "Booking Kind",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "customer_fee_fixed": {
+            "title": "Customer Fee Fixed",
+            "type": "integer"
+          },
+          "customer_fee_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Fee Max"
+          },
+          "customer_fee_min": {
+            "title": "Customer Fee Min",
+            "type": "integer"
+          },
+          "customer_fee_percent": {
+            "title": "Customer Fee Percent",
+            "type": "string"
+          },
+          "dispute_window_hours": {
+            "title": "Dispute Window Hours",
+            "type": "integer"
+          },
+          "free_cancellation_hours": {
+            "title": "Free Cancellation Hours",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "late_cancellation_provider_percent": {
+            "title": "Late Cancellation Provider Percent",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "integer"
+          },
+          "provider_commission_fixed": {
+            "title": "Provider Commission Fixed",
+            "type": "integer"
+          },
+          "provider_commission_percent": {
+            "title": "Provider Commission Percent",
+            "type": "string"
+          },
+          "valid_from": {
+            "format": "date-time",
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "is_active",
+          "priority",
+          "city",
+          "category",
+          "booking_kind",
+          "valid_from",
+          "valid_until",
+          "customer_fee_percent",
+          "customer_fee_fixed",
+          "customer_fee_min",
+          "customer_fee_max",
+          "provider_commission_percent",
+          "provider_commission_fixed",
+          "free_cancellation_hours",
+          "late_cancellation_provider_percent",
+          "dispute_window_hours"
+        ],
+        "title": "FeePolicyOut",
         "type": "object"
       },
       "FeesOut": {
@@ -1727,6 +2527,41 @@
         "title": "MessagesQuery",
         "type": "object"
       },
+      "NamesIn": {
+        "description": "Names in the four languages. English and Spanish fall back to French.",
+        "properties": {
+          "name_ar": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name Fr",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name_fr",
+          "name_ar"
+        ],
+        "title": "NamesIn",
+        "type": "object"
+      },
       "NoteIn": {
         "description": "Optional note attached to an action.",
         "properties": {
@@ -1972,6 +2807,48 @@
         "title": "PagedReviewPublicOut",
         "type": "object"
       },
+      "PagedStaffActionOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StaffActionOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedStaffActionOut",
+        "type": "object"
+      },
+      "PagedStaffBookingOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StaffBookingOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedStaffBookingOut",
+        "type": "object"
+      },
       "PagedStaffPayoutOut": {
         "properties": {
           "count": {
@@ -2012,6 +2889,48 @@
           "count"
         ],
         "title": "PagedStaffProviderOut",
+        "type": "object"
+      },
+      "PagedStaffRefundOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StaffRefundOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedStaffRefundOut",
+        "type": "object"
+      },
+      "PagedStaffUserOut": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StaffUserOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedStaffUserOut",
         "type": "object"
       },
       "PartyOut": {
@@ -3321,6 +4240,16 @@
         "title": "RefreshIn",
         "type": "object"
       },
+      "RefundStatus": {
+        "description": "State of a refund at the gateway.",
+        "enum": [
+          "succeeded",
+          "manual_required",
+          "failed"
+        ],
+        "title": "RefundStatus",
+        "type": "string"
+      },
       "RegisterIn": {
         "properties": {
           "email": {
@@ -3402,6 +4331,41 @@
           "resolution"
         ],
         "title": "ResolveIn",
+        "type": "object"
+      },
+      "ReviewFilters": {
+        "properties": {
+          "max_rating": {
+            "anyOf": [
+              {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Rating"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published"
+          },
+          "q": {
+            "default": "",
+            "title": "Q",
+            "type": "string"
+          }
+        },
+        "title": "ReviewFilters",
         "type": "object"
       },
       "ReviewIn": {
@@ -3783,6 +4747,754 @@
         "title": "SlotDayOut",
         "type": "object"
       },
+      "StaffActionOut": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor": {
+            "title": "Actor",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "actor",
+          "action",
+          "target",
+          "note"
+        ],
+        "title": "StaffActionOut",
+        "type": "object"
+      },
+      "StaffBookingDetailOut": {
+        "properties": {
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "address_details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Details"
+          },
+          "address_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address Line"
+          },
+          "can_cancel": {
+            "title": "Can Cancel",
+            "type": "boolean"
+          },
+          "cancellation_reason": {
+            "title": "Cancellation Reason",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryOut"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "consultation_mode": {
+            "title": "Consultation Mode",
+            "type": "string"
+          },
+          "consultation_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consultation Reference"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "counterpart": {
+            "$ref": "#/components/schemas/PartyOut"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/StaffPersonOut"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "dispute_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispute Id"
+          },
+          "district": {
+            "$ref": "#/components/schemas/DistrictOut"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventOut"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "fees": {
+            "$ref": "#/components/schemas/FeesOut"
+          },
+          "follow_up_references": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Follow Up References",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "payment_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Status"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/StaffPaymentOut"
+            },
+            "title": "Payments",
+            "type": "array"
+          },
+          "pricing_unit": {
+            "title": "Pricing Unit",
+            "type": "string"
+          },
+          "professional": {
+            "$ref": "#/components/schemas/StaffPersonOut"
+          },
+          "provider_earning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProviderEarningOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider_note": {
+            "title": "Provider Note",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteOut"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "release_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release At"
+          },
+          "review_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Id"
+          },
+          "scheduled_end": {
+            "format": "date-time",
+            "title": "Scheduled End",
+            "type": "string"
+          },
+          "scheduled_start": {
+            "format": "date-time",
+            "title": "Scheduled Start",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "total_amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Amount"
+          },
+          "viewer_role": {
+            "enum": [
+              "customer",
+              "provider",
+              "staff"
+            ],
+            "title": "Viewer Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "kind",
+          "status",
+          "title",
+          "category",
+          "scheduled_start",
+          "scheduled_end",
+          "district",
+          "counterpart",
+          "total_amount",
+          "expires_at",
+          "created_at",
+          "viewer_role",
+          "pricing_unit",
+          "quantity",
+          "consultation_mode",
+          "address_line",
+          "address_details",
+          "description",
+          "provider_note",
+          "fees",
+          "provider_earning",
+          "payment_status",
+          "cancellation_reason",
+          "completed_at",
+          "release_at",
+          "consultation_reference",
+          "follow_up_references",
+          "quotes",
+          "events",
+          "review_id",
+          "dispute_id",
+          "conversation_id",
+          "actions",
+          "customer",
+          "professional",
+          "payments",
+          "can_cancel"
+        ],
+        "title": "StaffBookingDetailOut",
+        "type": "object"
+      },
+      "StaffBookingOut": {
+        "properties": {
+          "base_amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Amount"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "city": {
+            "title": "City",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer_name": {
+            "title": "Customer Name",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "provider_name": {
+            "title": "Provider Name",
+            "type": "string"
+          },
+          "provider_slug": {
+            "title": "Provider Slug",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "scheduled_start": {
+            "format": "date-time",
+            "title": "Scheduled Start",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "kind",
+          "status",
+          "title",
+          "category",
+          "city",
+          "scheduled_start",
+          "customer_name",
+          "provider_name",
+          "provider_slug",
+          "base_amount",
+          "created_at"
+        ],
+        "title": "StaffBookingOut",
+        "type": "object"
+      },
+      "StaffCategoryOut": {
+        "properties": {
+          "consultation_price_max": {
+            "title": "Consultation Price Max",
+            "type": "integer"
+          },
+          "description_ar": {
+            "title": "Description Ar",
+            "type": "string"
+          },
+          "description_en": {
+            "title": "Description En",
+            "type": "string"
+          },
+          "description_es": {
+            "title": "Description Es",
+            "type": "string"
+          },
+          "description_fr": {
+            "title": "Description Fr",
+            "type": "string"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "In the request's language",
+            "title": "Name",
+            "type": "string"
+          },
+          "name_ar": {
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "title": "Name Fr",
+            "type": "string"
+          },
+          "professionals": {
+            "title": "Professionals",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "sort_order": {
+            "title": "Sort Order",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "name_fr",
+          "name_ar",
+          "name_en",
+          "name_es",
+          "is_active",
+          "description_fr",
+          "description_ar",
+          "description_en",
+          "description_es",
+          "icon",
+          "sort_order",
+          "consultation_price_max",
+          "professionals"
+        ],
+        "title": "StaffCategoryOut",
+        "type": "object"
+      },
+      "StaffCityDetailOut": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "district_list": {
+            "items": {
+              "$ref": "#/components/schemas/StaffDistrictOut"
+            },
+            "title": "District List",
+            "type": "array"
+          },
+          "districts": {
+            "title": "Districts",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "In the request's language",
+            "title": "Name",
+            "type": "string"
+          },
+          "name_ar": {
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "title": "Name Fr",
+            "type": "string"
+          },
+          "professionals": {
+            "title": "Professionals",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "sort_order": {
+            "title": "Sort Order",
+            "type": "integer"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "name_fr",
+          "name_ar",
+          "name_en",
+          "name_es",
+          "is_active",
+          "country",
+          "timezone",
+          "sort_order",
+          "districts",
+          "professionals",
+          "district_list"
+        ],
+        "title": "StaffCityDetailOut",
+        "type": "object"
+      },
+      "StaffCityOut": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "districts": {
+            "title": "Districts",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "In the request's language",
+            "title": "Name",
+            "type": "string"
+          },
+          "name_ar": {
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "title": "Name Fr",
+            "type": "string"
+          },
+          "professionals": {
+            "title": "Professionals",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "sort_order": {
+            "title": "Sort Order",
+            "type": "integer"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "name_fr",
+          "name_ar",
+          "name_en",
+          "name_es",
+          "is_active",
+          "country",
+          "timezone",
+          "sort_order",
+          "districts",
+          "professionals"
+        ],
+        "title": "StaffCityOut",
+        "type": "object"
+      },
+      "StaffDistrictOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "In the request's language",
+            "title": "Name",
+            "type": "string"
+          },
+          "name_ar": {
+            "title": "Name Ar",
+            "type": "string"
+          },
+          "name_en": {
+            "title": "Name En",
+            "type": "string"
+          },
+          "name_es": {
+            "title": "Name Es",
+            "type": "string"
+          },
+          "name_fr": {
+            "title": "Name Fr",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "name_fr",
+          "name_ar",
+          "name_en",
+          "name_es",
+          "is_active",
+          "id"
+        ],
+        "title": "StaffDistrictOut",
+        "type": "object"
+      },
+      "StaffPaymentOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "gateway": {
+            "title": "Gateway",
+            "type": "string"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "refunded_amount": {
+            "title": "Refunded Amount",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reference",
+          "gateway",
+          "status",
+          "total_amount",
+          "refunded_amount",
+          "paid_at",
+          "created_at"
+        ],
+        "title": "StaffPaymentOut",
+        "type": "object"
+      },
       "StaffPayoutOut": {
         "properties": {
           "account_holder": {
@@ -3848,6 +5560,29 @@
           "created_at"
         ],
         "title": "StaffPayoutOut",
+        "type": "object"
+      },
+      "StaffPersonOut": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "phone"
+        ],
+        "title": "StaffPersonOut",
         "type": "object"
       },
       "StaffProviderOut": {
@@ -3922,6 +5657,184 @@
         "title": "StaffProviderOut",
         "type": "object"
       },
+      "StaffRefundOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "booking_reference": {
+            "title": "Booking Reference",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer_name": {
+            "title": "Customer Name",
+            "type": "string"
+          },
+          "gateway": {
+            "title": "Gateway",
+            "type": "string"
+          },
+          "gateway_reference": {
+            "title": "Gateway Reference",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "payment_reference": {
+            "title": "Payment Reference",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "booking_reference",
+          "customer_name",
+          "payment_reference",
+          "gateway",
+          "amount",
+          "reason",
+          "status",
+          "gateway_reference",
+          "created_at"
+        ],
+        "title": "StaffRefundOut",
+        "type": "object"
+      },
+      "StaffUserOut": {
+        "properties": {
+          "bookings": {
+            "description": "Bookings made as a customer",
+            "title": "Bookings",
+            "type": "integer"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "date_joined": {
+            "format": "date-time",
+            "title": "Date Joined",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "last_login": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Login"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "preferred_language": {
+            "title": "Preferred Language",
+            "type": "string"
+          },
+          "provider_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Name"
+          },
+          "provider_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Slug"
+          },
+          "provider_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Status"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "full_name",
+          "email",
+          "phone",
+          "city",
+          "preferred_language",
+          "roles",
+          "is_active",
+          "bookings",
+          "provider_slug",
+          "provider_name",
+          "provider_status",
+          "date_joined",
+          "last_login"
+        ],
+        "title": "StaffUserOut",
+        "type": "object"
+      },
       "StartIn": {
         "properties": {
           "body": {
@@ -3945,6 +5858,14 @@
       },
       "StatsOut": {
         "properties": {
+          "accounts": {
+            "title": "Accounts",
+            "type": "integer"
+          },
+          "accounts_last_30_days": {
+            "title": "Accounts Last 30 Days",
+            "type": "integer"
+          },
           "bookings_last_30_days": {
             "title": "Bookings Last 30 Days",
             "type": "integer"
@@ -3980,6 +5901,10 @@
           "providers_pending": {
             "title": "Providers Pending",
             "type": "integer"
+          },
+          "refunds_to_process": {
+            "title": "Refunds To Process",
+            "type": "integer"
           }
         },
         "required": [
@@ -3991,7 +5916,10 @@
           "platform_revenue_last_30_days",
           "open_disputes",
           "payouts_requested",
-          "payouts_requested_amount"
+          "payouts_requested_amount",
+          "refunds_to_process",
+          "accounts",
+          "accounts_last_30_days"
         ],
         "title": "StatsOut",
         "type": "object"
@@ -4083,6 +6011,19 @@
         ],
         "title": "TokenOut",
         "type": "object"
+      },
+      "TrendIn": {
+        "properties": {
+          "days": {
+            "default": 30,
+            "maximum": 90,
+            "minimum": 7,
+            "title": "Days",
+            "type": "integer"
+          }
+        },
+        "title": "TrendIn",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -4101,7 +6042,7 @@
   "paths": {
     "/api/v1/auth/login": {
       "post": {
-        "description": "Exchange an email and password for an access token and a refresh token.",
+        "description": "Exchange an email and password for an access token and a refresh token. A suspended account\ngets ``account_suspended`` (403), and only once its password is right.",
         "operationId": "maalem_accounts_api_login",
         "parameters": [],
         "requestBody": {
@@ -7306,6 +9247,44 @@
         ]
       }
     },
+    "/api/v1/pro/profile/submit": {
+      "post": {
+        "description": "Send a rejected profile back for review, once it is corrected.",
+        "operationId": "maalem_providers_pro_api_submit_profile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderPrivateOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Send a rejected profile again",
+        "tags": [
+          "professional dashboard"
+        ]
+      }
+    },
     "/api/v1/pro/reviews": {
       "get": {
         "description": "Reviews the signed-in professional received. Paginated.",
@@ -8328,6 +10307,734 @@
         ]
       }
     },
+    "/api/v1/staff/activity": {
+      "get": {
+        "description": "What staff members did in the back office, latest first. Paginated.",
+        "operationId": "maalem_backoffice_api_activity",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedStaffActionOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "What staff did",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/bookings": {
+      "get": {
+        "description": "Every booking, latest first. ``q`` looks in references, titles and the names and emails of\nboth sides. Paginated.",
+        "operationId": "maalem_backoffice_api_list_bookings",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/BookingStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedStaffBookingOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Every booking",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/bookings/{reference}": {
+      "get": {
+        "description": "A booking with both sides' contacts, its payments and its history.",
+        "operationId": "maalem_backoffice_api_get_booking",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reference",
+            "required": true,
+            "schema": {
+              "title": "Reference",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffBookingDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Everything about a booking",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/bookings/{reference}/cancel": {
+      "post": {
+        "description": "Cancel a booking that has not started. The customer gets everything back and both sides are\ntold.",
+        "operationId": "maalem_backoffice_api_cancel_booking",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reference",
+            "required": true,
+            "schema": {
+              "title": "Reference",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffBookingDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Cancel a booking",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/categories": {
+      "get": {
+        "description": "Every service category, offered or not, with how many professionals work in it.",
+        "operationId": "maalem_backoffice_setup_api_list_categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StaffCategoryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Every category, offered or not",
+        "tags": [
+          "back office"
+        ]
+      },
+      "post": {
+        "description": "Add a service category. Professionals can choose it at once.",
+        "operationId": "maalem_backoffice_setup_api_add_category",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCategoryOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Add a category",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/categories/{slug}": {
+      "patch": {
+        "description": "Offer a category, stop offering it, or change its texts, icon or highest consultation price.",
+        "operationId": "maalem_backoffice_setup_api_update_category",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCategoryOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Offer, close or change a category",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/cities": {
+      "get": {
+        "description": "Every city, open to users or not, with how many professionals work there.",
+        "operationId": "maalem_backoffice_setup_api_list_cities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StaffCityOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Every city, open or not",
+        "tags": [
+          "back office"
+        ]
+      },
+      "post": {
+        "description": "Add a city. It opens to users later, once it has a district.",
+        "operationId": "maalem_backoffice_setup_api_add_city",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CityIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCityDetailOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Add a city",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/cities/{slug}": {
+      "get": {
+        "description": "A city with its districts, open or not.",
+        "operationId": "maalem_backoffice_setup_api_get_city",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCityDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "A city and its districts",
+        "tags": [
+          "back office"
+        ]
+      },
+      "patch": {
+        "description": "Open a city to users, close it, or change its names, place in the list or time zone.",
+        "operationId": "maalem_backoffice_setup_api_update_city",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CityUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCityDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Open, close or change a city",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/cities/{slug}/districts": {
+      "post": {
+        "description": "Add a district to a city, where customers can then ask for a visit.",
+        "operationId": "maalem_backoffice_setup_api_add_district",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NamesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCityDetailOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Add a district",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/cities/{slug}/districts/{district_id}": {
+      "patch": {
+        "description": "Open or close a district, or change its names.",
+        "operationId": "maalem_backoffice_setup_api_update_district",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "district_id",
+            "required": true,
+            "schema": {
+              "title": "District Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistrictUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffCityDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Open, close or rename a district",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
     "/api/v1/staff/disputes": {
       "get": {
         "description": "Disputes, oldest first, open ones only by default.",
@@ -8434,6 +11141,152 @@
           }
         ],
         "summary": "Resolve a dispute",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/fees": {
+      "get": {
+        "description": "Every fee policy. The most precise active one applies to a payment.",
+        "operationId": "maalem_backoffice_setup_api_list_fees",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FeePolicyOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Fee policies",
+        "tags": [
+          "back office"
+        ]
+      },
+      "post": {
+        "description": "Add a fee policy, which applies to payments from its start on.",
+        "operationId": "maalem_backoffice_setup_api_add_fee",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeePolicyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeePolicyOut"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Add a fee policy",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/fees/{policy_id}": {
+      "put": {
+        "description": "Replace the terms of a fee policy. Payments already made keep the terms they had.",
+        "operationId": "maalem_backoffice_setup_api_update_fee",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "policy_id",
+            "required": true,
+            "schema": {
+              "title": "Policy Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeePolicyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeePolicyOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Change a fee policy",
         "tags": [
           "back office"
         ]
@@ -8581,7 +11434,7 @@
     },
     "/api/v1/staff/payouts/{reference}/reject": {
       "post": {
-        "description": "Reject a payout request. Its earnings become available again.",
+        "description": "Reject a payout request. Its earnings become available again, and the note is sent to the\nprofessional.",
         "operationId": "maalem_backoffice_api_payout_reject",
         "parameters": [
           {
@@ -8639,7 +11492,7 @@
     },
     "/api/v1/staff/providers": {
       "get": {
-        "description": "Professionals with a given status, oldest first, for review by staff. Paginated.",
+        "description": "Professionals with a given status, oldest first, for review by staff. ``q`` looks in names,\nemails and phones. Paginated.",
         "operationId": "maalem_backoffice_api_list_providers",
         "parameters": [
           {
@@ -8652,9 +11505,20 @@
                 "pending",
                 "approved",
                 "suspended",
-                "rejected"
+                "rejected",
+                "all"
               ],
               "title": "Status",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
               "type": "string"
             }
           },
@@ -8770,7 +11634,7 @@
     },
     "/api/v1/staff/providers/{slug}/status": {
       "post": {
-        "description": "Reject or suspend a professional's profile.",
+        "description": "Reject or suspend a professional's profile. The note is sent to them.",
         "operationId": "maalem_backoffice_api_set_status",
         "parameters": [
           {
@@ -8897,6 +11761,262 @@
         ]
       }
     },
+    "/api/v1/staff/refunds": {
+      "get": {
+        "description": "Refunds with a given status, oldest first: by default those the gateway cannot make, which\nstaff make by hand. Paginated.",
+        "operationId": "maalem_backoffice_api_list_refunds",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "allOf": [
+                {
+                  "description": "State of a refund at the gateway.",
+                  "enum": [
+                    "succeeded",
+                    "manual_required",
+                    "failed"
+                  ],
+                  "title": "RefundStatus",
+                  "type": "string"
+                }
+              ],
+              "default": "manual_required"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedStaffRefundOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Refunds",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/refunds/{refund_id}/done": {
+      "post": {
+        "description": "Record that a refund was made at the gateway or by bank transfer. The note keeps its\nreference.",
+        "operationId": "maalem_backoffice_api_refund_done",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "refund_id",
+            "required": true,
+            "schema": {
+              "title": "Refund Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffRefundOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Confirm a refund made by hand",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/reviews": {
+      "get": {
+        "description": "Reviews, latest first, hidden ones included. ``q`` looks in the texts and names. Paginated.",
+        "operationId": "maalem_backoffice_api_list_reviews",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_rating",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 5,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Rating"
+            }
+          },
+          {
+            "in": "query",
+            "name": "published",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedReviewOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Every review",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
     "/api/v1/staff/reviews/{review_id}/publish": {
       "post": {
         "description": "Hide or show a review on the professional's profile.",
@@ -8949,7 +12069,7 @@
     },
     "/api/v1/staff/stats": {
       "get": {
-        "description": "Key figures for staff: professionals to review, bookings and revenue over 30 days, open\ndisputes and requested payouts.",
+        "description": "Key figures for staff: what waits for someone (professionals to review, open disputes,\nrequested payouts, refunds to make by hand), and accounts, bookings and revenue over 30 days.",
         "operationId": "maalem_backoffice_api_stats",
         "parameters": [],
         "responses": {
@@ -8980,6 +12100,332 @@
           }
         ],
         "summary": "Key figures",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/trend": {
+      "get": {
+        "description": "Bookings asked for, new accounts, money paid and the platform's share, one line per day up to\ntoday.",
+        "operationId": "maalem_backoffice_api_trend",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 90,
+              "minimum": 7,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DayOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Figures day by day",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/users": {
+      "get": {
+        "description": "Accounts, newest first, found by name, email or phone. ``customer`` leaves out professionals\nand staff. Paginated.",
+        "operationId": "maalem_backoffice_people_api_list_users",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "role",
+            "required": false,
+            "schema": {
+              "default": "",
+              "enum": [
+                "",
+                "customer",
+                "provider",
+                "staff"
+              ],
+              "title": "Role",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "default": "",
+              "enum": [
+                "",
+                "active",
+                "suspended"
+              ],
+              "title": "State",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedStaffUserOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Accounts",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/users/{user_id}/restore": {
+      "post": {
+        "description": "Let a suspended user sign in again.",
+        "operationId": "maalem_backoffice_people_api_restore",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffUserOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Restore a suspended account",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/users/{user_id}/staff": {
+      "post": {
+        "description": "Make someone staff, or no longer staff. Administrators only. They sign in again.",
+        "operationId": "maalem_backoffice_people_api_set_staff",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_staff",
+            "required": true,
+            "schema": {
+              "title": "Is Staff",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffUserOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Choose who is staff",
+        "tags": [
+          "back office"
+        ]
+      }
+    },
+    "/api/v1/staff/users/{user_id}/suspend": {
+      "post": {
+        "description": "Sign someone out everywhere and refuse them until they are restored. The note is sent to them.",
+        "operationId": "maalem_backoffice_people_api_suspend",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffUserOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "An error"
+          }
+        },
+        "security": [
+          {
+            "JWTAuth": []
+          }
+        ],
+        "summary": "Suspend an account",
         "tags": [
           "back office"
         ]

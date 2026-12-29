@@ -29,7 +29,7 @@ from .schemas import (
     TimeOffIn,
     TimeOffOut,
 )
-from .services import replace_availability, unique_slug, validate_rib
+from .services import replace_availability, resubmit_profile, unique_slug, validate_rib
 
 router = Router(tags=["professional dashboard"], auth=jwt_auth)
 
@@ -142,6 +142,13 @@ def update_profile(request: HttpRequest, payload: ProviderProfileUpdateIn):
             profile.categories.set(categories)
         if districts is not None:
             profile.districts.set(districts)
+    return _profile(request)
+
+
+@router.post("/profile/submit", response=ProviderPrivateOut, summary="Send a rejected profile again")
+def submit_profile(request: HttpRequest):
+    """Send a rejected profile back for review, once it is corrected."""
+    resubmit_profile(require_provider(request))
     return _profile(request)
 
 

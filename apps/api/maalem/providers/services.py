@@ -9,7 +9,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.text import slugify
 
-from maalem.core.errors import ApiError
+from maalem.core.errors import ApiError, InvalidTransition
 from maalem.core.references import random_code
 from maalem.notifications.services import notify
 
@@ -46,6 +46,25 @@ def approve_provider(profile: ProviderProfile, staff: User | None = None) -> Pro
     profile.approved_at = timezone.now()
     profile.save(update_fields=["status", "approved_at", "updated_at"])
     notify(profile.user, "provider_approved", data={"path": "/pro"})
+    return profile
+
+
+def refuse_provider(profile: ProviderProfile, status: str, note: str = "") -> ProviderProfile:
+    """Reject or suspend a professional's profile and tell them why. Customers no longer find it."""
+    if profile.status == status:
+        return profile
+    profile.status = status
+    profile.save(update_fields=["status", "updated_at"])
+    notify(profile.user, f"provider_{status}", data={"path": "/pro/profile"}, note=note)
+    return profile
+
+
+def resubmit_profile(profile: ProviderProfile) -> ProviderProfile:
+    """Send a rejected profile back to staff, once its professional has corrected it."""
+    if profile.status != ProviderStatus.REJECTED:
+        raise InvalidTransition()
+    profile.status = ProviderStatus.PENDING
+    profile.save(update_fields=["status", "updated_at"])
     return profile
 
 

@@ -115,6 +115,36 @@ TEMPLATES: dict[str, dict[str, tuple[str, str]]] = {
         "en": ("Profile approved", "Your professional profile is live. Welcome to Maalem!"),
         "es": ("Perfil aprobado", "Tu perfil profesional ya está publicado. ¡Bienvenido a Maalem!"),
     },
+    "provider_rejected": {
+        "fr": ("Profil à compléter", "Votre profil n'a pas été accepté. Corrigez-le et renvoyez-le. {note}"),
+        "ar": ("ملفك يحتاج إلى إكمال", "لم يُقبل ملفك المهني. صحّحه ثم أرسله من جديد. {note}"),
+        "en": ("Profile to complete", "Your profile wasn't accepted. Correct it and send it again. {note}"),
+        "es": ("Perfil por completar", "No hemos aceptado tu perfil. Corrígelo y envíalo de nuevo. {note}"),
+    },
+    "provider_suspended": {
+        "fr": ("Profil suspendu", "Votre profil professionnel n'est plus visible. {note}"),
+        "ar": ("تم تعليق ملفك", "ملفك المهني لم يعد ظاهرا. {note}"),
+        "en": ("Profile suspended", "Your professional profile is no longer visible. {note}"),
+        "es": ("Perfil suspendido", "Tu perfil profesional ya no es visible. {note}"),
+    },
+    "account_suspended": {
+        "fr": ("Compte suspendu", "Votre compte Maalem est suspendu. {note}"),
+        "ar": ("تم تعليق حسابك", "تم تعليق حسابك في معلم. {note}"),
+        "en": ("Account suspended", "Your Maalem account is suspended. {note}"),
+        "es": ("Cuenta suspendida", "Tu cuenta de Maalem está suspendida. {note}"),
+    },
+    "account_restored": {
+        "fr": ("Compte rétabli", "Votre compte Maalem est de nouveau ouvert. Vous pouvez vous connecter."),
+        "ar": ("تمت استعادة حسابك", "حسابك في معلم مفتوح من جديد. يمكنك تسجيل الدخول."),
+        "en": ("Account restored", "Your Maalem account is open again. You can log in."),
+        "es": ("Cuenta restablecida", "Tu cuenta de Maalem vuelve a estar abierta. Ya puedes entrar."),
+    },
+    "payout_rejected": {
+        "fr": ("Virement refusé", "Votre demande {reference} de {amount} a été refusée. {note}"),
+        "ar": ("تم رفض التحويل", "تم رفض طلب التحويل {reference} بقيمة {amount}. {note}"),
+        "en": ("Transfer refused", "Your request {reference} for {amount} was refused. {note}"),
+        "es": ("Transferencia rechazada", "Tu solicitud {reference} de {amount} se ha rechazado. {note}"),
+    },
     "payout_paid": {
         "fr": ("Virement effectué", "Votre virement {reference} de {amount} a été effectué."),
         "ar": ("تم التحويل", "تم تحويل {amount} ({reference}) إلى حسابك."),
@@ -135,7 +165,12 @@ EMAIL_KINDS = frozenset(
         "dispute_opened",
         "dispute_resolved",
         "provider_approved",
+        "provider_rejected",
+        "provider_suspended",
+        "account_suspended",
+        "account_restored",
         "payout_paid",
+        "payout_rejected",
     }
 )
 

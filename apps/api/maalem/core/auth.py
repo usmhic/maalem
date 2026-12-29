@@ -51,6 +51,16 @@ def require_provider(request: HttpRequest) -> ProviderProfile:
     return profile
 
 
+def require_admin(request: HttpRequest) -> User:
+    """Return the caller if they are an administrator (role: admin), who chooses the staff and sets
+    cities, categories and fees.
+    """
+    user = require_staff(request)
+    if not user.is_superuser:
+        raise Forbidden("Only an administrator can do this.")
+    return user
+
+
 def require_staff(request: HttpRequest) -> User:
     """Return the caller if they are back-office staff (role: staff)."""
     user = current_user(request)
