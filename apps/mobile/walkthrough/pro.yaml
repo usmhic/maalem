@@ -31,6 +31,22 @@ name: Work as a professional
 - waitForAnimationToEnd
 - takeScreenshot: 30-signed-up
 - pressKey: Enter
+- waitForAnimationToEnd
+# The iPhone may offer a password of its own, over the keyboard, and what is typed then gets lost.
+- repeat:
+    times: 3
+    while:
+      visible: 'Too short'
+    commands:
+      - tapOn:
+          text: 'Password.*'
+          index: 0
+      - waitForAnimationToEnd
+      - inputText: ${PASSWORD}
+      - waitForAnimationToEnd
+      - takeScreenshot: 30-typed-again
+      - pressKey: Enter
+      - waitForAnimationToEnd
 - runFlow:
     file: signed-in.yaml
     env:
