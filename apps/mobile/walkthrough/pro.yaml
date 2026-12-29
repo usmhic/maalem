@@ -17,7 +17,8 @@ name: Work as a professional
 - takeScreenshot: 30-sign-up
 - tapOn: 'First and last name'
 - inputText: 'Rachid Bennis'
-- tapOn: 'Email'
+# The keyboard may cover the next field: its own key goes there.
+- pressKey: Enter
 - inputText: 'rachid.bennis@demo.maalem.ma'
 - scrollUntilVisible:
     element: 'Password.*'

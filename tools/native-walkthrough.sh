@@ -29,7 +29,7 @@ walk() { # name, file, extra options of maestro
 # A simulator that has just started keeps the Mac busy for minutes, and then no app answers a tap in time.
 settle() {
   [ "$(uname)" = Linux ] && return
-  for _ in $(seq 20); do
+  for _ in $(seq 40); do
     load=$(sysctl -n vm.loadavg | awk '{ print int($2) }')
     [ "$load" -lt 8 ] && break
     sleep 15
@@ -39,6 +39,9 @@ settle() {
 # Maestro can miss its first launch while a phone that just started is still busy, so it warms up first.
 printf 'appId: ma.maalem.app\n---\n- launchApp\n' > warm-up.yaml
 settle
+# The first time someone types, the iPhone explains its keyboard, over the form.
+[ "$(uname)" = Linux ] ||
+  xcrun simctl spawn "$DEVICE" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 for try in 1 2 3; do
   walk "warm-up-$try" warm-up.yaml && break
   sleep 15

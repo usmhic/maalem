@@ -14,7 +14,11 @@ uv run python manage.py migrate --noinput > /dev/null
 uv run python manage.py seed_demo --password "$SEED_DEMO_PASSWORD" > /dev/null
 nohup uv run python manage.py runserver --noreload 0.0.0.0:8000 > "$RUNNER_TEMP/api.log" 2>&1 &
 for _ in $(seq 40); do
-  curl --silent --fail http://localhost:8000/health/ && exit 0
+  # The first real answer is the slowest: better now than in the app.
+  curl --silent --fail http://localhost:8000/health/ && {
+    curl --silent --output /dev/null http://localhost:8000/api/v1/providers
+    exit 0
+  }
   sleep 1
 done
 cat "$RUNNER_TEMP/api.log"

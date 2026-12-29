@@ -10,6 +10,16 @@ name: Book a professional
     timeout: 60000
 - takeScreenshot: 00-welcome
 - tapOn: '.*I need a pro.*'
+# On a busy Mac the first answer can take longer than the app waits. It then says so, and a person tries again.
+- extendedWaitUntil:
+    visible: '.*Plumbing.*|Try again'
+    timeout: 60000
+- runFlow:
+    when:
+      visible: 'Try again'
+    commands:
+      - takeScreenshot: 01-too-slow
+      - tapOn: 'Try again'
 - extendedWaitUntil:
     visible: '.*Plumbing.*'
     timeout: 60000
