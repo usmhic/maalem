@@ -24,29 +24,20 @@ name: Work as a professional
     element: 'Password.*'
     centerElement: true
     timeout: 60000
-- tapOn:
-    text: 'Password.*'
-    index: 0
-- inputText: ${PASSWORD}
-- waitForAnimationToEnd
-- takeScreenshot: 30-signed-up
-- pressKey: Enter
-- waitForAnimationToEnd
-# The iPhone may offer a password of its own, over the keyboard, and what is typed then gets lost.
-- repeat:
-    times: 3
-    while:
-      visible: 'Too short'
-    commands:
-      - tapOn:
-          text: 'Password.*'
-          index: 0
-      - waitForAnimationToEnd
-      - inputText: ${PASSWORD}
-      - waitForAnimationToEnd
-      - takeScreenshot: 30-typed-again
-      - pressKey: Enter
-      - waitForAnimationToEnd
+# A password that is too short first, then a good one.
+- runFlow:
+    file: new-password.yaml
+    env:
+      NAME: 30-short
+      TEXT: short
+- extendedWaitUntil:
+    visible: 'Too short'
+    timeout: 60000
+- runFlow:
+    file: new-password.yaml
+    env:
+      NAME: 30-signed-up
+      TEXT: ${PASSWORD}
 - runFlow:
     file: signed-in.yaml
     env:

@@ -47,12 +47,16 @@ for try in 1 2 3; do
   sleep 15
 done
 failed=0
+asked() { [[ " ${WALKS:-book arabic pro sizes} " == *" $1 "* ]]; }
 for name in book arabic pro; do
+  asked "$name" || continue
   walk "$name" "../apps/mobile/walkthrough/$name.yaml" --env PASSWORD="$SEED_DEMO_PASSWORD" || failed=1
 done
 # The same screens on other sizes: a small phone, a phone on its side, and a tablet both ways up.
 sizes=../apps/mobile/walkthrough/sizes.yaml
-if [ "$(uname)" = Linux ]; then
+if ! asked sizes; then
+  echo 'Not on other sizes this time.'
+elif [ "$(uname)" = Linux ]; then
   size() { # name, pixels, density, night
     adb shell wm size "$2" && adb shell wm density "$3" && adb shell cmd uimode night "$4" && sleep 5
     walk "$1" $sizes --env NAME="$1" --env ORIENTATION= || failed=1
