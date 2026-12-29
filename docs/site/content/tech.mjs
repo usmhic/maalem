@@ -114,6 +114,11 @@ export default {
           'Work that touches everyone deserves a wide screen, and the phone app stays small. The API checks every change and writes down who made it.',
           'Staff away from a desk use the browser of their phone.',
         ],
+        [
+          'A suspension counts at once',
+          'The API looks the account up on each request, so a token that is still valid opens nothing once its owner is suspended.',
+          'One more short query per request.',
+        ],
       ],
     },
     stack: {
