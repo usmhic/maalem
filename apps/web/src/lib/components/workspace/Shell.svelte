@@ -194,10 +194,10 @@
 		background: rgb(255 255 255 / 8%);
 		color: #fff;
 	}
-	[dir='rtl'] .logout :global(svg) {
+	:global([dir='rtl']) .logout :global(svg) {
 		transform: scaleX(-1);
 	}
-	:is(header, .skip) :focus-visible {
+	header :focus-visible {
 		outline-color: var(--rule-400);
 	}
 	main > :global(.page) {
