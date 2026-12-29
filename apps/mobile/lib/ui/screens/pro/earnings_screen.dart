@@ -6,6 +6,7 @@ import '../../../format.dart';
 import '../../../state/scope.dart';
 import '../../../theme.dart';
 import '../../l10n.dart';
+import '../../layout.dart';
 import '../../widgets/common.dart';
 
 /// Balances, payout requests and the earning of each job.
@@ -40,7 +41,9 @@ class _EarningsScreenState extends State<EarningsScreen> {
 
   Future<void> _reload() async {
     final next = _load();
-    setState(() => _data = next);
+    setState(() {
+      _data = next;
+    });
     await next;
   }
 
@@ -94,7 +97,12 @@ class _EarningsScreenState extends State<EarningsScreen> {
               ),
               const SizedBox(height: 12),
               FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Brand.blue900),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Brand.blue900,
+                  disabledBackgroundColor: Colors.white24,
+                  disabledForegroundColor: Colors.white,
+                ),
                 onPressed: canRequest ? () => _requestPayout(summary) : null,
                 child: Text(l.proRequestPayout),
               ),
@@ -115,31 +123,36 @@ class _EarningsScreenState extends State<EarningsScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            for (final (label, amount) in [
-              (l.proHeld, summary.held),
-              (l.proPayoutPending, summary.payoutPending),
-              (l.proPaidOut, summary.paidOut),
-            ])
-              Expanded(
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(label, style: TextStyle(color: muted, fontSize: 12), maxLines: 2),
-                        FittedBox(
-                          child: Text(Fmt.mad(amount, lang), style: const TextStyle(fontWeight: FontWeight.w700)),
-                        ),
-                      ],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Layout.gap,
+            children: [
+              for (final (label, amount) in [
+                (l.proHeld, summary.held),
+                (l.proPayoutPending, summary.payoutPending),
+                (l.proPaidOut, summary.paidOut),
+              ])
+                Expanded(
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(label, style: TextStyle(color: muted, fontSize: 12), maxLines: 2),
+                          FittedBox(
+                            child: Text(Fmt.mad(amount, lang), style: const TextStyle(fontWeight: FontWeight.w700)),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
+        const SizedBox(height: 20),
         Section(
           title: l.proPayouts,
           child: payouts.items.isEmpty

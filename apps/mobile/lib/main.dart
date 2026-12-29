@@ -10,6 +10,7 @@ import 'config.dart';
 import 'format.dart';
 import 'state/language.dart';
 import 'state/session.dart';
+import 'state/view.dart';
 
 /// Starts the app: loads date formats, the saved language and the saved session, then shows
 /// the first screen while the session is restored.
@@ -20,7 +21,8 @@ Future<void> main() async {
   final api = MaalemApi(ApiClient(baseUrl: checkedAddress(AppConfig.apiUrl), tokens: SecureTokenStore()));
   final language = await LanguageController.load();
   final session = Session(api);
+  final view = await ViewController.load(session);
 
-  runApp(MaalemApp(api: api, session: session, language: language));
+  runApp(MaalemApp(api: api, session: session, language: language, view: view));
   await session.restore();
 }

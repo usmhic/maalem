@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../state/scope.dart';
 import '../../l10n.dart';
+import '../../paths.dart';
 import '../../widgets/common.dart';
 import 'auth_scaffold.dart';
 
@@ -32,9 +33,10 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
+    final router = GoRouter.of(context);
     try {
       await context.session.login(_email.text.trim(), _password.text);
-      if (mounted) context.go(destinationAfterSignIn(widget.next));
+      router.go(destinationAfterSignIn(widget.next));
     } on Exception catch (e) {
       if (mounted) showMessage(context, errorMessage(context.l, e), error: true);
     } finally {
@@ -71,6 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: l.authPassword,
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
+                    tooltip: _obscure ? l.appShowPassword : l.appHidePassword,
                     onPressed: () => setState(() => _obscure = !_obscure),
                     icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                   ),
@@ -82,9 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 8),
               TextButton(onPressed: () => context.push('/forgot-password'), child: Text(l.authForgot)),
               TextButton(
-                onPressed: () => context.pushReplacement(
-                  widget.next == null ? '/register' : '/register?next=${Uri.encodeComponent(widget.next!)}',
-                ),
+                onPressed: () => context.pushReplacement(registerPath(widget.next)),
                 child: Text(l.authNoAccount),
               ),
             ],

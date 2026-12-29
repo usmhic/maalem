@@ -78,6 +78,7 @@ def main(base: str) -> None:
 
     pro = login(base, "youssef.plombier@demo.maalem.ma")
     save("me_provider", call(base, "/me", pro))
+    save("pro_conversations", call(base, "/conversations", pro))
     save("pro_dashboard", call(base, "/pro/dashboard", pro))
     save("pro_profile", call(base, "/pro/profile", pro))
     pro_bookings = call(base, "/pro/bookings?scope=active", pro)

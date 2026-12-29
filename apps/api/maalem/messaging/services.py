@@ -26,10 +26,13 @@ def get_or_create_conversation(customer: User, provider: ProviderProfile) -> Con
     return conversation
 
 
-def conversations_for(user: User) -> QuerySet[Conversation]:
-    """Conversations of a user with the number of unread messages annotated."""
+def conversations_for(user: User, role: str | None = None) -> QuerySet[Conversation]:
+    """Conversations of a user with the number of unread messages annotated. A professional who also
+    books others has two sides: ``role`` (``customer`` or ``provider``) keeps one of them.
+    """
+    sides = {"customer": Q(customer=user), "provider": Q(provider__user=user)}
     return (
-        Conversation.objects.filter(Q(customer=user) | Q(provider__user=user))
+        Conversation.objects.filter(sides[role] if role else sides["customer"] | sides["provider"])
         .select_related("customer", "provider__user")
         .annotate(
             unread_count=Count(
@@ -46,9 +49,9 @@ def conversations_for(user: User) -> QuerySet[Conversation]:
     )
 
 
-def unread_total(user: User) -> int:
-    """Number of unread messages across all of a user's conversations."""
-    return sum(getattr(c, "unread_count", 0) for c in conversations_for(user))
+def unread_total(user: User, role: str | None = None) -> int:
+    """Number of unread messages across a user's conversations, on one side or both."""
+    return sum(getattr(c, "unread_count", 0) for c in conversations_for(user, role))
 
 
 def require_participant(conversation: Conversation, user: User) -> None:

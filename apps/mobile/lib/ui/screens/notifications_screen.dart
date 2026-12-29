@@ -1,10 +1,10 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/models.dart';
 import '../../format.dart';
 import '../../state/scope.dart';
 import '../l10n.dart';
+import '../tabs.dart';
 import '../widgets/common.dart';
 import '../widgets/paged_list.dart';
 
@@ -36,7 +36,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
     if (!mounted) return;
     final path = _pathOf(n);
-    if (path != null) await context.push(path);
+    if (path != null) await context.open(path);
     await _list.currentState?.reload();
   }
 

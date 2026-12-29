@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "viewer_role": "provider",
+    "counterpart_name": "Amina Customer",
+    "counterpart_avatar_url": null,
+    "provider_slug": "youssef-plomberie",
+    "last_message": "Bien sûr, je prendrai le kit de réparation. Dites-moi quand.",
+    "last_message_at": "2026-12-22T22:03:42.039Z",
+    "unread_count": 0
+  },
+  {
+    "id": 4,
+    "viewer_role": "provider",
+    "counterpart_name": "Omar Client",
+    "counterpart_avatar_url": null,
+    "provider_slug": "youssef-plomberie",
+    "last_message": null,
+    "last_message_at": null,
+    "unread_count": 0
+  }
+]

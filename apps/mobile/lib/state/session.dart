@@ -57,6 +57,7 @@ class Session extends ChangeNotifier {
     required String password,
     required String phone,
     required String language,
+    String? city,
   }) async {
     _user = await api.register(
       fullName: fullName.trim(),
@@ -64,6 +65,7 @@ class Session extends ChangeNotifier {
       password: password,
       phone: phone.trim(),
       language: language,
+      city: city,
     );
     notifyListeners();
   }

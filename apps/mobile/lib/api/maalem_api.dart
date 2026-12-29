@@ -21,6 +21,7 @@ class MaalemApi {
     required String password,
     String phone = '',
     String language = 'fr',
+    String? city,
   }) async {
     final data = await client.post(
       '/auth/register',
@@ -30,6 +31,7 @@ class MaalemApi {
         'password': password,
         'phone': phone,
         'preferred_language': language,
+        'city': ?city,
       },
     ) as Json;
     return _session(data);
@@ -204,7 +206,11 @@ class MaalemApi {
 
   Future<void> markConversationRead(int conversationId) => client.post('/conversations/$conversationId/read');
 
-  Future<int> unreadMessages() async => ((await client.get('/conversations/unread-count') as Json)['unread'] as int);
+  /// Unread messages of the user as a customer, or as a professional.
+  Future<int> unreadMessages({required bool asProvider}) async {
+    final query = {'role': asProvider ? 'provider' : 'customer'};
+    return (await client.get('/conversations/unread-count', query: query) as Json)['unread'] as int;
+  }
 
   // --- Notifications -------------------------------------------------------------------
 
@@ -226,6 +232,9 @@ class MaalemApi {
   Future<Dashboard> dashboard() async => Dashboard.fromJson(await client.get('/pro/dashboard') as Json);
 
   Future<ProviderDetail> myProfile() async => ProviderDetail.fromJson(await client.get('/pro/profile') as Json);
+
+  /// Send a refused profile to the team again.
+  Future<void> submitProfile() => client.post('/pro/profile/submit');
 
   Future<ProviderDetail> createProfile(Json profile) async =>
       ProviderDetail.fromJson(await client.post('/pro/profile', body: profile) as Json);

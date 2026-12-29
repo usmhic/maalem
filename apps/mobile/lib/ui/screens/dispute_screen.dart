@@ -37,7 +37,9 @@ class _DisputeScreenState extends State<DisputeScreen> {
 
   Future<void> _reload() async {
     final next = context.api.dispute(widget.id);
-    setState(() => _dispute = next);
+    setState(() {
+      _dispute = next;
+    });
     await next;
   }
 

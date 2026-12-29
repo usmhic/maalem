@@ -2,10 +2,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/models.dart';
-import '../../state/language.dart';
 import '../../state/scope.dart';
+import '../../state/view.dart';
 import '../l10n.dart';
+import '../paths.dart';
 import '../widgets/common.dart';
+import '../widgets/language_picker.dart';
 import '../widgets/sign_in_prompt.dart';
 
 /// Profile, language, password and session settings.
@@ -26,7 +28,7 @@ class AccountScreen extends StatelessWidget {
               child: ListView(
                 children: [
                   SignInPrompt(message: l.appSignInToAccount, next: '/account', icon: Icons.person_outline),
-                  const Padding(padding: EdgeInsets.all(16), child: _LanguagePicker()),
+                  const Padding(padding: EdgeInsets.all(16), child: LanguagePicker()),
                 ],
               ),
             );
@@ -97,21 +99,7 @@ class _SignedIn extends StatelessWidget {
                 onTap: () => context.push('/notifications'),
               ),
               const Divider(height: 1),
-              if (user.isProvider)
-                ListTile(
-                  leading: const Icon(Icons.work_outline),
-                  title: Text(l.navPro),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.go('/pro'),
-                )
-              else
-                ListTile(
-                  leading: const Icon(Icons.handyman_outlined),
-                  title: Text(l.homeBecomePro),
-                  subtitle: Text(l.homeBecomeProText),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/pro/onboarding'),
-                ),
+              _OtherSide(user: user),
             ],
           ),
         ),
@@ -120,7 +108,7 @@ class _SignedIn extends StatelessWidget {
           title: l.accountProfile,
           child: _ProfileForm(user: user),
         ),
-        Section(title: l.accountLanguage, child: const _LanguagePicker()),
+        Section(title: l.accountLanguage, child: const LanguagePicker()),
         Section(title: l.accountPassword, child: const _PasswordForm()),
         const SizedBox(height: 8),
         OutlinedButton.icon(
@@ -148,6 +136,55 @@ class _SignedIn extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The way to the other version of the app: customers become professionals, and professionals look for one.
+class _OtherSide extends StatelessWidget {
+  const _OtherSide({required this.user});
+
+  final Me user;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final view = context.view;
+    final router = GoRouter.of(context);
+    final (icon, title, text, go) = switch (view.current) {
+      AppView.pro => (
+        Icons.search,
+        l.navSearch,
+        l.appSeeAsCustomerText,
+        () async {
+          await view.showCustomer();
+          router.go('/');
+        },
+      ),
+      _ when user.isProvider => (
+        Icons.work_outline,
+        l.navPro,
+        l.appBackToProText,
+        () async {
+          await view.showPro();
+          router.go('/pro');
+        },
+      ),
+      _ => (
+        Icons.handyman_outlined,
+        l.homeBecomePro,
+        l.homeBecomeProText,
+        () async {
+          await router.push(onboardingPath);
+        },
+      ),
+    };
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(text),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: go,
     );
   }
 }
@@ -210,35 +247,6 @@ class _ProfileFormState extends State<_ProfileForm> {
   }
 }
 
-class _LanguagePicker extends StatelessWidget {
-  const _LanguagePicker();
-
-  Future<void> _set(BuildContext context, String code) async {
-    final language = context.language;
-    final session = context.session;
-    final api = context.api;
-    await language.set(code);
-    // Notifications and emails follow the saved language too.
-    if (session.isSignedIn) {
-      try {
-        session.update(await api.updateMe(language: code));
-      } on Exception {
-        // The app language changed; the server copy can catch up later.
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Segments<String>(
-      options: {for (final code in LanguageController.supported) code: LanguageController.names[code]!},
-      // From the texts on screen, so the choice moves when they change.
-      value: context.lang,
-      onChanged: (code) => _set(context, code),
-    );
-  }
-}
-
 class _PasswordForm extends StatefulWidget {
   const _PasswordForm();
 
@@ -289,7 +297,11 @@ class _PasswordFormState extends State<_PasswordForm> {
           controller: _next,
           obscureText: true,
           autofillHints: const [AutofillHints.newPassword],
-          decoration: InputDecoration(labelText: l.accountNewPassword, helperText: l.authPasswordHint),
+          decoration: InputDecoration(
+            labelText: l.accountNewPassword,
+            helperText: l.authPasswordHint,
+            helperMaxLines: 2,
+          ),
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),

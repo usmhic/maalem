@@ -42,6 +42,7 @@ First public version.
 
 ### Fixed
 
+- Mobile: the button to ask for a transfer can be read when it is not available yet.
 - Mobile: a server in trouble while a session is renewed no longer signs people out, and an answer that stalls
   halfway is given up like one that never came.
 - Mobile: when the answer to a booking request gets lost on a bad connection, the app opens the booking
@@ -73,6 +74,8 @@ First public version.
   change, and a log of who did what. Administrators choose who is staff.
 - A workspace for professionals, with its own menu on the side, and their bookings, messages and
   notifications inside it. Everyone lands in their own space after signing in.
+- The mobile app comes in two versions, one for customers and one for professionals, each with its own
+  tabs. It asks which one people need the first time, and a professional changes in their account.
 - Signing up asks whether you look for a professional or are one, and in which city. A new professional
   gives the essentials in a minute and completes the rest from a list of steps.
 - A professional whose profile is refused reads why, corrects it and sends it again. Refused transfers and

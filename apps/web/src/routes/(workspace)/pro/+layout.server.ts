@@ -9,10 +9,11 @@ export const load: LayoutServerLoad = async ({ locals, url }) => {
 	if (!user.roles.includes('provider')) redirect(303, '/pro/onboarding');
 	const [dashboard, messages] = await Promise.all([
 		unwrap(locals.api.GET('/api/v1/pro/dashboard')),
-		unwrap(locals.api.GET('/api/v1/conversations'))
+		unwrap(
+			locals.api.GET('/api/v1/conversations/unread-count', {
+				params: { query: { role: 'provider' } }
+			})
+		)
 	]);
-	const unreadMessages = messages
-		.filter((c) => c.viewer_role === 'provider')
-		.reduce((sum, c) => sum + c.unread_count, 0);
-	return { dashboard, unreadMessages };
+	return { dashboard, unreadMessages: messages.unread };
 };

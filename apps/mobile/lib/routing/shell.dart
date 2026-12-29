@@ -7,32 +7,33 @@ import 'package:material_ui/material_ui.dart';
 import '../state/scope.dart';
 import '../ui/l10n.dart';
 import '../ui/layout.dart';
+import '../ui/tabs.dart';
 import '../ui/widgets/adaptive.dart';
 
-/// Navigation between the main tabs, with unread-message badges: below the screen on phones, at its side
+export '../ui/tabs.dart';
+
+/// Navigation between the main tabs, with what waits behind them: below the screen on phones, at its side
 /// on tablets and phones on their side.
-///
-/// Branch indexes: 0 home, 1 bookings, 2 messages, 3 professional area, 4 account.
-/// The professional tab is only shown to professionals.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({super.key, required this.shell, required this.tabs});
 
   final StatefulNavigationShell shell;
+  final AppTabs tabs;
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
-  int _unreadMessages = 0;
+  Waiting _waiting = (messages: 0, requests: 0);
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _timer = Timer.periodic(const Duration(seconds: 60), (_) => _refreshBadges());
-    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshBadges());
+    _timer = Timer.periodic(const Duration(seconds: 60), (_) => _count());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _count());
   }
 
   @override
@@ -44,17 +45,23 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _refreshBadges();
+    if (state == AppLifecycleState.resumed) _count();
   }
 
-  Future<void> _refreshBadges() async {
+  Future<void> _count() async {
     if (!mounted || !context.session.isSignedIn) return;
     try {
-      final unread = await context.api.unreadMessages();
-      if (mounted) setState(() => _unreadMessages = unread);
+      final waiting = await widget.tabs.count(context.api);
+      if (mounted) setState(() => _waiting = waiting);
     } on Exception {
       // Badges are best effort.
     }
+  }
+
+  void _open(int index) {
+    Haptics.select();
+    widget.shell.goBranch(index, initialLocation: index == widget.shell.currentIndex);
+    _count();
   }
 
   @override
@@ -64,50 +71,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     return ListenableBuilder(
       listenable: session,
       builder: (context, _) {
-        final isPro = session.user?.isProvider ?? false;
-        final branches = [0, 1, 2, if (isPro) 3, 4];
-        final current = branches.indexOf(widget.shell.currentIndex);
-        void open(int i) {
-          Haptics.select();
-          widget.shell.goBranch(branches[i], initialLocation: branches[i] == widget.shell.currentIndex);
-          _refreshBadges();
-        }
-
         final tabs = [
-          _Tab(l.appTabExplore, Icons.search_outlined, Icons.search, CupertinoIcons.search, CupertinoIcons.search),
-          _Tab(
-            l.navBookings,
-            Icons.event_note_outlined,
-            Icons.event_note,
-            CupertinoIcons.calendar,
-            CupertinoIcons.calendar,
-          ),
-          _Tab(
-            l.navMessages,
-            Icons.chat_bubble_outline,
-            Icons.chat_bubble,
-            CupertinoIcons.chat_bubble,
-            CupertinoIcons.chat_bubble_fill,
-            unread: _unreadMessages,
-          ),
-          if (isPro)
-            _Tab(
-              l.appTabPro,
-              Icons.handyman_outlined,
-              Icons.handyman,
-              CupertinoIcons.hammer,
-              CupertinoIcons.hammer_fill,
-            ),
-          _Tab(l.appTabAccount, Icons.person_outline, Icons.person, CupertinoIcons.person, CupertinoIcons.person_fill),
+          for (final tab in widget.tabs.items)
+            _Tab(tab, tab.label(l), session.isSignedIn ? tab.waiting?.call(_waiting) ?? 0 : 0),
         ];
-        final index = current < 0 ? 0 : current;
+        final index = widget.shell.currentIndex;
         final scheme = Theme.of(context).colorScheme;
         final window = MediaQuery.sizeOf(context);
         if (Layout.sideTabs(window)) {
           return Scaffold(
             body: Row(
               children: [
-                _SideTabs(tabs: tabs, index: index, onOpen: open, short: Layout.short(window)),
+                _SideTabs(tabs: tabs, index: index, onOpen: _open, short: Layout.short(window)),
                 const VerticalDivider(width: 1),
                 Expanded(
                   // The tabs already keep this side clear of the camera.
@@ -127,13 +102,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           bottomNavigationBar: isApple(context)
               ? CupertinoTabBar(
                   currentIndex: index,
-                  onTap: open,
+                  onTap: _open,
                   activeColor: scheme.primary,
                   items: [
                     for (final tab in tabs)
                       BottomNavigationBarItem(
-                        icon: tab.icon(tab.apple),
-                        activeIcon: tab.icon(tab.appleSelected),
+                        icon: tab.icon(tab.of.apple),
+                        activeIcon: tab.icon(tab.of.appleSelected),
                         label: tab.label,
                       ),
                   ],
@@ -149,12 +124,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                         )
                       : null,
                   selectedIndex: index,
-                  onDestinationSelected: open,
+                  onDestinationSelected: _open,
                   destinations: [
                     for (final tab in tabs)
                       NavigationDestination(
-                        icon: tab.icon(tab.material),
-                        selectedIcon: tab.icon(tab.materialSelected),
+                        icon: tab.icon(tab.of.material),
+                        selectedIcon: tab.icon(tab.of.materialSelected),
                         label: tab.label,
                       ),
                   ],
@@ -192,8 +167,8 @@ class _SideTabs extends StatelessWidget {
       destinations: [
         for (final tab in tabs)
           NavigationRailDestination(
-            icon: tab.icon(apple ? tab.apple : tab.material),
-            selectedIcon: tab.icon(apple ? tab.appleSelected : tab.materialSelected),
+            icon: tab.icon(apple ? tab.of.apple : tab.of.material),
+            selectedIcon: tab.icon(apple ? tab.of.appleSelected : tab.of.materialSelected),
             label: Text(tab.label),
             padding: EdgeInsets.symmetric(vertical: short ? 0 : 4),
           ),
@@ -202,16 +177,13 @@ class _SideTabs extends StatelessWidget {
   }
 }
 
-/// A tab with its icon on each platform, and how many things wait behind it.
+/// A tab as it is shown now: its name in the reader's language, and how many things wait behind it.
 class _Tab {
-  const _Tab(this.label, this.material, this.materialSelected, this.apple, this.appleSelected, {this.unread = 0});
+  const _Tab(this.of, this.label, this.waiting);
 
+  final AppTab of;
   final String label;
-  final IconData material;
-  final IconData materialSelected;
-  final IconData apple;
-  final IconData appleSelected;
-  final int unread;
+  final int waiting;
 
-  Widget icon(IconData data) => Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: Icon(data));
+  Widget icon(IconData data) => Badge(isLabelVisible: waiting > 0, label: Text('$waiting'), child: Icon(data));
 }

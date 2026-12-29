@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:maalem/ui/l10n.dart';
 import 'package:maalem/ui/widgets/adaptive.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_backend.dart';
 import 'support/harness.dart';

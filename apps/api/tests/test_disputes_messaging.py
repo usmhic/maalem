@@ -103,6 +103,8 @@ def test_messaging(customer, provider, make_user) -> None:
     )
     cid = conversation["id"]
     assert ok(pro.get("/conversations/unread-count")) == {"unread": 1}
+    assert ok(pro.get("/conversations/unread-count", {"role": "provider"})) == {"unread": 1}
+    assert ok(pro.get("/conversations/unread-count", {"role": "customer"})) == {"unread": 0}
     assert provider.user.notifications.filter(kind="message_received").exists()
 
     ok(pro.post(f"/conversations/{cid}/messages", {"body": "Oui, le matin."}), 201)

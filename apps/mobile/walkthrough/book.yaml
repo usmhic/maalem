@@ -6,8 +6,14 @@ name: Book a professional
     clearState: true
     clearKeychain: true
 - extendedWaitUntil:
+    visible: '.*I need a pro.*'
+    timeout: 60000
+- takeScreenshot: 00-welcome
+- tapOn: '.*I need a pro.*'
+- extendedWaitUntil:
     visible: '.*Plumbing.*'
     timeout: 60000
+- waitForAnimationToEnd
 - takeScreenshot: 01-home
 - tapOn: '.*Plumbing.*'
 - extendedWaitUntil:

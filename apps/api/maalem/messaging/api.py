@@ -1,6 +1,7 @@
 """Messages between customers and professionals (``/conversations``)."""
 
 from datetime import datetime
+from typing import Literal
 
 from django.http import HttpRequest
 from ninja import Field, Query, Router, Schema, Status
@@ -83,9 +84,11 @@ def list_conversations(request: HttpRequest):
 
 
 @router.get("/unread-count", response=dict[str, int], summary="Unread messages")
-def unread(request: HttpRequest):
-    """Number of unread messages across all conversations."""
-    return {"unread": services.unread_total(current_user(request))}
+def unread(request: HttpRequest, role: Literal["customer", "provider"] | None = None):
+    """Number of unread messages across all conversations, or only those where the user is the
+    customer or the professional (``role``).
+    """
+    return {"unread": services.unread_total(current_user(request), role)}
 
 
 @router.post(

@@ -24,20 +24,20 @@ else that speaks HTTP (see [examples/book-a-pro](../examples/book-a-pro)).
 Django 6.1 with [Django Ninja](https://django-ninja.dev/) for the JSON API, served by
 Gunicorn. Django apps under `maalem/`:
 
-| App | Responsibility |
-| --- | --- |
-| `core` | Shared helpers: auth (JWT), errors, money, phone numbers, references, pagination, management commands |
-| `geo` | Cities (with country and time zone) and their districts |
-| `accounts` | Users, sign-up, sign-in, password reset, refresh tokens, profile |
-| `catalog` | Service categories |
-| `providers` | Professional profiles, services, portfolio, weekly hours, time off, availability |
-| `bookings` | Booking requests, their status machine, quotes, price estimates |
-| `payments` | Fee policies, payments, gateways (CMI, sandbox), refunds, earnings, payouts |
-| `reviews` | Reviews and professionals' replies |
-| `messaging` | Conversations between a customer and a professional |
-| `notifications` | In-app notifications, emails, push devices and background tasks |
-| `disputes` | Disputes on a booking, their messages and resolution |
-| `backoffice` | Staff endpoints: figures, people, approvals, bookings, disputes, money, reviews, cities, trades, fees, and the log of staff actions |
+| App             | Responsibility                                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `core`          | Shared helpers: auth (JWT), errors, money, phone numbers, references, pagination, management commands                               |
+| `geo`           | Cities (with country and time zone) and their districts                                                                             |
+| `accounts`      | Users, sign-up, sign-in, password reset, refresh tokens, profile                                                                    |
+| `catalog`       | Service categories                                                                                                                  |
+| `providers`     | Professional profiles, services, portfolio, weekly hours, time off, availability                                                    |
+| `bookings`      | Booking requests, their status machine, quotes, price estimates                                                                     |
+| `payments`      | Fee policies, payments, gateways (CMI, sandbox), refunds, earnings, payouts                                                         |
+| `reviews`       | Reviews and professionals' replies                                                                                                  |
+| `messaging`     | Conversations between a customer and a professional                                                                                 |
+| `notifications` | In-app notifications, emails, push devices and background tasks                                                                     |
+| `disputes`      | Disputes on a booking, their messages and resolution                                                                                |
+| `backoffice`    | Staff endpoints: figures, people, approvals, bookings, disputes, money, reviews, cities, trades, fees, and the log of staff actions |
 
 Business rules live in each app's `services.py`; `api.py` modules only validate input,
 check permissions and call services. This keeps the rules testable without HTTP and
@@ -61,11 +61,11 @@ every API call are generated from `openapi/openapi.json`. See
 
 Each kind of user has their own space, all in the same app:
 
-| Space | Who | Frame |
-| --- | --- | --- |
-| `/` | Customers, visitors | The site: header, footer |
-| `/pro` | Professionals | Workspace: a sidebar, a row of sections on phones |
-| `/staff` | Staff | The same workspace |
+| Space    | Who                 | Frame                                             |
+| -------- | ------------------- | ------------------------------------------------- |
+| `/`      | Customers, visitors | The site: header, footer                          |
+| `/pro`   | Professionals       | Workspace: a sidebar, a row of sections on phones |
+| `/staff` | Staff               | The same workspace                                |
 
 Signing in opens one's own space, and a page that two sides share (a booking, a dispute, messages)
 exists in each and sends the other side to its own. Staff work on the web only: the mobile app has no
@@ -80,7 +80,8 @@ goes through a service of `backoffice`, which records who did it.
 Flutter for Android and iOS. It calls the API directly with a bearer token stored in the
 platform's secure storage, and uses the same screen paths as the web app so a
 notification's link opens the right screen. Payments open the API's checkout page in an
-in-app browser. It only talks to the API over HTTPS, and its screens adapt to small phones,
+in-app browser. Customers and professionals each have their own version of the app, chosen by
+`lib/state/view.dart` and asked on the first start; staff work on the web. It only talks to the API over HTTPS, and its screens adapt to small phones,
 phones on their side and tablets. Its layers (`api`, `state`, `ui`, `routing`) only use the ones
 below them, which a test checks. See [apps/mobile/README.md](../apps/mobile/README.md).
 

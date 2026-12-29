@@ -7,7 +7,8 @@ import '../../l10n.dart';
 import '../../widgets/common.dart';
 import 'profile_form.dart';
 
-/// "Become a professional": creates the profile, which the team then reviews.
+/// "Become a professional", in a minute: a name, a trade and a city. Prices, hours and pictures come
+/// next, from the dashboard, while the team reviews the profile.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -16,22 +17,11 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  final _draft = ProfileDraft();
+  late final _draft = ProfileDraft.starting(name: context.session.user?.fullName ?? '', language: context.lang);
   late Future<(List<Category>, List<Place>)> _options;
   List<Place> _cities = const [];
   String? _city;
   bool _busy = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final user = context.session.user;
-      if (user != null && _draft.displayName.text.isEmpty) {
-        setState(() => _draft.displayName.text = user.fullName);
-      }
-    });
-  }
 
   @override
   void didChangeDependencies() {
@@ -75,14 +65,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _submit() async {
     setState(() => _busy = true);
     final session = context.session;
+    final router = GoRouter.of(context);
     final ok = await runAction(context, () async {
       await context.api.createProfile({..._draft.toJson(), 'city': _city});
-      // The new role changes the tabs and redirects to the professional area.
+      // The new role brings the professionals' version of the app.
       await session.refresh();
     });
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (ok) context.go('/pro');
+    if (ok) router.go('/pro');
+    if (mounted) setState(() => _busy = false);
   }
 
   @override
@@ -101,25 +91,85 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               Text(l.proOnboardingIntro),
               const SizedBox(height: 16),
+              const _Steps(),
+              const SizedBox(height: 20),
+              TextField(
+                controller: _draft.displayName,
+                textCapitalization: TextCapitalization.words,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(labelText: l.proDisplayName),
+              ),
+              const SizedBox(height: 12),
               ChoiceField<String>(
                 label: l.proCity,
                 value: _city,
                 options: {for (final c in _cities) c.slug: c.name},
                 onChanged: _chooseCity,
               ),
-              const SizedBox(height: 16),
-              ProfileFields(
+              const SizedBox(height: 20),
+              TradeFields(
                 draft: _draft,
                 categories: options.$1,
                 districts: options.$2,
                 onChanged: () => setState(() {}),
               ),
-              const SizedBox(height: 20),
+              TextField(
+                controller: _draft.headline,
+                maxLength: 160,
+                decoration: InputDecoration(
+                  labelText: '${l.proHeadline} (${l.commonOptional})',
+                  hintText: l.proHeadlineExample,
+                ),
+              ),
+              const SizedBox(height: 8),
               FilledButton(onPressed: _busy || !_draft.isValid ? null : _submit, child: Text(l.proCreate)),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What happens from here to the first request, with the step of this screen lit up.
+class _Steps extends StatelessWidget {
+  const _Steps();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final scheme = Theme.of(context).colorScheme;
+    return CardGrid(
+      builder: (_) => [
+        for (final (i, (title, text)) in [
+          (l.proStep1, l.proStep1Text),
+          (l.proStep2, l.proStep2Text),
+          (l.proStep3, l.proStep3Text),
+        ].indexed)
+          MergeSemantics(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 14,
+                  backgroundColor: i == 0 ? scheme.primary : scheme.primaryContainer,
+                  foregroundColor: i == 0 ? scheme.onPrimary : scheme.onPrimaryContainer,
+                  child: Text('${i + 1}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      Text(text, style: TextStyle(color: scheme.onSurfaceVariant)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

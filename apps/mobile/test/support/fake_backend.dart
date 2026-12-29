@@ -37,7 +37,11 @@ class FakeBackend {
       'GET /providers/youssef-plomberie/reviews': (_) => fixture('provider_reviews'),
       'GET /me': (_) => fixture(me),
       'GET /bookings': (r) => fixture(r.url.queryParameters['scope'] == 'past' ? 'bookings_past' : 'bookings_active'),
-      'GET /conversations': (_) => fixture('conversations'),
+      // A professional has conversations as one, and as a customer of others.
+      'GET /conversations': (_) => [
+        if (signedInAsProvider) ...fixture('pro_conversations')! as List<Object?>,
+        ...(fixture('conversations')! as List<Object?>).skip(signedInAsProvider ? 1 : 0),
+      ],
       'GET /conversations/unread-count': (_) => {'unread': 1},
       'GET /notifications': (_) => fixture('notifications'),
       'GET /pro/dashboard': (_) => fixture('pro_dashboard'),

@@ -1,6 +1,6 @@
 # Maalem mobile app
 
-The Flutter app for Android and iOS. Customers find professionals, book and pay,
+The Flutter app for Android and iOS, in two versions. Customers find professionals, book and pay,
 follow their bookings and message the professional; professionals answer
 requests, manage their services, hours, profile and earnings. In French, Arabic
 (right to left), English and Spanish, like the web app, with the same blue theme and
@@ -8,6 +8,21 @@ bundled fonts ([assets/fonts](assets/fonts/README.md)).
 
 It talks to the same API as the web app (`apps/api`) and uses the same URLs for
 its screens, so a notification's link opens the matching screen.
+
+## Two versions, one app
+
+The first time, the app asks what brings someone: looking for a professional, or being one. Customers
+look around without an account; professionals create one, say what they do and where, and find the
+next steps on their first screen (services, hours, pictures, bank account) while the team reviews
+their profile. After that, `lib/state/view.dart` decides which version opens:
+
+| Version       | Who gets it                                                     | Tabs                                        |
+| ------------- | --------------------------------------------------------------- | ------------------------------------------- |
+| Customers     | Visitors, customers, and professionals who look for a colleague | Explore, Bookings, Messages, Account        |
+| Professionals | Accounts with a professional profile                            | Home, Requests, Messages, Earnings, Account |
+
+A professional changes from one to the other in their account, and the phone remembers it. The team
+has no version here: the back office is on the web only.
 
 ## Requirements
 
@@ -66,11 +81,11 @@ Flutter's own `.adaptive` widgets.
 
 `lib/ui/layout.dart` holds the rules, and `lib/ui/widgets/layout.dart` the pieces that follow them:
 
-| Window | What changes |
-| --- | --- |
-| Phone | One column, tabs below |
-| Phone on its side | Tabs at the side, two columns, a shorter header |
-| Tablet, upright | Cards and long pages in two columns |
+| Window             | What changes                                                 |
+| ------------------ | ------------------------------------------------------------ |
+| Phone              | One column, tabs below                                       |
+| Phone on its side  | Tabs at the side, two columns, a shorter header              |
+| Tablet, upright    | Cards and long pages in two columns                          |
 | Tablet on its side | Tabs at the side under the logo, up to three cards on a line |
 
 `Readable` keeps text and forms at a comfortable width, `TwoColumns` splits a long page, `CardGrid` and
@@ -107,7 +122,8 @@ flutter test tool/screenshots --update-goldens
 ```
 
 On GitHub, `.github/workflows/mobile-native.yml` also installs the app on an iPhone simulator and an Android
-emulator and follows the steps in `walkthrough/`: find a plumber, book, switch to Arabic, then the main screens on
+emulator and follows the steps in `walkthrough/`: find a plumber, book, switch to Arabic, become a
+professional, answer a request as one, then the main screens on
 a small phone, a phone on its side and a tablet. Change them when a
 screen or an English text they use changes. The pictures are in the run's artifacts, and in small at the end of
 each job's log.
@@ -117,9 +133,10 @@ each job's log.
 ```
 lib/
   api/        HTTP client, address check, token storage, typed models and endpoints
-  state/      session, language and the scope that shares them
-  ui/         screens, and widgets/ with the pieces they share; layout.dart for screen sizes
-  routing/    routes (the web app's URLs) and the tabs
+  state/      session, language, which version of the app shows, and the scope that shares them
+  ui/         screens, and widgets/ with the pieces they share; layout.dart for screen sizes;
+              tabs.dart for the tabs of each version
+  routing/    routes (the web app's URLs), who sees which, and the tab bar
   l10n/       app_{fr,ar,en,es}.arb (texts shared with the web app) and generated code
   format.dart money, dates in Moroccan time, category icons
   theme.dart  colours, fonts and component styles

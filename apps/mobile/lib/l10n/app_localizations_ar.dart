@@ -832,7 +832,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proOnboardingTitle => 'انضم كمهني إلى معلم';
 
   @override
-  String get proOnboardingIntro => 'قدّم نشاطك. يتحقق فريقنا من كل ملف قبل نشره.';
+  String get proOnboardingIntro => 'أخبرنا بالأساسيات. وتكمل الباقي لاحقا على مهلك.';
 
   @override
   String get proDisplayName => 'الاسم المعروض (أنت أو مقاولتك)';
@@ -880,7 +880,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proCreate => 'إنشاء ملفي';
 
   @override
-  String get proStatusPending => 'ملفك قيد المراجعة من طرف فريق معلم.';
+  String get proStatusPending => 'ملفك قيد المراجعة من طرف فريق معلم. جهّز خدماتك وأوقاتك في هذه الأثناء.';
 
   @override
   String get proStatusApproved => 'ملفك منشور.';
@@ -889,7 +889,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get proStatusSuspended => 'ملفك موقوف. تواصل مع الدعم.';
 
   @override
-  String get proStatusRejected => 'لم يتم قبول ملفك. تواصل مع الدعم.';
+  String get proStatusRejected => 'لم يتم قبول ملفك. صحّح ما ورد في رسالة الفريق ثم أرسله من جديد.';
 
   @override
   String get proPendingRequests => 'طلبات جديدة';
@@ -1343,4 +1343,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorsNetwork => 'تعذّر الاتصال بمعلم. تحقّق من اتصالك بالإنترنت.';
+
+  @override
+  String get authRoleCustomer => 'أبحث عن مهني';
+
+  @override
+  String get authRoleCustomerText => 'الحجز والدفع عبر الإنترنت';
+
+  @override
+  String get authRoleProvider => 'أنا مهني';
+
+  @override
+  String get authRoleProviderText => 'تلقي الطلبات';
+
+  @override
+  String get authCity => 'مدينتك';
+
+  @override
+  String get proStep1 => 'مهنتك';
+
+  @override
+  String get proStep1Text => 'دقيقة واحدة للبدء.';
+
+  @override
+  String get proStep2 => 'الخدمات والأوقات';
+
+  @override
+  String get proStep2Text => 'أثمنتك وأيامك وصورك.';
+
+  @override
+  String get proStep3 => 'النشر';
+
+  @override
+  String get proStep3Text => 'يراجع فريقنا ملفك ثم تصلك الطلبات.';
+
+  @override
+  String get proHeadlineExample => 'مثال: سباك في الدار البيضاء منذ 10 سنوات';
+
+  @override
+  String get proCorrectProfile => 'تصحيح ملفي';
+
+  @override
+  String get proSendAgain => 'إرساله من جديد';
+
+  @override
+  String proStepsDone(int done, int all) {
+    return '$done من $all';
+  }
+
+  @override
+  String get proNoRequests => 'لا طلبات جديدة. ستصلك هنا وعبر الإشعارات.';
+
+  @override
+  String get errorsAccountSuspended => 'هذا الحساب موقوف. تواصل مع الدعم لمعرفة المزيد.';
+
+  @override
+  String get appTabHome => 'الرئيسية';
+
+  @override
+  String get appWelcome => 'ما الذي جاء بك؟';
+
+  @override
+  String get appHaveAccount => 'لدي حساب بالفعل';
+
+  @override
+  String get appChangeLater => 'يمكنك التغيير لاحقًا من حسابك.';
+
+  @override
+  String get appSeeAsCustomerText => 'تصفح التطبيق كزبون.';
+
+  @override
+  String get appBackToProText => 'الطلبات والمواعيد والمداخيل.';
+
+  @override
+  String get appShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get appHidePassword => 'إخفاء كلمة المرور';
 }

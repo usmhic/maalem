@@ -7,6 +7,11 @@ import '../../widgets/common.dart';
 
 /// The editable values of a professional profile, shared by onboarding and the profile screen.
 class ProfileDraft {
+  /// A first profile: the essentials, the rest comes later.
+  factory ProfileDraft.starting({required String name, required String language}) => ProfileDraft()
+    ..displayName.text = name
+    ..languages.add(language);
+
   ProfileDraft({ProviderDetail? from})
     : displayName = TextEditingController(text: from?.displayName),
       headline = TextEditingController(text: from?.headline),
@@ -16,11 +21,8 @@ class ProfileDraft {
       consultationDuration = TextEditingController(text: '${from?.consultationDurationMinutes ?? 30}'),
       categories = {...?from?.categories.map((c) => c.slug)},
       districts = {...?from?.districts.map((d) => d.slug)},
-      languages = {
-        ...?from?.languages,
-        if (from == null) ...['ar', 'fr'],
-      },
-      acceptsConsultations = from?.acceptsConsultations ?? true,
+      languages = {...?from?.languages},
+      acceptsConsultations = from?.acceptsConsultations ?? false,
       consultationMode = from?.consultationMode.isNotEmpty == true ? from!.consultationMode : 'on_site';
 
   final TextEditingController displayName;
@@ -60,6 +62,76 @@ class ProfileDraft {
   }
 }
 
+void _toggle(Set<String> set, String value, bool selected, VoidCallback onChanged) {
+  selected ? set.add(value) : set.remove(value);
+  onChanged();
+}
+
+/// What a professional does and where: trades, and the districts of their city.
+class TradeFields extends StatelessWidget {
+  const TradeFields({
+    super.key,
+    required this.draft,
+    required this.categories,
+    required this.districts,
+    required this.onChanged,
+  });
+
+  final ProfileDraft draft;
+  final List<Category> categories;
+  final List<Place> districts;
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final d = draft;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Section(
+          title: l.proCategories,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in categories)
+                FilterChip(
+                  avatar: Icon(categoryIcon(c.icon), size: 18),
+                  label: Text(c.name),
+                  selected: d.categories.contains(c.slug),
+                  onSelected: (s) => _toggle(d.categories, c.slug, s, onChanged),
+                ),
+            ],
+          ),
+        ),
+        Section(
+          title: l.proDistricts,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.proDistrictsHint, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final p in districts)
+                    FilterChip(
+                      label: Text(p.name),
+                      selected: d.districts.contains(p.slug),
+                      onSelected: (s) => _toggle(d.districts, p.slug, s, onChanged),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Form fields for a [ProfileDraft]. Calls [onChanged] after every edit.
 class ProfileFields extends StatelessWidget {
   const ProfileFields({
@@ -74,11 +146,6 @@ class ProfileFields extends StatelessWidget {
   final List<Category> categories;
   final List<Place> districts;
   final VoidCallback onChanged;
-
-  void _toggle(Set<String> set, String value, bool selected) {
-    selected ? set.add(value) : set.remove(value);
-    onChanged();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -115,44 +182,7 @@ class ProfileFields extends StatelessWidget {
           decoration: InputDecoration(labelText: l.proYears),
         ),
         gap,
-        Section(
-          title: l.proCategories,
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final c in categories)
-                FilterChip(
-                  avatar: Icon(categoryIcon(c.icon), size: 18),
-                  label: Text(c.name),
-                  selected: d.categories.contains(c.slug),
-                  onSelected: (s) => _toggle(d.categories, c.slug, s),
-                ),
-            ],
-          ),
-        ),
-        Section(
-          title: l.proDistricts,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.proDistrictsHint, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final p in districts)
-                    FilterChip(
-                      label: Text(p.name),
-                      selected: d.districts.contains(p.slug),
-                      onSelected: (s) => _toggle(d.districts, p.slug, s),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
+        TradeFields(draft: d, categories: categories, districts: districts, onChanged: onChanged),
         Section(
           title: l.proLanguages,
           child: Wrap(
@@ -163,7 +193,7 @@ class ProfileFields extends StatelessWidget {
                 FilterChip(
                   label: Text(languageName(l, code)),
                   selected: d.languages.contains(code),
-                  onSelected: (s) => _toggle(d.languages, code, s),
+                  onSelected: (s) => _toggle(d.languages, code, s, onChanged),
                 ),
             ],
           ),

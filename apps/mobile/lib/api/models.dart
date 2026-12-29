@@ -619,6 +619,7 @@ class Conversation {
     required this.counterpartName,
     required this.unreadCount,
     required this.providerSlug,
+    required this.asProvider,
     this.counterpartAvatarUrl,
     this.lastMessage,
     this.lastMessageAt,
@@ -629,6 +630,7 @@ class Conversation {
     counterpartName: json['counterpart_name'] as String,
     unreadCount: json['unread_count'] as int,
     providerSlug: json['provider_slug'] as String,
+    asProvider: json['viewer_role'] == 'provider',
     counterpartAvatarUrl: json['counterpart_avatar_url'] as String?,
     lastMessage: json['last_message'] as String?,
     lastMessageAt: _date(json['last_message_at']),
@@ -638,6 +640,9 @@ class Conversation {
   final String counterpartName;
   final int unreadCount;
   final String providerSlug;
+
+  /// Whether the user is the professional in this conversation.
+  final bool asProvider;
   final String? counterpartAvatarUrl;
   final String? lastMessage;
   final DateTime? lastMessageAt;
@@ -773,6 +778,7 @@ class Dashboard {
     required this.openDisputes,
     required this.ratingAvg,
     required this.ratingCount,
+    required this.available,
     required this.checklist,
   });
 
@@ -785,6 +791,7 @@ class Dashboard {
     openDisputes: json['open_disputes'] as int,
     ratingAvg: (json['rating_avg'] as num).toDouble(),
     ratingCount: json['rating_count'] as int,
+    available: (json['earnings'] as Json)['available'] as int,
     checklist: {for (final e in ((json['profile_checklist'] as Json?) ?? const {}).entries) e.key: e.value == true},
   );
 
@@ -796,6 +803,9 @@ class Dashboard {
   final int openDisputes;
   final double ratingAvg;
   final int ratingCount;
+
+  /// Money ready to be paid out, in centimes.
+  final int available;
 
   /// Item -> done (`bio`, `avatar`, `services`, `availability`, `portfolio`, `payout_account`).
   final Map<String, bool> checklist;

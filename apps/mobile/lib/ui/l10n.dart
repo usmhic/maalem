@@ -8,7 +8,7 @@ export '../l10n/app_localizations.dart';
 extension L10nContext on BuildContext {
   AppLocalizations get l => AppLocalizations.of(this);
 
-  /// Current language code (`fr` or `ar`), for number and date formatting.
+  /// Current language code (`fr`, `ar`, `en` or `es`), for number and date formatting.
   String get lang => Localizations.localeOf(this).languageCode;
 }
 
@@ -22,6 +22,7 @@ String errorMessage(AppLocalizations l, Object error) {
     'not_authenticated' => l.errorsNotAuthenticated,
     'validation_error' => l.errorsValidationError,
     'invalid_credentials' => l.errorsInvalidCredentials,
+    'account_suspended' => l.errorsAccountSuspended,
     'email_taken' => l.errorsEmailTaken,
     'weak_password' => l.errorsWeakPassword,
     'slot_unavailable' => l.errorsSlotUnavailable,

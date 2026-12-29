@@ -43,7 +43,7 @@ for try in 1 2 3; do
   sleep 15
 done
 failed=0
-for name in book arabic; do
+for name in book arabic pro; do
   walk "$name" "../apps/mobile/walkthrough/$name.yaml" --env PASSWORD="$SEED_DEMO_PASSWORD" || failed=1
 done
 # The same screens on other sizes: a small phone, a phone on its side, and a tablet both ways up.

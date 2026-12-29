@@ -17,6 +17,15 @@ name: Every size
     visible: '.*Trusted pros.*'
     timeout: 90000
 - waitForAnimationToEnd
+- takeScreenshot: ${NAME}-0-welcome
+- scrollUntilVisible:
+    element: '.*I need a pro.*'
+    timeout: 60000
+- tapOn: '.*I need a pro.*'
+- extendedWaitUntil:
+    visible: '.*in your city.*'
+    timeout: 60000
+- waitForAnimationToEnd
 - takeScreenshot: ${NAME}-1-home
 - scrollUntilVisible:
     element: '.*Plumbing.*'

@@ -45,7 +45,9 @@ class _AvailabilityScreenState extends State<AvailabilityScreen> {
 
   Future<void> _reload() async {
     final next = _load();
-    setState(() => _loading = next);
+    setState(() {
+      _loading = next;
+    });
     await next;
     if (mounted) setState(() {});
   }

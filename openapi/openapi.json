@@ -7086,9 +7086,30 @@
     },
     "/api/v1/conversations/unread-count": {
       "get": {
-        "description": "Number of unread messages across all conversations.",
+        "description": "Number of unread messages across all conversations, or only those where the user is the\ncustomer or the professional (``role``).",
         "operationId": "maalem_messaging_api_unread",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "customer",
+                    "provider"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {

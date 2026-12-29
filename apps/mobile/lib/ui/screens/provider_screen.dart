@@ -8,6 +8,7 @@ import '../../format.dart';
 import '../../state/scope.dart';
 import '../../theme.dart';
 import '../l10n.dart';
+import '../paths.dart';
 import '../widgets/common.dart';
 import '../widgets/review_tile.dart';
 
@@ -40,7 +41,7 @@ class _ProviderScreenState extends State<ProviderScreen> {
   Future<void> _message(ProviderDetail p) async {
     final l = context.l;
     if (!context.session.isSignedIn) {
-      unawaited(context.push('/login?next=${Uri.encodeComponent('/pros/${p.slug}')}'));
+      unawaited(context.push(loginPath('/pros/${p.slug}')));
       return;
     }
     final body = await promptText(

@@ -2,12 +2,17 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../api/models.dart';
+import '../../../format.dart';
 import '../../../state/scope.dart';
 import '../../../theme.dart';
 import '../../l10n.dart';
+import '../../layout.dart';
+import '../../tabs.dart';
 import '../../widgets/common.dart';
+import '../../widgets/when_shown.dart';
+import 'setup_steps.dart';
 
-/// The professional area's home: figures, profile checklist and shortcuts.
+/// The professionals' first tab: where their profile stands, what is left to set up, and their figures.
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -26,13 +31,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _reload() async {
     final next = context.api.dashboard();
-    setState(() => _dashboard = next);
+    setState(() {
+      _dashboard = next;
+    });
     await next;
   }
 
   Future<void> _open(String path) async {
-    await context.push(path);
+    await context.open(path);
     if (mounted) await _reload();
+  }
+
+  Future<void> _sendAgain() async {
+    if (await runAction(context, context.api.submitProfile, success: context.l.commonSaved)) await _reload();
   }
 
   @override
@@ -49,14 +60,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onPressed: () => context.push('/pros/$slug'),
               icon: const Icon(Icons.storefront_outlined),
             ),
+          IconButton(
+            tooltip: l.navNotifications,
+            onPressed: () => context.push('/notifications'),
+            icon: const Icon(Icons.notifications_none),
+          ),
         ],
       ),
-      body: AsyncBody(
-        future: _dashboard,
-        onRetry: _reload,
-        builder: (context, d) => RefreshIndicator.adaptive(
-          onRefresh: _reload,
-          child: Readable(child: _content(d)),
+      body: WhenShown(
+        onShown: _reload,
+        child: AsyncBody(
+          future: _dashboard,
+          onRetry: _reload,
+          keep: true,
+          builder: (context, d) => RefreshIndicator.adaptive(
+            onRefresh: _reload,
+            child: Readable(child: _content(d)),
+          ),
         ),
       ),
     );
@@ -64,80 +84,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _content(Dashboard d) {
     final l = context.l;
-    final approved = d.status == 'approved';
-    final missing = d.checklist.entries.where((e) => !e.value).map((e) => e.key).toList();
-    final stats = [
-      (l.proPendingRequests, d.pendingRequests, Icons.mark_email_unread_outlined, '/pro/bookings'),
-      (l.proAwaitingPayment, d.awaitingPayment, Icons.hourglass_bottom, '/pro/bookings'),
-      (l.proUpcoming, d.upcoming, Icons.event_outlined, '/pro/bookings'),
-      (l.proCompleted, d.completed, Icons.task_alt, '/pro/bookings'),
-      (l.proOpenDisputes, d.openDisputes, Icons.gavel_outlined, '/pro/bookings'),
-      (l.proAreaRating, null, Icons.star_rounded, '/pro/reviews'),
-    ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
-        if (!approved)
-          Panel(
-            color: (d.status == 'pending' ? context.tones.waiting : context.tones.problem).background,
-            padding: const EdgeInsets.all(12),
-            child: Text(
-              providerStatusMessage(l, d.status),
-              style: TextStyle(
-                color: (d.status == 'pending' ? context.tones.waiting : context.tones.problem).foreground,
-              ),
-            ),
-          ),
-        const SizedBox(height: 12),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final columns = constraints.maxWidth > 560 ? 3 : 2;
-            final width = (constraints.maxWidth - 10 * (columns - 1)) / columns;
-            return Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final (label, value, icon, path) in stats)
-                  SizedBox(
-                    width: width,
-                    child: _Stat(
-                      label: label,
-                      value:
-                          value?.toString() ??
-                          (d.ratingCount == 0 ? '–' : '${d.ratingAvg.toStringAsFixed(1)} (${d.ratingCount})'),
-                      icon: icon,
-                      highlight: path == '/pro/bookings' && label == l.proPendingRequests && (value ?? 0) > 0,
-                      onTap: () => _open(path),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
+        if (d.status != 'approved') ...[
+          _Standing(status: d.status, onCorrect: () => _open('/pro/profile'), onSendAgain: _sendAgain),
+          const SizedBox(height: 12),
+        ],
+        if (d.checklist.containsValue(false)) ...[
+          SetupSteps(checklist: d.checklist, onOpen: _open),
+          const SizedBox(height: 12),
+        ],
+        _Figures(dashboard: d, onOpen: _open),
         const SizedBox(height: 20),
-        if (missing.isNotEmpty)
-          Section(
-            title: l.proChecklist,
-            child: Panel(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  for (final item in d.checklist.entries)
-                    ListTile(
-                      leading: Icon(
-                        item.value ? Icons.check_circle : Icons.radio_button_unchecked,
-                        color: item.value
-                            ? context.tones.done.foreground
-                            : Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                      title: Text(_checklistLabel(item.key)),
-                      trailing: item.value ? null : const Icon(Icons.chevron_right),
-                      onTap: item.value ? null : () => context.push(_checklistPath(item.key)),
-                    ),
-                ],
-              ),
-            ),
-          ),
         Section(
           title: l.navPro,
           child: Panel(
@@ -145,11 +104,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Column(
               children: [
                 for (final (label, icon, path) in [
-                  (l.proBookings, Icons.event_note_outlined, '/pro/bookings'),
                   (l.proServices, Icons.design_services_outlined, '/pro/services'),
                   (l.proAvailability, Icons.schedule_outlined, '/pro/availability'),
                   (l.proProfile, Icons.badge_outlined, '/pro/profile'),
-                  (l.proEarnings, Icons.account_balance_wallet_outlined, '/pro/earnings'),
                   (l.proReviews, Icons.reviews_outlined, '/pro/reviews'),
                 ]) ...[
                   ListTile(
@@ -167,35 +124,93 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ],
     );
   }
-
-  String _checklistLabel(String key) {
-    final l = context.l;
-    return switch (key) {
-      'bio' => l.proCheckBio,
-      'avatar' => l.proCheckAvatar,
-      'services' => l.proCheckServices,
-      'availability' => l.proCheckAvailability,
-      'portfolio' => l.proCheckPortfolio,
-      'payout_account' => l.proCheckPayoutAccount,
-      _ => key,
-    };
-  }
-
-  /// The screen where the professional completes a checklist item.
-  String _checklistPath(String key) => switch (key) {
-    'services' => '/pro/services',
-    'availability' => '/pro/availability',
-    _ => '/pro/profile',
-  };
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat({
+/// Where a profile that is not online stands, and what to do about it.
+class _Standing extends StatelessWidget {
+  const _Standing({required this.status, required this.onCorrect, required this.onSendAgain});
+
+  final String status;
+  final VoidCallback onCorrect;
+  final VoidCallback onSendAgain;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final tone = status == 'pending' ? context.tones.waiting : context.tones.problem;
+    return Panel(
+      color: tone.background,
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(providerStatusMessage(l, status), style: TextStyle(color: tone.foreground)),
+          if (status == 'rejected') ...[
+            const SizedBox(height: 12),
+            FilledButton(onPressed: onCorrect, child: Text(l.proCorrectProfile)),
+            const SizedBox(height: 8),
+            OutlinedButton(onPressed: onSendAgain, child: Text(l.proSendAgain)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The numbers that matter, each leading to what it counts.
+class _Figures extends StatelessWidget {
+  const _Figures({required this.dashboard, required this.onOpen});
+
+  final Dashboard dashboard;
+  final ValueChanged<String> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final d = dashboard;
+    final rating = d.ratingCount == 0 ? '–' : '${d.ratingAvg.toStringAsFixed(1)} (${d.ratingCount})';
+    final figures = [
+      (l.proPendingRequests, '${d.pendingRequests}', Icons.mark_email_unread_outlined, '/pro/bookings'),
+      (l.proAwaitingPayment, '${d.awaitingPayment}', Icons.hourglass_bottom, '/pro/bookings'),
+      (l.proUpcoming, '${d.upcoming}', Icons.event_outlined, '/pro/bookings'),
+      (l.proCompleted, '${d.completed}', Icons.task_alt, '/pro/bookings'),
+      if (d.openDisputes > 0) (l.proOpenDisputes, '${d.openDisputes}', Icons.gavel_outlined, '/pro/bookings'),
+      (l.proAvailable, Fmt.mad(d.available, context.lang), Icons.account_balance_wallet_outlined, '/pro/earnings'),
+      (l.proAreaRating, rating, Icons.star_rounded, '/pro/reviews'),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth > 560 ? 3 : 2;
+        final width = (constraints.maxWidth - Layout.gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: Layout.gap,
+          runSpacing: Layout.gap,
+          children: [
+            for (final (label, value, icon, path) in figures)
+              SizedBox(
+                width: width,
+                child: _Figure(
+                  label: label,
+                  value: value,
+                  icon: icon,
+                  highlight: label == l.proPendingRequests && d.pendingRequests > 0,
+                  onTap: () => onOpen(path),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _Figure extends StatelessWidget {
+  const _Figure({
     required this.label,
     required this.value,
     required this.icon,
     required this.onTap,
-    this.highlight = false,
+    required this.highlight,
   });
 
   final String label;
@@ -219,7 +234,13 @@ class _Stat extends StatelessWidget {
             children: [
               Icon(icon, color: scheme.primary),
               const SizedBox(height: 8),
-              Text(value, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  value,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
               Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
             ],
           ),

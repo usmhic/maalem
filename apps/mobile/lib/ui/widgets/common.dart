@@ -20,11 +20,14 @@ TextAlign numberAlign(BuildContext context) =>
 
 /// Shows a spinner, an error with a retry button, or [builder]'s content.
 class AsyncBody<T> extends StatelessWidget {
-  const AsyncBody({super.key, required this.future, required this.builder, this.onRetry});
+  const AsyncBody({super.key, required this.future, required this.builder, this.onRetry, this.keep = false});
 
   final Future<T>? future;
   final Widget Function(BuildContext context, T data) builder;
   final VoidCallback? onRetry;
+
+  /// Keep what is on screen while newer data loads, instead of a spinner.
+  final bool keep;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +37,7 @@ class AsyncBody<T> extends StatelessWidget {
         if (snapshot.hasError) {
           return ErrorState(error: snapshot.error!, onRetry: onRetry);
         }
-        if (snapshot.connectionState != ConnectionState.done) {
+        if (snapshot.connectionState != ConnectionState.done && !(keep && snapshot.hasData)) {
           return const Center(
             child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator.adaptive()),
           );

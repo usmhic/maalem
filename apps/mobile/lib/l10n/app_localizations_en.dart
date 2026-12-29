@@ -806,7 +806,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proOnboardingTitle => 'Become a professional on Maalem';
 
   @override
-  String get proOnboardingIntro => 'Tell customers about your work. Our team checks every profile before it goes live.';
+  String get proOnboardingIntro => 'Tell us the essentials. You complete the rest later, at your own pace.';
 
   @override
   String get proDisplayName => 'Display name (you or your business)';
@@ -854,7 +854,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proCreate => 'Create my profile';
 
   @override
-  String get proStatusPending => 'The Maalem team is reviewing your profile.';
+  String get proStatusPending =>
+      'The Maalem team is reviewing your profile. Set up your services and hours in the meantime.';
 
   @override
   String get proStatusApproved => 'Your profile is live.';
@@ -863,7 +864,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proStatusSuspended => 'Your profile is suspended. Please contact support.';
 
   @override
-  String get proStatusRejected => 'Your profile was not approved. Please contact support.';
+  String get proStatusRejected =>
+      'Your profile was not approved. Correct what the team’s message says, then send it again.';
 
   @override
   String get proPendingRequests => 'New requests';
@@ -1317,4 +1319,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorsNetwork => 'Maalem can’t be reached. Check your connection.';
+
+  @override
+  String get authRoleCustomer => 'I need a pro';
+
+  @override
+  String get authRoleCustomerText => 'Book and pay online';
+
+  @override
+  String get authRoleProvider => 'I am a pro';
+
+  @override
+  String get authRoleProviderText => 'Get requests';
+
+  @override
+  String get authCity => 'Your city';
+
+  @override
+  String get proStep1 => 'Your trade';
+
+  @override
+  String get proStep1Text => 'One minute to start.';
+
+  @override
+  String get proStep2 => 'Services and hours';
+
+  @override
+  String get proStep2Text => 'Your prices, days and photos.';
+
+  @override
+  String get proStep3 => 'Going live';
+
+  @override
+  String get proStep3Text => 'Our team checks, then requests come in.';
+
+  @override
+  String get proHeadlineExample => 'E.g. plumber in Casablanca for 10 years';
+
+  @override
+  String get proCorrectProfile => 'Correct my profile';
+
+  @override
+  String get proSendAgain => 'Send it again';
+
+  @override
+  String proStepsDone(int done, int all) {
+    return '$done of $all';
+  }
+
+  @override
+  String get proNoRequests => 'No new requests. They come here and as a notification.';
+
+  @override
+  String get errorsAccountSuspended => 'This account is suspended. Contact support to know more.';
+
+  @override
+  String get appTabHome => 'Home';
+
+  @override
+  String get appWelcome => 'What brings you here?';
+
+  @override
+  String get appHaveAccount => 'I already have an account';
+
+  @override
+  String get appChangeLater => 'You can change this later, in your account.';
+
+  @override
+  String get appSeeAsCustomerText => 'See the app as a customer.';
+
+  @override
+  String get appBackToProText => 'Requests, hours and earnings.';
+
+  @override
+  String get appShowPassword => 'Show the password';
+
+  @override
+  String get appHidePassword => 'Hide the password';
 }

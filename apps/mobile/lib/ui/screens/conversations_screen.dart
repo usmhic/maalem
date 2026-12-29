@@ -8,9 +8,11 @@ import '../l10n.dart';
 import '../widgets/common.dart';
 import '../widgets/sign_in_prompt.dart';
 
-/// The list of conversations, newest first.
+/// The list of conversations, newest first: with professionals, or (with [asProvider]) with one's customers.
 class ConversationsScreen extends StatelessWidget {
-  const ConversationsScreen({super.key});
+  const ConversationsScreen({super.key, this.asProvider = false});
+
+  final bool asProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,7 @@ class ConversationsScreen extends StatelessWidget {
       body: ListenableBuilder(
         listenable: context.session,
         builder: (context, _) => context.session.isSignedIn
-            ? const _ConversationList()
+            ? _ConversationList(asProvider: asProvider)
             : SignInPrompt(message: l.appSignInToMessage, next: '/messages', icon: Icons.chat_bubble_outline),
       ),
     );
@@ -28,7 +30,9 @@ class ConversationsScreen extends StatelessWidget {
 }
 
 class _ConversationList extends StatefulWidget {
-  const _ConversationList();
+  const _ConversationList({required this.asProvider});
+
+  final bool asProvider;
 
   @override
   State<_ConversationList> createState() => _ConversationListState();
@@ -40,12 +44,19 @@ class _ConversationListState extends State<_ConversationList> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _conversations = context.api.conversations();
+    _conversations = _load();
   }
 
+  Future<List<Conversation>> _load() async => [
+    for (final c in await context.api.conversations())
+      if (c.asProvider == widget.asProvider) c,
+  ];
+
   Future<void> _reload() async {
-    final next = context.api.conversations();
-    setState(() => _conversations = next);
+    final next = _load();
+    setState(() {
+      _conversations = next;
+    });
     await next;
   }
 

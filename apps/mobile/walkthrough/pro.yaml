@@ -1,0 +1,111 @@
+# Someone new becomes a professional; then one who has been there for a while signs in, answers a request and
+# looks around as a customer.
+appId: ma.maalem.app
+name: Work as a professional
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: '.*I am a pro.*'
+    timeout: 120000
+- tapOn: '.*I am a pro.*'
+- extendedWaitUntil:
+    visible: 'First and last name'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 30-sign-up
+- tapOn: 'First and last name'
+- inputText: 'Rachid Bennis'
+- tapOn: 'Email'
+- inputText: 'rachid.bennis@demo.maalem.ma'
+- scrollUntilVisible:
+    element: 'Password.*'
+    centerElement: true
+    timeout: 60000
+- tapOn:
+    text: 'Password.*'
+    index: 0
+- inputText: ${PASSWORD}
+- waitForAnimationToEnd
+- takeScreenshot: 30-signed-up
+- pressKey: Enter
+- runFlow:
+    file: signed-in.yaml
+    env:
+      NEXT: '.*Tell us the essentials.*'
+- waitForAnimationToEnd
+- takeScreenshot: 31-onboarding
+- scrollUntilVisible:
+    element: 'Painting.*'
+    centerElement: true
+    timeout: 60000
+- tapOn: 'Painting.*'
+- scrollUntilVisible:
+    element: 'Create my profile'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 32-onboarding-end
+- tapOn: 'Create my profile'
+- extendedWaitUntil:
+    visible: '.*is reviewing your profile.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 33-new-dashboard
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: 'I already have an account'
+    timeout: 120000
+- tapOn: 'I already have an account'
+- extendedWaitUntil:
+    visible: 'Email'
+    timeout: 60000
+- tapOn: 'Email'
+- inputText: 'youssef.plombier@demo.maalem.ma'
+- pressKey: Enter
+- inputText: ${PASSWORD}
+- pressKey: Enter
+- runFlow:
+    file: signed-in.yaml
+    env:
+      NEXT: '.*Dashboard.*'
+- waitForAnimationToEnd
+- takeScreenshot: 34-dashboard
+- tapOn: '.*Requests.*'
+- extendedWaitUntil:
+    visible: '.*Omar Client.*|.*Amina Customer.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 35-requests
+- tapOn:
+    text: '.*Omar Client.*|.*Amina Customer.*'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Accept'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 36-request
+- launchApp
+- extendedWaitUntil:
+    visible: '.*Earnings.*'
+    timeout: 60000
+- tapOn: '.*Earnings.*'
+- extendedWaitUntil:
+    visible: '.*Request a transfer.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 37-earnings
+- tapOn: 'Account.*'
+- extendedWaitUntil:
+    visible: '.*Find a pro.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 38-account
+- tapOn: '.*Find a pro.*'
+- extendedWaitUntil:
+    visible: '.*Plumbing.*'
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 39-as-a-customer

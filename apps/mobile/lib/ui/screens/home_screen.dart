@@ -8,6 +8,7 @@ import '../../state/scope.dart';
 import '../../theme.dart';
 import '../l10n.dart';
 import '../layout.dart';
+import '../paths.dart';
 import '../widgets/common.dart';
 import '../widgets/provider_tile.dart';
 
@@ -304,7 +305,7 @@ class _BecomePro extends StatelessWidget {
           const SizedBox(height: 4),
           Text(l.homeBecomeProText, style: TextStyle(color: Theme.of(context).colorScheme.onSurface)),
           const SizedBox(height: 12),
-          FilledButton(onPressed: () => context.push('/pro/onboarding'), child: Text(l.homeBecomeProCta)),
+          FilledButton(onPressed: () => context.push(onboardingPath), child: Text(l.homeBecomeProCta)),
         ],
       ),
     );

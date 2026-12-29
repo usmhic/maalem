@@ -7,6 +7,7 @@ import 'package:maalem/app.dart';
 import 'package:maalem/routing/router.dart';
 import 'package:maalem/state/language.dart';
 import 'package:maalem/state/session.dart';
+import 'package:maalem/state/view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_backend.dart';
@@ -37,7 +38,7 @@ const phoneOnItsSide = Size(844, 390);
 const tablet = Size(800, 1280);
 const tabletOnItsSide = Size(1366, 1024);
 
-/// Start the app in a [window], signed in or not, in [language].
+/// Start the app in a [window], signed in or not, in [language]. On a [newPhone] it opens for the first time.
 Future<TestApp> pumpApp(
   WidgetTester tester, {
   bool signedIn = false,
@@ -46,6 +47,7 @@ Future<TestApp> pumpApp(
   FakeBackend? backend,
   Size window = phone,
   bool dark = false,
+  bool newPhone = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   await initializeDateFormatting('fr_MA');
@@ -59,9 +61,10 @@ Future<TestApp> pumpApp(
   final fake = backend ?? FakeBackend(signedInAsProvider: provider);
   final api = await fake.api(signedIn: signedIn);
   final session = Session(api);
-  final router = buildRouter(session);
+  final view = ViewController(session, welcomed: !newPhone);
+  final router = buildRouter(session, view);
   final controller = LanguageController(initial: language);
-  await tester.pumpWidget(MaalemApp(api: api, session: session, language: controller, router: router));
+  await tester.pumpWidget(MaalemApp(api: api, session: session, language: controller, view: view, router: router));
   await session.restore();
   await tester.pumpAndSettle();
   return TestApp(fake, session, router, controller);

@@ -412,7 +412,8 @@ export interface paths {
 		};
 		/**
 		 * Unread messages
-		 * @description Number of unread messages across all conversations.
+		 * @description Number of unread messages across all conversations, or only those where the user is the
+		 *     customer or the professional (``role``).
 		 */
 		get: operations['maalem_messaging_api_unread'];
 		put?: never;
@@ -5011,7 +5012,9 @@ export interface operations {
 	};
 	maalem_messaging_api_unread: {
 		parameters: {
-			query?: never;
+			query?: {
+				role?: ('customer' | 'provider') | null;
+			};
 			header?: never;
 			path?: never;
 			cookie?: never;

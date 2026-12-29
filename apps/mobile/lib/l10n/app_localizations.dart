@@ -1582,7 +1582,7 @@ abstract class AppLocalizations {
   /// No description provided for @proOnboardingIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Présentez votre activité. Notre équipe vérifie chaque profil avant sa mise en ligne.'**
+  /// **'Dites-nous l’essentiel. Le reste se complète ensuite, à votre rythme.'**
   String get proOnboardingIntro;
 
   /// No description provided for @proDisplayName.
@@ -1678,7 +1678,7 @@ abstract class AppLocalizations {
   /// No description provided for @proStatusPending.
   ///
   /// In fr, this message translates to:
-  /// **'Votre profil est en cours de vérification par l’équipe Maalem.'**
+  /// **'Votre profil est en cours de vérification par l’équipe Maalem. Préparez vos services et vos horaires en attendant.'**
   String get proStatusPending;
 
   /// No description provided for @proStatusApproved.
@@ -1696,7 +1696,7 @@ abstract class AppLocalizations {
   /// No description provided for @proStatusRejected.
   ///
   /// In fr, this message translates to:
-  /// **'Votre profil n’a pas été validé. Contactez le support.'**
+  /// **'Votre profil n’a pas été validé. Corrigez ce que dit le message de l’équipe, puis renvoyez-le.'**
   String get proStatusRejected;
 
   /// No description provided for @proPendingRequests.
@@ -2592,6 +2592,156 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible de joindre Maalem. Vérifiez votre connexion.'**
   String get errorsNetwork;
+
+  /// No description provided for @authRoleCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je cherche un pro'**
+  String get authRoleCustomer;
+
+  /// No description provided for @authRoleCustomerText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver et payer en ligne'**
+  String get authRoleCustomerText;
+
+  /// No description provided for @authRoleProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis un pro'**
+  String get authRoleProvider;
+
+  /// No description provided for @authRoleProviderText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir des demandes'**
+  String get authRoleProviderText;
+
+  /// No description provided for @authCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre ville'**
+  String get authCity;
+
+  /// No description provided for @proStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre métier'**
+  String get proStep1;
+
+  /// No description provided for @proStep1Text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une minute pour commencer.'**
+  String get proStep1Text;
+
+  /// No description provided for @proStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services et horaires'**
+  String get proStep2;
+
+  /// No description provided for @proStep2Text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos prix, vos jours, vos photos.'**
+  String get proStep2Text;
+
+  /// No description provided for @proStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise en ligne'**
+  String get proStep3;
+
+  /// No description provided for @proStep3Text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre équipe vérifie, puis les demandes arrivent.'**
+  String get proStep3Text;
+
+  /// No description provided for @proHeadlineExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : plombier à Casablanca depuis 10 ans'**
+  String get proHeadlineExample;
+
+  /// No description provided for @proCorrectProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger mon profil'**
+  String get proCorrectProfile;
+
+  /// No description provided for @proSendAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer pour validation'**
+  String get proSendAgain;
+
+  /// No description provided for @proStepsDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {all}'**
+  String proStepsDone(int done, int all);
+
+  /// No description provided for @proNoRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune nouvelle demande. Elles arrivent ici et par notification.'**
+  String get proNoRequests;
+
+  /// No description provided for @errorsAccountSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte est suspendu. Écrivez au support pour en savoir plus.'**
+  String get errorsAccountSuspended;
+
+  /// No description provided for @appTabHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get appTabHome;
+
+  /// No description provided for @appWelcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu’est-ce qui vous amène ?'**
+  String get appWelcome;
+
+  /// No description provided for @appHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai déjà un compte'**
+  String get appHaveAccount;
+
+  /// No description provided for @appChangeLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pourrez changer plus tard, dans votre compte.'**
+  String get appChangeLater;
+
+  /// No description provided for @appSeeAsCustomerText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir l’app comme un client.'**
+  String get appSeeAsCustomerText;
+
+  /// No description provided for @appBackToProText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes, horaires et revenus.'**
+  String get appBackToProText;
+
+  /// No description provided for @appShowPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get appShowPassword;
+
+  /// No description provided for @appHidePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get appHidePassword;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

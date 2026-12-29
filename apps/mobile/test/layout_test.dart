@@ -65,12 +65,24 @@ void main() {
           '/pro/profile',
           '/pro/earnings',
           '/pro/reviews',
+          '/pro/messages',
+          '/pro/account',
         ]) {
           await app.go(tester, path);
           await _readAll(tester, path);
         }
       });
     }
+
+    testWidgets('the first screens fit $name', (tester) async {
+      for (final language in ['fr', 'ar']) {
+        await pumpApp(tester, window: window, language: language, newPhone: true);
+        await _readAll(tester, '/welcome');
+      }
+      final app = await pumpApp(tester, signedIn: true, window: window);
+      await app.go(tester, '/pro/onboarding');
+      await _readAll(tester, '/pro/onboarding');
+    });
 
     testWidgets('the forms to sign in fit $name', (tester) async {
       final app = await pumpApp(tester, window: window);

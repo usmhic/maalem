@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n.dart';
+import '../paths.dart';
 import 'common.dart';
 
 /// Shown in a tab when the visitor is not signed in.
@@ -20,14 +21,8 @@ class SignInPrompt extends StatelessWidget {
       message: message,
       action: Column(
         children: [
-          FilledButton(
-            onPressed: () => context.push('/login?next=${Uri.encodeComponent(next)}'),
-            child: Text(l.authLogin),
-          ),
-          TextButton(
-            onPressed: () => context.push('/register?next=${Uri.encodeComponent(next)}'),
-            child: Text(l.authRegister),
-          ),
+          FilledButton(onPressed: () => context.push(loginPath(next)), child: Text(l.authLogin)),
+          TextButton(onPressed: () => context.push(registerPath(next)), child: Text(l.authRegister)),
         ],
       ),
     );

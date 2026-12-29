@@ -6,16 +6,25 @@ import 'routing/router.dart';
 import 'state/language.dart';
 import 'state/scope.dart';
 import 'state/session.dart';
+import 'state/view.dart';
 import 'theme.dart';
 import 'ui/l10n.dart';
 
 /// Root widget: theme, localisation in French, Arabic (right to left), English and Spanish, and routes.
 class MaalemApp extends StatefulWidget {
-  const MaalemApp({super.key, required this.api, required this.session, required this.language, this.router});
+  const MaalemApp({
+    super.key,
+    required this.api,
+    required this.session,
+    required this.language,
+    required this.view,
+    this.router,
+  });
 
   final MaalemApi api;
   final Session session;
   final LanguageController language;
+  final ViewController view;
 
   /// Tests may pass their own router; the app builds one otherwise.
   final GoRouter? router;
@@ -26,7 +35,7 @@ class MaalemApp extends StatefulWidget {
 
 class _MaalemAppState extends State<MaalemApp> {
   late final AppLifecycleListener _lifecycle;
-  late final GoRouter _router = widget.router ?? buildRouter(widget.session);
+  late final GoRouter _router = widget.router ?? buildRouter(widget.session, widget.view);
 
   @override
   void initState() {
@@ -55,6 +64,7 @@ class _MaalemAppState extends State<MaalemApp> {
       api: widget.api,
       session: widget.session,
       language: widget.language,
+      view: widget.view,
       child: ListenableBuilder(
         listenable: widget.session,
         builder: (context, _) => MaterialApp.router(
