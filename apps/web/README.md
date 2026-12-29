@@ -30,11 +30,14 @@ pnpm api:types           # regenerate API types after changing the API
 
 ## Routes
 
-| Area         | Routes                                                                                                                            |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Public       | `/`, `/pros` (search), `/pros/[slug]`, `/pros/[slug]/book`, `/login`, `/register`                                                 |
-| Customer     | `/bookings`, `/bookings/[ref]`, `/messages`, `/messages/[id]`, `/notifications`, `/account`, `/disputes/[id]`                     |
-| Professional | `/pro/onboarding`, `/pro`, `/pro/bookings`, `/pro/services`, `/pro/availability`, `/pro/profile`, `/pro/earnings`, `/pro/reviews` |
-| Staff        | `/staff`                                                                                                                          |
+| Space        | Folder                     | Routes                                                                                                                                                                                               |
+| ------------ | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public       | `routes/(site)`            | `/`, `/pros` (search), `/pros/[slug]`, `/pros/[slug]/book`, `/login`, `/register`, `/forgot-password`, `/reset-password`                                                                             |
+| Customer     | `routes/(site)`            | `/bookings`, `/bookings/[ref]`, `/messages`, `/messages/[id]`, `/notifications`, `/account`, `/disputes/[id]`, `/pro/onboarding`                                                                     |
+| Professional | `routes/(workspace)/pro`   | `/pro`, `/pro/bookings`, `/pro/bookings/[ref]`, `/pro/messages`, `/pro/services`, `/pro/availability`, `/pro/profile`, `/pro/earnings`, `/pro/reviews`, `/pro/notifications`, `/pro/disputes/[id]`   |
+| Staff        | `routes/(workspace)/staff` | `/staff`, `/staff/professionals`, `/staff/people`, `/staff/bookings`, `/staff/disputes`, `/staff/payments`, `/staff/reviews`, `/staff/cities`, `/staff/categories`, `/staff/fees`, `/staff/activity` |
 
-A booking has one detail page, `/bookings/[ref]`. It shows the customer's or the professional's actions depending on who is viewing it.
+The site has a header and a footer (`SiteFrame`); the workspaces share a sidebar and their building
+blocks in `lib/components/workspace/`. Pages that customers and professionals both have (a booking, a
+dispute, messages, notifications) are written once in `lib/views/`, with their server part in
+`lib/server/views/`: the route only says for which space it is, and sends the other side to its own page.

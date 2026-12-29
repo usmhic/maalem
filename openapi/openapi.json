@@ -1571,12 +1571,22 @@
           "status": {
             "title": "Status",
             "type": "string"
+          },
+          "viewer_role": {
+            "enum": [
+              "customer",
+              "provider",
+              "staff"
+            ],
+            "title": "Viewer Role",
+            "type": "string"
           }
         },
         "required": [
           "id",
           "booking_reference",
           "booking_title",
+          "viewer_role",
           "opened_by_role",
           "reason",
           "description",
@@ -4252,6 +4262,18 @@
       },
       "RegisterIn": {
         "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City slug; the default city when left out",
+            "title": "City"
+          },
           "email": {
             "maxLength": 254,
             "title": "Email",
@@ -11294,7 +11316,7 @@
     },
     "/api/v1/staff/payouts": {
       "get": {
-        "description": "Payout requests with a given status, oldest first. Paginated.",
+        "description": "Payout requests with a given status: the oldest request first, the latest decision first.\nPaginated.",
         "operationId": "maalem_backoffice_api_list_payouts",
         "parameters": [
           {

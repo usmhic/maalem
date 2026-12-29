@@ -33,13 +33,16 @@ from the demo data by [tools/screenshots](tools/screenshots/web.mjs) and
 - **Customers** search professionals by service, city, district, price and rating, see their
   services, reviews and free slots, book a visit or a consultation, pay online, message the
   professional, follow the booking, leave a review and open a dispute.
-- **Professionals** go through onboarding, publish fixed, hourly, per m² or on-quote services,
+- **Professionals** open their profile in a minute, complete it step by step, publish fixed, hourly, per m² or on-quote services,
   set weekly hours and time off, accept or decline requests, send quotes, and follow their
   earnings and payouts.
-- **Staff** approve professionals, resolve disputes and pay out earnings from the back office
-  and the Django admin.
+- **Staff** run the platform from a back office on the web: figures of the month, new profiles to
+  approve, accounts to suspend or restore, bookings, disputes, transfers and refunds, reviews,
+  cities and districts, trades, fees, and a log of what the team did.
+- **A space for each**: customers use the site, professionals and staff get a workspace with its own
+  menu, and everyone lands in theirs after signing in.
 - **Payments** through the CMI gateway used by Moroccan banks, or a sandbox gateway for
-  development and staging. Fees and commissions come from policies editable in the admin.
+  development and staging. Fees and commissions come from rules edited in the back office.
 - **All of Morocco**: Casablanca, Rabat, Marrakech, Tangier, Fès and Agadir at launch, each
   with its districts. Cities are data with their own country and time zone, so a new city,
   or a first one abroad, needs no code ([how](docs/scaling.md#beyond-morocco)).
@@ -75,7 +78,10 @@ Every demo account uses the password `maalem-demo`:
 | `amina@demo.maalem.ma`, `omar@demo.maalem.ma` | Customers |
 | `youssef.plombier@demo.maalem.ma`, `karim.elec@demo.maalem.ma`, `hamid.peinture@demo.maalem.ma` | Professionals in Tangier |
 | `rachid.froid@`, `nadia.jardins@`, `salma.clean@`, `driss.zellige@`, `ayoub.menuiserie@demo.maalem.ma` | Professionals in Casablanca, Rabat, Marrakech, Fès and Agadir |
-| `staff@demo.maalem.ma` | Staff (back office and `/admin/`) |
+| `leila@demo.maalem.ma`, `mehdi@demo.maalem.ma`, `sofia@demo.maalem.ma` | Customers with a month of bookings behind them |
+| `samira.serrures@demo.maalem.ma` | Professional waiting for approval |
+| `staff@demo.maalem.ma` | Staff: everyday work in the back office (`/staff`) |
+| `admin@demo.maalem.ma` | Administrator: also cities, trades, fees and who is staff |
 
 The demo uses the sandbox payment gateway, whose checkout page lets you approve or refuse
 a payment. To run the stack on a server with a domain name and HTTPS, see

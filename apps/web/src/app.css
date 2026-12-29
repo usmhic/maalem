@@ -317,6 +317,11 @@ label,
 	gap: 0.3rem;
 }
 
+/* Side by side, the inputs line up even when one label takes two lines. */
+.grid > .field {
+	align-content: end;
+}
+
 .field .hint {
 	font-weight: 400;
 	color: var(--ink-500);
@@ -534,6 +539,21 @@ dl.summary .total {
 	gap: 0.75rem;
 }
 
+/* A list of people or things to act on: what it is, then the buttons. */
+.rows > li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.rows > li > :first-child {
+	flex: 1 1 18rem;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
 .empty {
 	text-align: center;
 	padding: 2rem 1rem;
@@ -577,6 +597,19 @@ dl.summary .total {
 	overflow: hidden;
 	clip: rect(0 0 0 0);
 	white-space: nowrap;
+}
+
+.skip {
+	position: absolute;
+	inset-inline-start: -999px;
+}
+
+.skip:focus {
+	inset-inline-start: 1rem;
+	inset-block-start: 1rem;
+	z-index: 10;
+	background: #fff;
+	padding: 0.5rem;
 }
 
 details > summary {

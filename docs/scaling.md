@@ -151,7 +151,7 @@ database (primary, standby and replica) and the number of app servers.
 
 Cities are rows in the `geo` app, not separate deployments: one platform serves them all.
 The launch data has Casablanca, Rabat, Marrakech, Tangier, Fès and Agadir with their main
-districts; adding a city is a migration or a few clicks in the admin
+districts; adding a city is a migration or a few clicks in the back office
 ([architecture.md](architecture.md#cities-and-countries)).
 
 ## Beyond Morocco
@@ -164,8 +164,8 @@ Maalem is built so that a second country is mostly configuration and data, not a
   computed in the professional's city time zone.
 - The interface speaks French, Arabic, English and Spanish, picks the browser's or phone's
   language, and the API answers in the language of `Accept-Language`.
-- Payment gateways are pluggable (`PAYMENT_GATEWAYS`), and fees come from policies edited in
-  the admin.
+- Payment gateways are pluggable (`PAYMENT_GATEWAYS`), and fees come from rules edited in
+  the back office.
 - Cities and the default city are data and settings (`DEFAULT_CITY`), never code.
 
 **Still Moroccan today**, and what to change when a first city abroad is planned:

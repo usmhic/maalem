@@ -1719,7 +1719,8 @@ export interface paths {
 		};
 		/**
 		 * Payout requests
-		 * @description Payout requests with a given status, oldest first. Paginated.
+		 * @description Payout requests with a given status: the oldest request first, the latest decision first.
+		 *     Paginated.
 		 */
 		get: operations['maalem_backoffice_api_list_payouts'];
 		put?: never;
@@ -2671,6 +2672,11 @@ export interface components {
 			resolved_at: string | null;
 			/** Status */
 			status: string;
+			/**
+			 * Viewer Role
+			 * @enum {string}
+			 */
+			viewer_role: 'customer' | 'provider' | 'staff';
 		};
 		/**
 		 * DisputeReason
@@ -3631,6 +3637,11 @@ export interface components {
 		RefundStatus: 'succeeded' | 'manual_required' | 'failed';
 		/** RegisterIn */
 		RegisterIn: {
+			/**
+			 * City
+			 * @description City slug; the default city when left out
+			 */
+			city?: string | null;
 			/** Email */
 			email: string;
 			/** Full Name */

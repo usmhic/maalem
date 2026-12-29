@@ -37,7 +37,7 @@ Gunicorn. Django apps under `maalem/`:
 | `messaging` | Conversations between a customer and a professional |
 | `notifications` | In-app notifications, emails, push devices and background tasks |
 | `disputes` | Disputes on a booking, their messages and resolution |
-| `backoffice` | Staff endpoints: approvals, disputes, payouts, statistics |
+| `backoffice` | Staff endpoints: figures, people, approvals, bookings, disputes, money, reviews, cities, trades, fees, and the log of staff actions |
 
 Business rules live in each app's `services.py`; `api.py` modules only validate input,
 check permissions and call services. This keeps the rules testable without HTTP and
@@ -46,7 +46,8 @@ shared between the API, the admin and management commands.
 Other entry points:
 
 - `/pay/…`: server-rendered checkout and gateway callback pages (CMI posts back here).
-- `/<DJANGO_ADMIN_URL>`: the Django admin, for staff. Fee policies are edited here.
+- `/<DJANGO_ADMIN_URL>`: the Django admin, for looking into the data. Everyday work, fees included, happens in the
+  back office of the web app, which also writes the log.
 - `/health/`: liveness and readiness, also checks the database.
 - `/api/v1/docs`: interactive API documentation.
 
@@ -57,6 +58,22 @@ browser only talks to SvelteKit, which calls the API with the user's tokens kept
 `httpOnly` cookies. Pages use form actions, so they work without JavaScript. Types for
 every API call are generated from `openapi/openapi.json`. See
 [apps/web/README.md](../apps/web/README.md).
+
+Each kind of user has their own space, all in the same app:
+
+| Space | Who | Frame |
+| --- | --- | --- |
+| `/` | Customers, visitors | The site: header, footer |
+| `/pro` | Professionals | Workspace: a sidebar, a row of sections on phones |
+| `/staff` | Staff | The same workspace |
+
+Signing in opens one's own space, and a page that two sides share (a booking, a dispute, messages)
+exists in each and sends the other side to its own. Staff work on the web only: the mobile app has no
+staff pages.
+
+There are two levels of staff. Staff (`is_staff`) see everything and do the everyday work.
+Administrators (`is_superuser`) also change cities, trades and fees, and choose who is staff. Every change
+goes through a service of `backoffice`, which records who did it.
 
 ### Mobile app (`apps/mobile`)
 
@@ -138,8 +155,8 @@ city: they read `GET /cities` and `GET /cities/{slug}/districts`, and `/config` 
 default city (`DEFAULT_CITY`, Casablanca unless set).
 
 To open a city, add it with its districts in a data migration (see
-`apps/api/maalem/geo/migrations/0006_morocco_cities.py`) or in the admin, then mark it
-active. Searches, bookings and availability work in it at once. What a city in another
+`apps/api/maalem/geo/migrations/0006_morocco_cities.py`) or in the back office (**Cities**),
+then open it. Searches, bookings and availability work in it at once. What a city in another
 country still needs is in [scaling.md](scaling.md#beyond-morocco).
 
 ## Key decisions

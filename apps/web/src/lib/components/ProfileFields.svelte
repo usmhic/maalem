@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Translator } from '#lib/i18n/index.ts';
 	import type { Category, District } from '#lib/types.ts';
-	import CategoryIcon from '#lib/components/CategoryIcon.svelte';
+	import TradeFields from './TradeFields.svelte';
 
 	interface Values {
 		display_name: string;
@@ -51,40 +51,7 @@
 	<label for="bio">{t('pro.bio')}</label>
 	<textarea id="bio" name="bio" rows="5" maxlength="3000">{values.bio}</textarea>
 </div>
-<fieldset class="field">
-	<legend>{t('pro.categories')}</legend>
-	<div class="chips">
-		{#each categories as c (c.slug)}
-			<label class="chip check">
-				<input
-					type="checkbox"
-					name="categories"
-					value={c.slug}
-					checked={values.categories.includes(c.slug)}
-				/>
-				<CategoryIcon icon={c.icon} />
-				{c.name}
-			</label>
-		{/each}
-	</div>
-</fieldset>
-<fieldset class="field">
-	<legend>{t('pro.districts')}</legend>
-	<span class="hint">{t('pro.districtsHint')}</span>
-	<div class="chips">
-		{#each districts as d (d.slug)}
-			<label class="chip check">
-				<input
-					type="checkbox"
-					name="districts"
-					value={d.slug}
-					checked={values.districts.includes(d.slug)}
-				/>
-				{d.name}
-			</label>
-		{/each}
-	</div>
-</fieldset>
+<TradeFields {t} {categories} {districts} chosen={values} />
 <div class="grid two">
 	<div class="field">
 		<label for="years">{t('pro.years')}</label>

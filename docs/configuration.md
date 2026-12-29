@@ -97,7 +97,7 @@ These apply to `staging` and `production` only.
 | `PAYOUT_MINIMUM_AMOUNT` | `10000` (100 MAD) | Smallest payout a professional can request, in centimes. |
 
 Fees, commissions, the free cancellation delay and the dispute window are not environment
-variables: they are fee policies, edited in the Django admin.
+variables: they are fee rules, edited in the back office (**Fees**).
 
 ### Payments
 

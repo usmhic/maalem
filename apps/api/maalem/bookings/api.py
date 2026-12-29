@@ -76,7 +76,7 @@ def _fees_dict(fees: FeeBreakdown | None) -> dict[str, Any]:
     }
 
 
-def _role(booking: Booking, user: User) -> Literal["customer", "provider", "staff"]:
+def viewer_role(booking: Booking, user: User) -> Literal["customer", "provider", "staff"]:
     if booking.customer_id == user.pk:
         return "customer"
     if booking.provider.user_id == user.pk:
@@ -98,7 +98,7 @@ def _counterpart(booking: Booking, role: str) -> dict[str, Any]:
 
 
 def _list_item(booking: Booking, user: User) -> dict[str, Any]:
-    role = _role(booking, user)
+    role = viewer_role(booking, user)
     fees = payments.booking_fees(booking)
     return {
         "reference": booking.reference,
@@ -188,7 +188,7 @@ def booking_detail(booking: Booking, user: User) -> dict[str, Any]:
     """
     from maalem.messaging.models import Conversation
 
-    role = _role(booking, user)
+    role = viewer_role(booking, user)
     fees = payments.booking_fees(booking)
     payment = booking.payments.order_by("-created_at").first()
     earning = getattr(booking, "earning", None)

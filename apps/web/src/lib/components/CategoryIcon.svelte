@@ -31,6 +31,8 @@
 		handyman: Drill,
 		moving: Truck
 	};
+
+	export const CATEGORY_ICONS = Object.keys(ICONS);
 </script>
 
 <script lang="ts">

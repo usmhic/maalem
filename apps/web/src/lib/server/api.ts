@@ -140,6 +140,27 @@ export function requireUser(locals: App.Locals, url: URL): NonNullable<App.Local
 	return locals.user;
 }
 
+/** Only staff see the back office. The API checks it again for every call. */
+export function requireStaff(locals: App.Locals, url: URL): NonNullable<App.Locals['user']> {
+	const user = requireUser(locals, url);
+	if (!user.roles.includes('staff')) error(403, { message: 'Forbidden', code: 'forbidden' });
+	return user;
+}
+
+/** The page of a list asked for with `?page=`. */
+export const pageNumber = (url: URL): number =>
+	Math.max(1, Math.trunc(Number(url.searchParams.get('page'))) || 1);
+
+/** A filter of the address, if it is one of the values that exist. */
+export function filterValue<T extends string>(
+	url: URL,
+	name: string,
+	allowed: readonly T[]
+): T | undefined {
+	const value = url.searchParams.get(name);
+	return allowed.find((item) => item === value);
+}
+
 /** Run an API call from a form action: `{ success: true }` or a displayable failure. */
 export async function perform(
 	call: Promise<{ data?: unknown; error?: unknown; response: Response }>,

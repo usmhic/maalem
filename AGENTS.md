@@ -75,7 +75,9 @@ work right to left. Text that people write (bios, reviews, messages) keeps its o
 country and time zone, and `DEFAULT_CITY` names the one to start from.
 
 **Web app.** The browser never sees API tokens: server code (`+page.server.ts`, form
-actions) calls the API through `locals.api`. Pages work without JavaScript.
+actions) calls the API through `locals.api`. Pages work without JavaScript. A page that
+customers and professionals share is written once in `lib/views/`, with its server part in
+`lib/server/views/`.
 
 **Database.** Add a migration for every model change (`uv run python manage.py
 makemigrations`), never edit an applied one, and keep migrations backwards compatible with
@@ -100,8 +102,11 @@ Demo data is fictional (`@demo.maalem.ma`).
   `apps/api/tests/`. New routers are mounted in `apps/api/config/api.py`. Then `make openapi`.
 - **A model field:** edit `<app>/models.py`, `uv run python manage.py makemigrations`, expose
   it in a schema if clients need it, test it.
-- **A web page:** `apps/web/src/routes/<path>/+page.server.ts` (load data and form actions
-  through `locals.api`) and `+page.svelte`; texts in `i18n/{fr,ar,en,es}.ts`.
+- **A web page:** in the space it belongs to, `(site)`, `(workspace)/pro` or `(workspace)/staff`, a
+  `+page.server.ts` (load data and form actions through `locals.api`) and a `+page.svelte`; texts in `i18n/{fr,ar,en,es}.ts`.
+- **A staff action:** a rule in the app it belongs to, a route in `maalem/backoffice/` that calls
+  `services.record(…)` in the same transaction, a text under `staff.did` in the web dictionaries, and a
+  `FormDialog` that says what will happen. On the web only: the mobile app has no staff pages.
 - **A mobile screen:** `apps/mobile/lib/ui/screens/`, its route in `lib/routing/router.dart`, API
   calls in `lib/api/maalem_api.dart`, texts in `lib/l10n/app_{fr,ar}.arb`, a widget test.
 - **A setting:** see Configuration above.

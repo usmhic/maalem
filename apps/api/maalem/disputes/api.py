@@ -1,12 +1,13 @@
 """Disputes on bookings, for their customer and professional."""
 
 from datetime import datetime
+from typing import Literal
 
 from django.db.models import Q
 from django.http import HttpRequest
 from ninja import Field, Router, Schema, Status
 
-from maalem.bookings.api import get_booking_for
+from maalem.bookings.api import get_booking_for, viewer_role
 from maalem.core.auth import current_user, jwt_auth
 from maalem.core.errors import NotFound
 
@@ -38,6 +39,7 @@ class DisputeOut(Schema):
     id: int
     booking_reference: str
     booking_title: str
+    viewer_role: Literal["customer", "provider", "staff"]
     opened_by_role: str
     reason: str
     description: str
@@ -57,6 +59,7 @@ def dispute_dict(dispute: Dispute, user) -> dict[str, object]:
         "id": dispute.pk,
         "booking_reference": booking.reference,
         "booking_title": booking.title,
+        "viewer_role": viewer_role(booking, user),
         "opened_by_role": "customer" if dispute.opened_by_id == booking.customer_id else "provider",
         "reason": dispute.reason,
         "description": dispute.description,

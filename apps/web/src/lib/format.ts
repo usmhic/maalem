@@ -15,6 +15,14 @@ export function mad(centimes: number | null | undefined, lang: Lang): string {
 	}).format(centimes / 100);
 }
 
+/** A share the API gives as a decimal text, such as "2.50", as "2.5%". */
+export function percent(value: string | number, lang: Lang): string {
+	return new Intl.NumberFormat(locale(lang), {
+		style: 'percent',
+		maximumFractionDigits: 2
+	}).format(Number(value) / 100);
+}
+
 export function dateTime(value: string | Date | null | undefined, lang: Lang): string {
 	if (!value) return '—';
 	return new Intl.DateTimeFormat(locale(lang), {
@@ -40,6 +48,15 @@ export function time(value: string | Date, lang: Lang): string {
 		hour: '2-digit',
 		minute: '2-digit'
 	}).format(new Date(value));
+}
+
+/** A day without a time, such as "2026-12-20", as "20 Dec". No time zone moves it. */
+export function day(isoDate: string, lang: Lang): string {
+	return new Intl.DateTimeFormat(locale(lang), {
+		timeZone: 'UTC',
+		day: 'numeric',
+		month: 'short'
+	}).format(new Date(`${isoDate}T00:00:00Z`));
 }
 
 export function dayLabel(isoDate: string, lang: Lang): string {

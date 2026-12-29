@@ -14,7 +14,7 @@ docker compose run --rm api python manage.py seed_demo
 ```
 
 Open <http://localhost:8080> (the site) and <http://localhost:8025> (the mailbox, empty for
-now). The demo created a staff member, two customers and eight professionals spread over
+now). The demo created an administrator, a staff member, customers and professionals spread over
 six cities, from Casablanca to Agadir, all with the password `maalem-demo`.
 
 Keep these two helpers in your terminal for the rest of the tutorial:
@@ -41,6 +41,8 @@ Before any code, click around as a customer would:
   in Tangier and look at the services, reviews and free slots.
 - Sign in as `amina@demo.maalem.ma` (password `maalem-demo`) and open **Réservations**: the
   demo created bookings in several states for this account.
+- Sign out and in again as `youssef.plombier@demo.maalem.ma`, then as `admin@demo.maalem.ma`: a
+  professional and the team each land in their own workspace.
 - Open the language menu (the globe) and pick العربية: the whole page turns right to left.
   English and Spanish are there too.
 - Open <http://localhost:8080/api/v1/docs>: every endpoint of the API, with a "Try it out"

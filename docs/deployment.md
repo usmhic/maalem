@@ -81,7 +81,8 @@ and ports 80 and 443 open.
    cities and their districts, the service categories and a default fee policy) before the API starts.
    Caddy requests a TLS certificate for `DOMAIN` on its first start.
 
-4. Create a staff account for the admin and the back office:
+4. Create the administrator's account. It opens the back office (`/staff`) and the Django admin, and makes
+   other accounts staff from **Accounts**:
 
    ```sh
    docker compose run --rm api python manage.py createsuperuser

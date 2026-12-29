@@ -35,6 +35,15 @@ def test_register_login_and_me() -> None:
     assert me["full_name"] == "Nouvel Utilisateur"
 
 
+def test_register_in_a_city() -> None:
+    new = {"full_name": "Rania Idrissi", "password": "Tr3s-solide!"}
+    api = Api()
+    chosen = ok(api.post("/auth/register", new | {"email": "a@example.ma", "city": "rabat"}), 201)
+    assert chosen["user"]["city"] == "rabat"
+    unknown = ok(api.post("/auth/register", new | {"email": "b@example.ma", "city": "atlantis"}), 201)
+    assert unknown["user"]["city"] == "casablanca"
+
+
 def test_register_rejects_duplicates_and_weak_passwords() -> None:
     api = Api()
     register(api)

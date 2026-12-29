@@ -82,6 +82,7 @@ class RegisterIn(Schema):
     password: str = Field(min_length=8, max_length=128)
     phone: str = ""
     preferred_language: Literal["fr", "ar", "en", "es"] = "fr"
+    city: str | None = Field(None, description="City slug; the default city when left out")
 
     @field_validator("email")
     @classmethod
@@ -153,6 +154,16 @@ def _token_response(user: User, pair: tokens.TokenPair) -> dict[str, object]:
     }
 
 
+def _open_city(slug: str | None) -> City | None:
+    """The open city asked for, or the default one."""
+    cities = City.objects.filter(is_active=True)
+    return (
+        cities.filter(slug=slug or settings.DEFAULT_CITY_SLUG).first()
+        or cities.filter(slug=settings.DEFAULT_CITY_SLUG).first()
+        or cities.order_by("sort_order").first()
+    )
+
+
 def _user_agent(request: HttpRequest) -> str:
     return request.headers.get("User-Agent", "")
 
@@ -178,8 +189,7 @@ def register(request: HttpRequest, payload: RegisterIn):
             full_name=payload.full_name,
             phone=payload.phone,
             preferred_language=payload.preferred_language,
-            city=City.objects.filter(slug=settings.DEFAULT_CITY_SLUG, is_active=True).first()
-            or City.objects.filter(is_active=True).order_by("sort_order").first(),
+            city=_open_city(payload.city),
         )
         pair = tokens.issue_tokens(user, _user_agent(request))
     return Status(201, _token_response(user, pair))

@@ -268,9 +268,12 @@ def _payout(reference: str) -> Payout:
 @router.get("/payouts", response=list[StaffPayoutOut], summary="Payout requests")
 @paginate(PageNumberPagination, page_size=50)
 def list_payouts(request: HttpRequest, status: Literal["requested", "paid", "rejected"] = "requested"):
-    """Payout requests with a given status, oldest first. Paginated."""
+    """Payout requests with a given status: the oldest request first, the latest decision first.
+    Paginated.
+    """
     require_staff(request)
-    return Payout.objects.filter(status=status).select_related("provider").order_by("created_at")
+    order = "created_at" if status == "requested" else "-processed_at"
+    return Payout.objects.filter(status=status).select_related("provider").order_by(order)
 
 
 @router.post(

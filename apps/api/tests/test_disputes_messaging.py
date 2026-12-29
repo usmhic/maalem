@@ -39,6 +39,11 @@ def test_dispute_partial_refund(customer, provider, staff) -> None:
     staff_api = Api(staff)
     ok(staff_api.post(f"/disputes/{dispute['id']}/messages", {"body": "Nous examinons."}))
     assert ok(client.get(f"/disputes/{dispute['id']}"))["status"] == "under_review"
+    roles = [
+        ok(who.get(f"/disputes/{dispute['id']}"))["viewer_role"]
+        for who in (client, Api(provider.user), staff_api)
+    ]
+    assert roles == ["customer", "provider", "staff"]
     assert [d["id"] for d in ok(staff_api.get("/staff/disputes"))] == [dispute["id"]]
 
     assert (

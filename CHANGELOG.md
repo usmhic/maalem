@@ -67,6 +67,17 @@ First public version.
 
 ### Added
 
+- A back office where the team does everything on the web: figures of the last thirty days, profiles to
+  approve or refuse with a reason, accounts to suspend or restore, bookings to look up or cancel,
+  disputes, transfers and refunds to confirm, reviews to hide, cities, districts, trades and fees to
+  change, and a log of who did what. Administrators choose who is staff.
+- A workspace for professionals, with its own menu on the side, and their bookings, messages and
+  notifications inside it. Everyone lands in their own space after signing in.
+- Signing up asks whether you look for a professional or are one, and in which city. A new professional
+  gives the essentials in a minute and completes the rest from a list of steps.
+- A professional whose profile is refused reads why, corrects it and sends it again. Refused transfers and
+  suspended profiles are explained by a notification too.
+- The demo data covers a month of bookings, a dispute, a transfer to make and a profile to approve.
 - On GitHub, a robot books a professional with the real app on an iPhone simulator and an Android
   emulator each time the app changes on `main`, and keeps the pictures.
 - "Forgot your password?" in the web and mobile apps: an email in the user's language with a link

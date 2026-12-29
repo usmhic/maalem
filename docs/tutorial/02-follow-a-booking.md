@@ -72,7 +72,7 @@ curl -s $API/bookings/estimate -H "Authorization: Bearer $AMINA" -H 'Content-Typ
 
 **Under the hood.** A *fee policy* decides the customer's fee (here 5%) and Youssef's
 commission. Policies are chosen by city, category and kind of booking, and staff edit them
-in the Django admin, not in code. Read `select_policy()` and `compute_fees()` in
+in the back office (**Fees**), not in code. Read `select_policy()` and `compute_fees()` in
 [payments/fees.py](../../apps/api/maalem/payments/fees.py).
 
 🧩 **Staff raise the customer fee to 8% tomorrow. What happens to bookings already paid?**

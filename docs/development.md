@@ -32,7 +32,7 @@ cd apps/api
 cp .env.example .env
 uv run python manage.py migrate
 uv run python manage.py seed_demo            # demo accounts, professionals, bookings
-uv run python manage.py createsuperuser      # optional: your own staff account
+uv run python manage.py createsuperuser      # optional: your own administrator
 uv run python manage.py runserver            # http://localhost:8000/api/v1/docs
 ```
 
@@ -158,5 +158,6 @@ notification texts (`maalem/notifications/templates.py`), and answers in the lan
 - API logs: the `runserver` console, or `docker compose logs -f api worker`.
 - Interactive API docs: `http://localhost:8000/api/v1/docs`; sign in with
   `POST /auth/login` and use the access token with "Authorize".
-- Django admin: `http://localhost:8000/admin/` with `staff@demo.maalem.ma`.
+- Back office: `http://localhost:5173/staff` with `admin@demo.maalem.ma`. The Django admin,
+  `http://localhost:8000/admin/`, shows the raw data to the same account.
 - The web app's server logs API errors in the `pnpm dev` console.
