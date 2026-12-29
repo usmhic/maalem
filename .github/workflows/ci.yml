@@ -159,7 +159,7 @@ jobs:
       # The images are built with the layer cache the Docker images workflow
       # shares, then started as docker-compose.yml names them.
       - name: Build the API image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/api
           load: true
@@ -167,7 +167,7 @@ jobs:
           cache-from: type=gha,scope=api
           cache-to: type=gha,mode=max,scope=api
       - name: Build the web image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/web
           load: true

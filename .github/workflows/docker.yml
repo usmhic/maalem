@@ -54,7 +54,7 @@ jobs:
             type=sha
           labels: |
             org.opencontainers.image.title=maalem-${{ matrix.app }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: apps/${{ matrix.app }}
           platforms: ${{ startsWith(github.ref, 'refs/tags/v') && 'linux/amd64,linux/arm64' || 'linux/amd64' }}
