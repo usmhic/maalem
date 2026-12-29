@@ -6,7 +6,6 @@ import '../../../format.dart';
 import '../../../state/scope.dart';
 import '../../../theme.dart';
 import '../../l10n.dart';
-import '../../layout.dart';
 import '../../tabs.dart';
 import '../../widgets/common.dart';
 import '../../widgets/when_shown.dart';
@@ -178,28 +177,18 @@ class _Figures extends StatelessWidget {
       (l.proAvailable, Fmt.mad(d.available, context.lang), Icons.account_balance_wallet_outlined, '/pro/earnings'),
       (l.proAreaRating, rating, Icons.star_rounded, '/pro/reviews'),
     ];
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth > 560 ? 3 : 2;
-        final width = (constraints.maxWidth - Layout.gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: Layout.gap,
-          runSpacing: Layout.gap,
-          children: [
-            for (final (label, value, icon, path) in figures)
-              SizedBox(
-                width: width,
-                child: _Figure(
-                  label: label,
-                  value: value,
-                  icon: icon,
-                  highlight: label == l.proPendingRequests && d.pendingRequests > 0,
-                  onTap: () => onOpen(path),
-                ),
-              ),
-          ],
-        );
-      },
+    return CardGrid(
+      columnsIn: (width) => width > 560 ? 3 : 2,
+      builder: (_) => [
+        for (final (label, value, icon, path) in figures)
+          _Figure(
+            label: label,
+            value: value,
+            icon: icon,
+            highlight: label == l.proPendingRequests && d.pendingRequests > 0,
+            onTap: () => onOpen(path),
+          ),
+      ],
     );
   }
 }

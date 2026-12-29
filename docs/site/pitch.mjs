@@ -1,7 +1,7 @@
 // Maalem's pitch, laid out like the paperwork of a well-run workshop: a yellow rule, a job sheet, a
 // measured plan and an invoice that adds up.
 import * as theme from './theme.mjs';
-import { actions, figures, list, screens, step } from './parts.mjs';
+import { actions, figures, list, screens, sides, step } from './parts.mjs';
 
 export const pitch = (ctx) => {
   const { site, c, code, t } = ctx;
@@ -16,6 +16,8 @@ ${c.cases.items.map(({ who, title, points }) => `<article><h3>${who}</h3><p>${ti
 
 <section class="plan" id="how"><div class="wrap"><header class="head"><h2>${c.steps.title}</h2><p>${c.steps.lead}</p></header>
 <ol>${c.steps.items.map(([title, text], i) => `<li><div class="plan-text"><h3>${title}</h3><p>${text}</p></div><div class="plan-shot">${step(ctx, i)}</div></li>`).join('')}</ol></div></section>
+
+${sides(ctx)}
 
 ${screens(ctx)}
 

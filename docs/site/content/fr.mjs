@@ -74,6 +74,30 @@ export default {
       ],
     ],
   },
+  sides: {
+    title: 'Chacun son établi',
+    lead: 'Un seul Maalem, trois entrées. Chacun voit ce qui le concerne, et rien d’autre.',
+    items: [
+      [
+        'Le professionnel',
+        'Un métier, une ville, des prix et des horaires : une liste montre ce qu’il reste à faire avant le premier chantier.',
+        [
+          'Les demandes à traiter, et les travaux du jour',
+          'Services, horaires, congés et photos',
+          'Les gains, et les virements à demander',
+        ],
+      ],
+      [
+        'L’équipe',
+        'Une administration, sur le web uniquement, pour ceux qui font tourner Maalem.',
+        [
+          'Rencontrer et approuver chaque professionnel',
+          'Régler litiges, remboursements et virements',
+          'Chaque changement laisse une trace : qui, quoi, quand',
+        ],
+      ],
+    ],
+  },
   screens: {
     title: 'Une application, tous les écrans',
     text: 'Sur iPhone, iPad et Android, à l’atelier ou sur le canapé. Maalem garde partout son bleu et son jaune.',
@@ -139,7 +163,8 @@ export default {
         'Recherche, réservation, devis, avis et litiges',
         'Paiement en ligne avec CMI, conservé jusqu’à la fin des travaux',
         'Un site web, et une application pour iPhone, iPad et Android',
-        'Six villes, quatre langues et un back-office',
+        'Un espace pour chacun : clients, professionnels et équipe',
+        'Six villes et quatre langues',
       ],
     ],
     next: [

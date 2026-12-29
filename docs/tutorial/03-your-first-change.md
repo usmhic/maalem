@@ -135,7 +135,7 @@ of all four dictionaries, next to `freeCancellation`:
 ```
 
 Then show it in the summary of
-[apps/web/src/routes/pros/[slug]/book/+page.svelte](../../apps/web/src/routes/pros/%5Bslug%5D/book/+page.svelte),
+[apps/web/src/routes/(site)/pros/[slug]/book/+page.svelte](../../apps/web/src/routes/(site)/pros/%5Bslug%5D/book/+page.svelte),
 just before the `book.payLater` line:
 
 ```svelte

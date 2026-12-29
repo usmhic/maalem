@@ -70,6 +70,30 @@ export default {
       ],
     ],
   },
+  sides: {
+    title: 'Everyone has their own bench',
+    lead: 'One Maalem, three ways in. You see what you came for, and nothing else.',
+    items: [
+      [
+        'The professional',
+        'A trade, a city, prices and hours: a checklist shows what is left before the first job.',
+        [
+          'Requests to answer, and today’s jobs',
+          'Services, hours, days off and photos',
+          'Earnings, and payouts to ask for',
+        ],
+      ],
+      [
+        'The team behind it',
+        'An admin panel, on the web only, for those who run Maalem.',
+        [
+          'Meet and approve each professional',
+          'Settle disputes, refunds and payouts',
+          'Every change leaves a trace: who, what, when',
+        ],
+      ],
+    ],
+  },
   screens: {
     title: 'One app, every screen',
     text: 'On iPhone, iPad and Android, at the workshop or on the sofa. Maalem keeps its blue and yellow everywhere.',
@@ -132,7 +156,8 @@ export default {
         'Search, booking, quotes, reviews and disputes',
         'Online payment through CMI, held until the job is done',
         'A website, and an app for iPhone, iPad and Android',
-        'Six cities, four languages and a back office',
+        'A place for each: customers, professionals and the team',
+        'Six cities and four languages',
       ],
     ],
     next: [

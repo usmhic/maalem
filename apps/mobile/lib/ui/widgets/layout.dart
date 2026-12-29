@@ -85,16 +85,19 @@ class CardRow extends StatelessWidget {
 
 /// All of a few cards, in as many columns as fit.
 class CardGrid extends StatelessWidget {
-  const CardGrid({super.key, required this.builder});
+  const CardGrid({super.key, required this.builder, this.columnsIn = Layout.columns});
 
   /// The cards to show in this many columns.
   final List<Widget> Function(int columns) builder;
+
+  /// How many columns fit in a width. Small cards take more than the usual.
+  final int Function(double width) columnsIn;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = Layout.columns(constraints.maxWidth);
+        final columns = columnsIn(constraints.maxWidth);
         final cards = builder(columns);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

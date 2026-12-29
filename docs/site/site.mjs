@@ -82,6 +82,8 @@ export default {
   ],
   // The walkthrough's screenshots, by name in shots/<language>/.
   steps: ['phone-home', 'phone-search', 'phone-pro', 'phone-booking', 'phone-dashboard'],
+  // What each side has: a web page and, when they have one, their version of the app.
+  sides: [{ page: 'dashboard', app: 'phone-dashboard' }, { page: 'admin' }],
   // The system, left to right.
   nodes: [
     { id: 'browser', column: 0, name: 'Browser' },

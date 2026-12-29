@@ -209,7 +209,7 @@ checks for that every five minutes (`run_maintenance`).
 
 The web app never shows your token to the browser: its SvelteKit server keeps it in an
 `httpOnly` cookie and calls the API for you. Compare
-[apps/web/src/routes/bookings/[ref]/+page.server.ts](../../apps/web/src/routes/bookings/%5Bref%5D/+page.server.ts)
+[apps/web/src/routes/(site)/bookings/[ref]/+page.server.ts](../../apps/web/src/routes/(site)/bookings/%5Bref%5D/+page.server.ts)
 with the `curl` commands above: it is the same conversation.
 
 ---

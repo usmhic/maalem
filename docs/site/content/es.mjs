@@ -73,6 +73,30 @@ export default {
       ],
     ],
   },
+  sides: {
+    title: 'Cada uno en su banco de trabajo',
+    lead: 'Un solo Maalem, tres entradas. Cada uno ve lo que le toca, y nada más.',
+    items: [
+      [
+        'El profesional',
+        'Un oficio, una ciudad, precios y horarios: una lista muestra lo que falta antes del primer trabajo.',
+        [
+          'Las solicitudes por responder y los trabajos del día',
+          'Servicios, horarios, días libres y fotos',
+          'Las ganancias, y los pagos por pedir',
+        ],
+      ],
+      [
+        'El equipo',
+        'Un panel de administración, solo en la web, para quienes llevan Maalem.',
+        [
+          'Conocer y aprobar a cada profesional',
+          'Resolver disputas, reembolsos y pagos',
+          'Cada cambio deja rastro: quién, qué y cuándo',
+        ],
+      ],
+    ],
+  },
   screens: {
     title: 'Una aplicación, todas las pantallas',
     text: 'En iPhone, iPad y Android, en el taller o en el sofá. Maalem mantiene su azul y su amarillo en todas partes.',
@@ -135,7 +159,8 @@ export default {
         'Búsqueda, reservas, presupuestos, opiniones y disputas',
         'Pago en línea con CMI, guardado hasta terminar el trabajo',
         'Un sitio web y una aplicación para iPhone, iPad y Android',
-        'Seis ciudades, cuatro idiomas y un panel de gestión',
+        'Un espacio para cada uno: clientes, profesionales y equipo',
+        'Seis ciudades y cuatro idiomas',
       ],
     ],
     next: [

@@ -136,6 +136,13 @@ void main() {
     await _shot(tester, '12-provider-night');
   });
 
+  testWidgets('first run', (tester) async {
+    await pumpApp(tester, newPhone: true);
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    await _shot(tester, '13-welcome');
+  });
+
   // The website's phones and its tablet: the same screens in each language.
   for (final language in ['fr', 'en', 'ar', 'es']) {
     testWidgets('website, $language', (tester) async {

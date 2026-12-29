@@ -51,6 +51,7 @@ const desktop = { width: 1280, height: 800 };
 const phone = { width: 390, height: 844 };
 const customer = 'amina@demo.maalem.ma';
 const pro = 'youssef.plombier@demo.maalem.ma';
+const staff = 'admin@demo.maalem.ma';
 
 let page = await session(desktop);
 await shot(page, '/', '01-home');
@@ -79,4 +80,7 @@ await shot(page, '/pros/youssef-plomberie', '14-provider-es');
 await page.locator('details.lang summary').click();
 await page.screenshot({ path: `${out}/15-language-menu-es.png` });
 console.log('saved', '15-language-menu-es');
+page = await session(desktop, 'en', staff);
+await shot(page, '/staff', '16-staff-en');
+await shot(page, '/staff/bookings', '17-staff-bookings-en');
 await browser.close();

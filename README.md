@@ -22,9 +22,10 @@ guide, and [how to start with an AI coding assistant](https://usmhic.github.io/m
 | Web | Mobile | Arabic, right to left |
 | --- | --- | --- |
 | ![Home page: search by service and city, and the six cities served](docs/images/web/01-home.png) | ![Home screen of the mobile app with the cities served](docs/images/mobile/01-home.png) | ![Home page in Arabic](docs/images/web/09-home-ar.png) |
+| ![The back office: what is waiting, and the last thirty days](docs/images/web/16-staff-en.png) | ![The app asks what brings you: find a professional, or offer your services](docs/images/mobile/13-welcome.png) | ![Bookings in the back office, with search and filters](docs/images/web/17-staff-bookings-en.png) |
 | ![Searching professionals in Marrakesh, in English](docs/images/web/13-search-city-en.png) | ![A professional's page in the app, in Spanish](docs/images/mobile/09-provider-es.png) | ![Professional dashboard in Arabic](docs/images/web/11-pro-dashboard-ar.png) |
 
-More screenshots: [web](docs/images/web) (15) and [mobile](docs/images/mobile) (12), taken
+More screenshots: [web](docs/images/web) (17) and [mobile](docs/images/mobile) (13), taken
 from the demo data by [tools/screenshots](tools/screenshots/web.mjs) and
 [the app's screenshot test](apps/mobile/tool/screenshots/screenshots_test.dart).
 

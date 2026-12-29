@@ -20,5 +20,6 @@ export default {
     { name: 'home', device: 'desktop', path: () => '/' },
     { name: 'search', device: 'desktop', path: () => '/pros' },
     { name: 'dashboard', device: 'desktop', as: pro, path: () => '/pro' },
+    { name: 'admin', device: 'desktop', as: 'admin@demo.maalem.ma', path: () => '/staff' },
   ],
 };

@@ -104,6 +104,16 @@ export default {
           'Every change of status goes through one function that checks it and writes it to the history.',
           'A new status touches the API and every client.',
         ],
+        [
+          'One app, two versions',
+          'Customers and professionals each get their own tabs and pages. Your account decides which, so nobody wades through the other side.',
+          'Every change has to be tried from both sides.',
+        ],
+        [
+          'The admin panel is on the web only',
+          'Work that touches everyone deserves a wide screen, and the phone app stays small. The API checks every change and writes down who made it.',
+          'Staff away from a desk use the browser of their phone.',
+        ],
       ],
     },
     stack: {
@@ -159,7 +169,7 @@ export default {
       title: 'Inside the mobile app',
       text: 'Pages at the top, the API at the bottom. A folder may only use the ones below it, and a test checks every import.',
       layers: [
-        ['routing', 'The web app’s addresses, and the tabs'],
+        ['routing', 'The web app’s addresses, and the tabs of each version'],
         ['ui', 'Screens, and the widgets they share'],
         ['state', 'Session and language'],
         ['l10n', 'Texts, shared with the web app'],
@@ -188,7 +198,7 @@ export default {
         ],
         [
           'Walked through, not only compiled',
-          'Maestro finds a plumber and books on an Android emulator and an iPhone simulator, then opens a small phone and an iPad, both ways up.',
+          'Maestro finds a plumber and books, then works as the professional, on an Android emulator and an iPhone simulator, then opens a small phone and an iPad, both ways up.',
         ],
       ],
     },
