@@ -16,8 +16,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(supports-color@10.2.2))
       '@fontsource-variable/ibm-plex-sans':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/ibm-plex-sans-arabic':
         specifier: ^6.0.0
         version: 6.0.0
@@ -131,8 +131,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource-variable/ibm-plex-sans@6.0.0':
-    resolution: {integrity: sha512-XuTi4BvcZcSWqGz2nnmUUPUrX86DooWbYVTQ5118aBZ5EesQe+tzPw0si2eKUcDnzDtATSltPiwnAVYzj/RGXQ==}
+  '@fontsource-variable/ibm-plex-sans@6.0.1':
+    resolution: {integrity: sha512-1JKylNcfUTqACAuvHqRrbdDrBOzDWximB7Ja8hkjTccIbOTi71I98LIet5qVmV0UO7HZ7D3r+lc7Yyy+Wo0WCQ==}
 
   '@fontsource/ibm-plex-sans-arabic@6.0.0':
     resolution: {integrity: sha512-Zo9h8g2axdcdQevHzuIL+cjzl7sZAjUyY/SoYJ/5RhZkvqhA5E1GLGIQyxm+fz3cKG1XizamTOJNUI+rR4GE/w==}
@@ -912,6 +912,7 @@ packages:
 
   openapi-typescript@7.13.0:
     resolution: {integrity: sha512-EFP392gcqXS7ntPvbhBzbF8TyBA+baIYEm791Hy5YkjDYKTnk/Tn5OQeKm5BIZvJihpp8Zzr4hzx0Irde1LNGQ==}
+    deprecated: openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.
     hasBin: true
     peerDependencies:
       typescript: ^5.x
@@ -1307,7 +1308,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource-variable/ibm-plex-sans@6.0.0': {}
+  '@fontsource-variable/ibm-plex-sans@6.0.1': {}
 
   '@fontsource/ibm-plex-sans-arabic@6.0.0': {}
 
