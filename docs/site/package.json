@@ -14,8 +14,8 @@
     "app-pictures": "node app-pictures.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/changa": "^6.0.0",
-    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource-variable/changa": "^6.0.1",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
     "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
     "@fontsource/zilla-slab": "^6.0.0",
     "highlight.js": "^11.13.0",
