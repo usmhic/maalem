@@ -344,6 +344,10 @@ export default {
     mobile: ['Mobile app', 'The Flutter app: how to run it and how it is built'],
     configuration: ['Configuration', 'Every setting, its default and when you need it'],
     deployment: ['Deployment', 'Go live with HTTPS, backups and updates'],
+    administration: [
+      'Running the platform',
+      'The back office, page by page, and what each decision does',
+    ],
     api: ['Using the API', 'Sign in, book, handle errors and page through results'],
     'example-book-a-pro': ['Book a professional', 'A typed script that searches, prices and books'],
     contributing: ['Contribution guide', 'Branches, commits, reviews and tests'],

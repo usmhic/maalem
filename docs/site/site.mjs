@@ -47,6 +47,7 @@ export default {
         ['mobile', 'apps/mobile/README.md'],
         ['configuration', 'docs/configuration.md'],
         ['deployment', 'docs/deployment.md'],
+        ['administration', 'docs/administration.md'],
       ],
     },
     { id: 'reference', pages: [['api', 'docs/api.md']] },

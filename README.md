@@ -39,7 +39,8 @@ from the demo data by [tools/screenshots](tools/screenshots/web.mjs) and
   earnings and payouts.
 - **Staff** run the platform from a back office on the web: figures of the month, new profiles to
   approve, accounts to suspend or restore, bookings, disputes, transfers and refunds, reviews,
-  cities and districts, trades, fees, and a log of what the team did.
+  cities and districts, trades, fees, and a log of what the team did. See
+  [running the platform](docs/administration.md).
 - **A space for each**: customers use the site, professionals and staff get a workspace with its own
   menu, and everyone lands in theirs after signing in.
 - **Payments** through the CMI gateway used by Moroccan banks, or a sandbox gateway for
@@ -171,6 +172,7 @@ this repository by [docs/site](docs/site/README.md).
 - [Brand](docs/brand.md): logo, colours, type and how to use them
 - [Configuration](docs/configuration.md): every environment variable
 - [Deployment](docs/deployment.md): Docker images, Compose on a server, backups, upgrades
+- [Running the platform](docs/administration.md): the back office, page by page, and what each decision does
 - [Development](docs/development.md): setup, checks, tests, generated files
 - [API](docs/api.md): authentication, errors, money, using the OpenAPI schema
 - [Mobile app](apps/mobile/README.md): running, building and signing the Android and iOS apps

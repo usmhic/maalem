@@ -72,6 +72,7 @@ First public version.
   approve or refuse with a reason, accounts to suspend or restore, bookings to look up or cancel,
   disputes, transfers and refunds to confirm, reviews to hide, cities, districts, trades and fees to
   change, and a log of who did what. Administrators choose who is staff.
+  [A guide](docs/administration.md) says what each decision does.
 - A workspace for professionals, with its own menu on the side, and their bookings, messages and
   notifications inside it. Everyone lands in their own space after signing in.
 - The mobile app comes in two versions, one for customers and one for professionals, each with its own

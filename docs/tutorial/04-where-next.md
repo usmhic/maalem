@@ -31,6 +31,7 @@ writes.
 | Every setting | [configuration.md](../configuration.md) |
 | Running each app without Docker, tests and generated files | [development.md](../development.md) |
 | Putting it on a server | [deployment.md](../deployment.md) |
+| The back office, and what each decision does | [administration.md](../administration.md) |
 | Authentication, errors and money in the API | [api.md](../api.md) |
 
 ## Clean up

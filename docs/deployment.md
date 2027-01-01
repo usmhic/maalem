@@ -17,11 +17,19 @@ requests publish nothing; CI builds and tests the images there.
 
 | Tag | Example | Points to |
 | --- | --- | --- |
-| Version | `ghcr.io/usmhic/maalem-api:0.1.0` | That release, never moved |
-| Minor | `ghcr.io/usmhic/maalem-api:0.1` | The latest patch of 0.1 |
+| Version | `ghcr.io/usmhic/maalem-api:1.2.3` | That release, never moved |
+| Minor | `ghcr.io/usmhic/maalem-api:1.2` | The latest patch of 1.2 |
 | `latest` | `ghcr.io/usmhic/maalem-api:latest` | The latest release |
 | `main` | `ghcr.io/usmhic/maalem-api:main` | The latest commit on `main`, not a release |
 | Commit | `ghcr.io/usmhic/maalem-api:sha-1a2b3c4` | The commit the image was built from |
+
+No version has been released yet. Until the first one, use `main` on a test server and
+`sha-<commit>` on a real one: it never moves. Each run of the **Docker images** workflow on GitHub
+lists the tags it published.
+
+GitHub keeps new images private. To let any server download them, the owner of the repository opens
+each image under **Packages** and sets **Package settings → Change visibility → Public**. Otherwise,
+run `docker login ghcr.io` on the server first, or build the images there, as the steps below do.
 
 Pin a version (or a minor) on servers rather than `latest`. Both images run as a non-root
 user, have a `HEALTHCHECK`, carry the standard `org.opencontainers.image.*` labels (source,
@@ -48,7 +56,7 @@ and ports 80 and 443 open.
 
    ```sh
    git clone https://github.com/usmhic/maalem.git && cd maalem
-   git checkout v0.1.0                     # a released version
+   git checkout v1.2.3                     # a released version; skip this until there is one
    cp .env.example .env
    ```
 
@@ -82,7 +90,7 @@ and ports 80 and 443 open.
    Caddy requests a TLS certificate for `DOMAIN` on its first start.
 
 4. Create the administrator's account. It opens the back office (`/staff`) and the Django admin, and makes
-   other accounts staff from **Accounts**:
+   other accounts staff from **Accounts** ([running the platform](administration.md)):
 
    ```sh
    docker compose run --rm api python manage.py createsuperuser
@@ -114,12 +122,25 @@ published password.
 ### Upgrades
 
 ```sh
-git fetch --tags && git checkout v0.2.0
+git fetch --tags && git checkout v1.3.0    # or, until there is a release: git pull
 docker compose up -d --build
 ```
 
+Back up the database first, as [below](#backups), and check `/health/` afterwards.
+
 `migrate` runs again before the new API starts. Read [CHANGELOG.md](../CHANGELOG.md)
 before upgrading; changes that need action are listed under "Breaking".
+
+### What a push to `main` publishes
+
+| What | Workflow | When |
+| --- | --- | --- |
+| Project website | `pages.yml` | the documentation or `docs/site` changed |
+| Docker images | `docker.yml` | every push; a version tag `vX.Y.Z` publishes a release's images |
+| Mobile app, tested | `mobile-native.yml` | the app changed: built and walked through on both systems, not released |
+
+Each can also be started by hand: **Actions**, the workflow, **Run workflow**. Nothing updates a
+server by itself: that is the step above, when you choose.
 
 ### Upgrading PostgreSQL
 
